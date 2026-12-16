@@ -167,12 +167,19 @@ python data/raw/c310/code/evaluation/blind_submit.py \
 ```
 Pass the threshold exactly as written in `configs/submission.yaml`.
 
+## Surface reconstruction
+`TipMonitor.finalize()` also returns a surface: min(trace, retrace) eroded line by line with the
+organizers' cone-sphere tip at TipMonitor's own radius (`tipmonitor/detectors/surface.py`). On 40
+held-out blunting and fracture scans, it lowers the surface RMSE from 4.76 to 3.24 nm, better on 40 of 40.
+It doesn't harm double tips or debris. Results, relative errors and timing are in
+[docs/surface_reconstruction.md](docs/surface_reconstruction.md).
+
 ## Code layout
 | Module | Contents |
 |---|---|
 | `tipmonitor/data` | scan records and named sets, labels, causal preprocessing, augmentation, simulation, datasets |
 | `tipmonitor/models` | stream model, whole-scan classifier, losses |
-| `tipmonitor/detectors` | harness detectors: `StreamDetector` and the submitted `TipMonitor` |
+| `tipmonitor/detectors` | harness detectors: `StreamDetector` and the submitted `TipMonitor`; `surface.py`, the surface reconstruction |
 | `tipmonitor/training` | the two training loops |
 | `tipmonitor/evaluation` | batch predictions and official scoring with the organizers' metrics |
 | `tipmonitor/cli.py` | the `tipmonitor` command |

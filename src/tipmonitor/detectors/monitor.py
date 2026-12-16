@@ -20,6 +20,7 @@ import torch
 from tipmonitor.config import SubmissionConfig
 from tipmonitor.data.preprocess import preprocess_scan
 from tipmonitor.detectors.stream import PREPROCESS_WARMUP, StreamDetector
+from tipmonitor.detectors.surface import erode_per_line
 from tipmonitor.models.classifier import LINES_PER_TOKEN, ScanClassifier
 
 DEFAULT_LINES = 1024
@@ -106,10 +107,21 @@ class TipMonitor:
         return class_probs / class_probs.sum()
 
     def finalize(self) -> dict:
-        """Return the tip radius per line, from the classifier once the whole scan was seen."""
+        """Return the tip radius per line and the surface, once the whole scan was seen.
+
+        The radius comes from the classifier. The surface is min(trace, retrace) eroded line by line
+        with the tip of that radius (see :mod:`tipmonitor.detectors.surface`).
+        """
         outputs = self.stream.finalize()
         if self.diagnosis is not None:
             log_radius = np.repeat(np.asarray(self.diagnosis["tok_rlog"], float), LINES_PER_TOKEN)
             radius = 2.0 * np.exp(log_radius)[: self.n_lines]
             outputs["tip_radius_per_line"] = radius.astype(np.float32)
+        radius = outputs.get("tip_radius_per_line")
+        if radius is not None and self.trace_rows:
+            try:
+                image = np.minimum(np.stack(self.trace_rows), np.stack(self.retrace_rows))
+                outputs["surface"] = erode_per_line(image, radius, self.pixel_size)
+            except Exception as error:  # A failed surface must not lose the radius.
+                print(f"TipMonitor: surface failed, default surface: {error!r}", file=sys.stderr)
         return outputs
