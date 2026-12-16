@@ -9,9 +9,10 @@ from __future__ import annotations
 import hashlib
 from collections import defaultdict
 from dataclasses import dataclass
+from pathlib import Path
 
 from tipmonitor.config import DataConfig
-from tipmonitor.data.records import ScanRecord, read_public, read_simulated
+from tipmonitor.data.records import ScanRecord, read_manifest, read_public
 
 TRAIN = "train"
 EXTERNAL_SOURCES = ("afMLevel", "SimuScan", "AFMDB")
@@ -26,15 +27,37 @@ class ScanSet:
     records: list[ScanRecord]
 
 
-def read_set(config: DataConfig, name: str) -> ScanSet:
-    """Read one set from the data configuration, applying its class filter."""
-    entry = config.raw["sets"][name]
+def _manifest_and_images(config: DataConfig, entry: dict):
+    """Locate a set's manifest and image folder; None for the public splits."""
+    if "manifest" in entry:
+        manifest = config.root / entry["manifest"]
+        images = config.root / entry.get("images", Path(entry["manifest"]).parent)
+        return manifest, images
     path = str(entry["path"])
     if path.startswith("public:"):
-        split = path.split(":", 1)[1]
+        return None
+    return config.root / path / "manifest.json", config.root / path
+
+
+def read_set(config: DataConfig, name: str) -> ScanSet:
+    """Read one set from the data configuration.
+
+    A set entry gives either ``path`` (a set folder, or ``public:train`` / ``public:val``) or
+    ``manifest`` (any manifest file in either format) with an optional ``images`` folder. It may
+    add ``ids`` (a file listing the scan ids to keep) and ``filter`` (classes to keep or drop).
+    """
+    entry = config.raw["sets"][name]
+    located = _manifest_and_images(config, entry)
+    if located is None:
+        split = str(entry["path"]).split(":", 1)[1]
         records = read_public(split, config.path("public_manifests"), config.path("public_scans"))
     else:
-        records = read_simulated(config.root / path, name)
+        records = read_manifest(*located, f"sim:{name}")
+    if "ids" in entry:
+        wanted = set((config.root / entry["ids"]).read_text().split())
+        records = [r for r in records if r.scan_id in wanted]
+        if len(records) != len(wanted):
+            raise ValueError(f"set {name}: {len(wanted) - len(records)} listed ids are missing")
     selection = entry.get("filter", {})
     if "cls" in selection:
         records = [r for r in records if r.cls in selection["cls"]]
@@ -43,12 +66,20 @@ def read_set(config: DataConfig, name: str) -> ScanSet:
     return ScanSet(name, entry["role"], records)
 
 
+def images_folder(config: DataConfig, name: str) -> Path:
+    """Folder where a set's image files are read from and rebuilt into."""
+    located = _manifest_and_images(config, config.raw["sets"][name])
+    if located is None:
+        raise ValueError(f"set {name} is a public split")
+    return located[1]
+
+
 def is_available(config: DataConfig, name: str) -> bool:
-    """Tell whether a set's files exist on this machine."""
-    path = str(config.raw["sets"][name]["path"])
-    if path.startswith("public:"):
+    """Tell whether a set's manifest exists on this machine."""
+    located = _manifest_and_images(config, config.raw["sets"][name])
+    if located is None:
         return config.path("public_scans").exists()
-    return (config.root / path / "manifest.json").exists()
+    return located[0].exists()
 
 
 def in_holdout(group_id: str, fraction: float) -> bool:

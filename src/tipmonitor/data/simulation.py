@@ -341,22 +341,28 @@ def build_set(
     return labels_
 
 
-def _write_replayed(job) -> dict:
-    entry, folder = job
-    target = Path(folder) / f"{entry['scan_id']}.npz"
-    if not target.exists():
-        arrays, _ = replay_release_entry(entry)
-        partial = target.with_name(target.name + ".partial.npz")
-        np.savez(partial, **arrays)
-        os.replace(partial, target)
-    return dict(entry, surface_kind=entry["sample_category"])
+def _rebuild(job) -> bool:
+    entry, path = job
+    path = Path(path)
+    if path.exists():
+        return False
+    arrays, _ = replay_release_entry(entry)
+    partial = path.with_name(path.name + ".partial.npz")
+    np.savez(partial, **arrays)
+    os.replace(partial, path)
+    return True
 
 
-def rebuild_set(entries: list[dict], folder: Path, workers: int = 8) -> list[dict]:
-    """Rebuild scans of an organizer-format manifest into a set folder, with its manifest."""
-    folder.mkdir(parents=True, exist_ok=True)
+def rebuild_images(records, workers: int = 8) -> int:
+    """Write the missing image files of release-format records; return how many were written.
+
+    Training reads each scan many times, so rebuilding the images once is much faster than
+    rebuilding them on every read.
+    """
+    jobs = [(r.replay_entry, str(r.path)) for r in records if r.replay_entry is not None]
+    if not jobs:
+        return 0
+    Path(jobs[0][1]).parent.mkdir(parents=True, exist_ok=True)
     context = multiprocessing.get_context("fork")
     with ProcessPoolExecutor(workers, mp_context=context) as pool:
-        labels_ = list(pool.map(_write_replayed, [(e, str(folder)) for e in entries], chunksize=2))
-    (folder / "manifest.json").write_text(json.dumps(labels_))
-    return labels_
+        return sum(pool.map(_rebuild, jobs, chunksize=2))

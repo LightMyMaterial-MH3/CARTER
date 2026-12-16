@@ -44,6 +44,22 @@ were opened once, after the system was frozen.
 - **Main limitation:** scenes built from real images. The models were trained on simulated
   analytic and composite scenes only, and 12 of the 28 clean real-image scans raise an alarm.
 
+## Data
+Every set is declared in `configs/data.yaml` with a role (train, calib, tau, select, final, report).
+Two manifest formats are read natively and give the same records:
+
+- **The organizers' release format**, used by the public scans and by Volodymyr's generator
+  (`sample_category`, `sample_source`, `file`). A missing analytic image is rebuilt from its
+  manifest entry when it is read, so a set can be evaluated without downloading it;
+  `tipmonitor rebuild <set>` writes the images once for training.
+- **This package's simulation format** (`tipmonitor simulate`), which adds composite scenes and
+  surface transforms.
+
+Base surfaces get the same group id in both formats, so `tipmonitor audit` checks leakage across
+sources. Volodymyr's 6,475 scans are split into a pinned test share (480 scans,
+`configs/volodymyr/test_ids.txt`) and a training share (1,440 scans) with no surface in common.
+His image files are bit-identical to the rebuilt ones (checked on six files).
+
 ## Install
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -62,8 +78,8 @@ tipmonitor audit                                     # no base surface shared wi
 tipmonitor train stream --config configs/stream.yaml --out outputs/stream --seed 0
 tipmonitor train classifier --config configs/classifier.yaml --out outputs/classifier_s0 --seed 0
 tipmonitor train classifier --config configs/classifier.yaml --out outputs/classifier_s1 --seed 1
-tipmonitor predict public_tau_train public_val d2b d3 --out outputs/predictions
-tipmonitor score public_val d2b d3 --predictions outputs/predictions
+tipmonitor predict public_tau_train public_val d2b volodymyr_test --out outputs/predictions
+tipmonitor score public_val d2b volodymyr_test --predictions outputs/predictions
 ```
 Training used a Kaggle 2x T4. The stream model trains in about 80 minutes and each classifier in
 a few hours. Inference runs on CPU.

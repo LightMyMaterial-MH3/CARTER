@@ -1,7 +1,7 @@
 """Configuration files and paths.
 
 Relative paths in a configuration file are resolved against the repository root, which is the
-folder that holds the ``configs`` folder.
+folder that holds the ``configs`` folder (configuration files may sit in its subfolders).
 """
 
 from __future__ import annotations
@@ -22,8 +22,12 @@ def load_yaml(path: str | Path) -> dict:
 
 
 def repository_root(config_path: str | Path) -> Path:
-    """Return the repository root of a configuration file stored in ``<root>/configs``."""
-    return Path(config_path).resolve().parent.parent
+    """Return the repository root of a configuration file stored under ``<root>/configs``."""
+    path = Path(config_path).resolve()
+    for folder in path.parents:
+        if folder.name == "configs":
+            return folder.parent
+    raise ValueError(f"{config_path} is not inside a configs folder")
 
 
 def resolve(root: Path, path: str | Path) -> Path:
