@@ -1,4 +1,4 @@
-# Experiment arm B: the submitted stream recipe plus 1,440 of Volodymyr's scans. Report only.
+# Experiment arm B: the submitted stream recipe plus the 1,440-scan release_train share. Report only.
 model:
   d: 128              # line embedding size
   h: 128              # GRU width
@@ -7,7 +7,7 @@ model:
   history: 512        # and spans at most this many lines
 
 train:
-  sets: [train_v1, d1, public_train_deg, volodymyr_train]
+  sets: [train_v1, d1, public_train_deg, release_train]
   holdout_fraction: 0.1   # by base surface; monitored, never used to pick a checkpoint
   steps: 2000
   batch: 8

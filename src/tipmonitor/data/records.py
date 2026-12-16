@@ -2,7 +2,7 @@
 
 Two manifest formats are read natively:
 
-* the organizers' release format, used by the public scans and by Volodymyr's generator: the scene
+* the organizers' release format, used by the public scans and the release_gen sets: the scene
   is ``sample_category``, the source is ``sample_source`` and the image file is ``file``;
 * this package's simulation format (:mod:`tipmonitor.data.simulation`): the scene is
   ``surface_kind`` and composite scenes and surface transforms are described by ``scene`` and
@@ -76,7 +76,7 @@ class ScanRecord:
     def true_surface(self) -> np.ndarray | None:
         """Return the true surface in nm, for scoring a reconstruction.
 
-        Read from the image file when the generator stored it (Volodymyr's files do), otherwise
+        Read from the image file when the generator stored it (release_gen files do), otherwise
         regenerated from the surface seed for release-format analytic scans, else None.
         """
         if self.path.exists():
