@@ -44,11 +44,11 @@ sets:
   d2b: {role: select, path: data/sim/d2b, recipe: {plan: analytic, base_seed: 20261304, n_per_cell: 16}}
   d3: {role: final, path: data/sim/d3, recipe: {plan: analytic, base_seed: 20261303, n_per_cell: 8}}
 
-  # Independent-seed analytic scans in the organizers' release format (data/release_gen), read
+  # Independent-seed analytic scans in the organizers' release format (manifests/release_gen.json), read
   # natively from their manifest. Missing images are rebuilt from the manifest when read;
   # `tipmonitor rebuild release_train` writes them once for training. The test and training
   # shares have no surface in common.
-  release_test: {role: report, manifest: data/release_gen/manifest.json,
+  release_test: {role: report, manifest: manifests/release_gen.json, images: data/release_gen,
                  ids: configs/splits/release_test_ids.txt}
-  release_train: {role: train, manifest: data/release_gen/manifest.json,
+  release_train: {role: train, manifest: manifests/release_gen.json,
                   ids: configs/splits/release_train_ids.txt, images: data/sim/release_train}
