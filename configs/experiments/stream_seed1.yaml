@@ -1,0 +1,7 @@
+# Seed-spread check: stream seed 1 with the submitted classifiers. Report only, never submitted.
+stream_checkpoints: [checkpoints/stream_seed1.pt]
+classifier_checkpoints: [checkpoints/classifier_seed0.pt, checkpoints/classifier_seed1.pt]
+
+# Official alarm threshold: the organizers' calibrate_threshold on the detector's peaks over the
+# 40 public clean scans. Pass it to blind_submit.py exactly as written here.
+tau: "0.9365905268705114"

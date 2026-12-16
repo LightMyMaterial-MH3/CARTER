@@ -83,6 +83,27 @@ def predict(args) -> None:
         print(f"{name}: {len(records)} scans predicted")
 
 
+def _manifest_entries(args) -> list[dict]:
+    entries = json.loads(Path(args.manifest).read_text())
+    if args.ids:
+        wanted = set(Path(args.ids).read_text().split())
+        entries = [e for e in entries if e["scan_id"] in wanted]
+        if len(entries) != len(wanted):
+            raise SystemExit(f"{len(wanted) - len(entries)} listed ids are not in the manifest")
+    return entries
+
+
+def rebuild(args) -> None:
+    """Rebuild scans of an organizer-format manifest into a set folder for training."""
+    from tipmonitor.data.simulation import rebuild_set
+
+    config = _data_config(args)
+    entries = _manifest_entries(args)
+    folder = config.root / config.raw["sets"][args.name]["path"]
+    rebuild_set(entries, folder, args.workers)
+    print(f"{args.name}: {len(entries)} scans in {folder}")
+
+
 def replay(args) -> None:
     """Evaluate on an organizer-format manifest by rebuilding its scans batch by batch."""
     from tipmonitor.evaluation.replayed import balanced_subset, replay_and_predict
@@ -91,7 +112,7 @@ def replay(args) -> None:
 
     config = _data_config(args)
     submission = SubmissionConfig.load(args.submission)
-    entries = json.loads(Path(args.manifest).read_text())
+    entries = _manifest_entries(args)
     if args.per_cell:
         entries = balanced_subset(entries, args.per_cell)
     count = replay_and_predict(
@@ -155,10 +176,18 @@ def main(argv: list[str] | None = None) -> None:
     command.add_argument("--workers", type=int, default=4)
     command.set_defaults(run=predict)
 
+    command = commands.add_parser("rebuild", help=rebuild.__doc__)
+    command.add_argument("manifest")
+    command.add_argument("--name", required=True, help="set name in configs/data.yaml")
+    command.add_argument("--ids", help="file listing the scan ids to keep")
+    command.add_argument("--workers", type=int, default=8)
+    command.set_defaults(run=rebuild)
+
     command = commands.add_parser("replay", help=replay.__doc__)
     command.add_argument("manifest")
     command.add_argument("--name", required=True, help="set name in configs/data.yaml")
     command.add_argument("--per-cell", type=int, help="balanced subset: scans per cell")
+    command.add_argument("--ids", help="file listing the scan ids to keep")
     command.add_argument("--predictions", required=True)
     command.add_argument("--submission", default="configs/submission.yaml")
     command.add_argument("--workers", type=int, default=8)
