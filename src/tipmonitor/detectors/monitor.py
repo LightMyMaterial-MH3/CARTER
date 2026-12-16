@@ -20,7 +20,7 @@ import torch
 from tipmonitor.config import SubmissionConfig
 from tipmonitor.data.preprocess import preprocess_scan
 from tipmonitor.detectors.stream import PREPROCESS_WARMUP, StreamDetector
-from tipmonitor.detectors.surface import erode_per_line
+from tipmonitor.detectors.surface import reconstruct_surface
 from tipmonitor.models.classifier import LINES_PER_TOKEN, ScanClassifier
 
 DEFAULT_LINES = 1024
@@ -77,6 +77,10 @@ class TipMonitor:
         self.trace_rows: list[np.ndarray] = []
         self.retrace_rows: list[np.ndarray] = []
         self.diagnosis: dict | None = None
+        # Kept for the surface in finalize() only; step() returns them unchanged.
+        self.p_rows: list[float] = []
+        self.last_class_probs: np.ndarray | None = None
+        self.surface_info: dict | None = None
 
     def step(self, y: int, trace_row, retrace_row):
         """Process line ``y`` and return the damage probability and five class probabilities."""
@@ -88,6 +92,8 @@ class TipMonitor:
         self.retrace_rows.append(np.asarray(retrace_row, np.float32))
         if y >= self.n_lines - 1:
             class_probs = self._diagnose(p_damage, class_probs)
+        self.p_rows.append(p_damage)
+        self.last_class_probs = np.array(class_probs, dtype=float, copy=True)
         return p_damage, class_probs
 
     def _diagnose(self, p_damage: float, stream_probs: np.ndarray) -> np.ndarray:
@@ -110,7 +116,10 @@ class TipMonitor:
         """Return the tip radius per line and the surface, once the whole scan was seen.
 
         The radius comes from the classifier. The surface is min(trace, retrace) eroded line by line
-        with the tip of that radius (see :mod:`tipmonitor.detectors.surface`).
+        with the tip of that radius; for a scan predicted debris at 1 nm/px, lines from the onset
+        found in p use a blind tip estimated from the image when that estimate is valid (see
+        :func:`tipmonitor.detectors.surface.reconstruct_surface`; off with
+        ``TIPMONITOR_BLIND_DEBRIS=0``).
         """
         outputs = self.stream.finalize()
         if self.diagnosis is not None:
@@ -121,7 +130,9 @@ class TipMonitor:
         if radius is not None and self.trace_rows:
             try:
                 image = np.minimum(np.stack(self.trace_rows), np.stack(self.retrace_rows))
-                outputs["surface"] = erode_per_line(image, radius, self.pixel_size)
+                outputs["surface"], self.surface_info = reconstruct_surface(
+                    image, radius, self.pixel_size, self.p_rows, self.last_class_probs
+                )
             except Exception as error:  # A failed surface must not lose the radius.
                 print(f"TipMonitor: surface failed, default surface: {error!r}", file=sys.stderr)
         return outputs

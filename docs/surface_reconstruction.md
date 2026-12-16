@@ -4,15 +4,17 @@
 
 `TipMonitor.finalize()` now also returns `surface`. It takes min(trace, retrace) and erodes it line
 by line, using for each line the organizers' tip: a cone with a spherical cap, half-angle 15°, whose
-cap radius is **the radius TipMonitor already returns for that line**. This applies to every class,
-with no special cases.
+cap radius is **the radius TipMonitor already returns for that line**. This applies to every class.
+For scans predicted as debris at 1 nm/px there is one extra step, the blind-tip debris step, on by
+default (see [below](#blind-tip-debris-step-on-by-default)).
 
-The code is `src/tipmonitor/detectors/surface.py`, numpy only. Its kernels are identical to
+The code is `src/tipmonitor/detectors/surface.py` (numpy, plus scipy for the debris step). Its kernels are identical to
 `simulator.tips.tip_kernel`, which `tests/test_surface.py` checks. Erosion is the exact inverse of the
 simulator's imaging (`twin.dilate_rows`).
 
-**Unchanged:** `step()`, p_deg, the class probabilities, the radius, the threshold, the checkpoints and
-`results/hidden_test/predictions.csv`. `blind_submit.py` never calls `finalize()`, so the submitted CSV
+**Unchanged:** p_deg, the class probabilities, the radius, the threshold, the checkpoints and
+`results/hidden_test/predictions.csv`. `step()` returns exactly what it returned before; it now also
+keeps a copy of p and of the last class probabilities for the surface step. `blind_submit.py` never calls `finalize()`, so the submitted CSV
 is not affected. If the surface fails, the radius is still returned and the scorer uses its default
 surface.
 
@@ -76,10 +78,96 @@ Measured on one CPU core, for `finalize()` alone:
 |---|---|
 | 5 nm/px | about 0.3–2 s |
 | 1 nm/px | about 15–40 s. It grows with the largest radius and the height relief (35.6 s on `scan_train_005`, a fracture). |
+| 1 nm/px, blind-tip debris step used | about 47 s on `scan_val_030` (debris, beads); 65–85 s per scan on the confirmation scans with 4 runs in parallel. |
 
-`step()` is not slowed down. The causality audit (organizers' `harness.audit_causality`, the seeded cut
-from `score.py`) passes on `scan_train_005` and `scan_train_017`, and the surface output is
-(1024, 1024), float32 and finite.
+`step()` is not slowed down; it only keeps p and the class probabilities. The causality audit
+(organizers' `harness.audit_causality`, the seeded cut from `score.py`) passes on `scan_train_005` and
+`scan_train_017` (plain erosion), and with the blind-tip debris step on `scan_val_030` (debris, step
+used) and `scan_val_032` (class 2, plain erosion). The surface output is (1024, 1024), float32 and
+finite on all four.
+
+## Blind-tip debris step (on by default)
+
+Debris stuck to the tip is not a blunter sphere, so a radius alone describes it badly. For scans that
+TipMonitor calls debris, the tip after the onset is estimated from the image itself (blind tip
+estimation, Villarrubia 1997, first order: at an image peak the apex is the contact point, so the tip
+can be no sharper than the image around that peak).
+
+### Rule
+
+The blind tip is used only when **all** of these hold; otherwise the plain radius erosion above is kept.
+
+1. **Predicted debris:** the argmax of TipMonitor's class probabilities at the last line is 4.
+2. **Pixel size 1 nm/px.**
+3. **Onset from p:** the onset is the change point of TipMonitor's p per line (9-line rolling mean, best
+   two-mean split over lines ≥ 103). The true onset is never used.
+4. **Window:** lines from onset + 32 to the last line, at least 64 lines.
+5. **Valid estimate:** threshold t = 2 × the image noise (robust estimate of pixel and line noise). At
+   least 10 distinct sharp peaks constrain the estimate, and the estimate is not sharper than the radius
+   tip (half-width through the apex along x and y at depths 1, 2 and 5 nm).
+
+When it is used, lines from the onset on are eroded with the blind tip, and lines before the onset keep
+the radius tip. `TipMonitor.surface_info` says whether it was used and, if not, why.
+
+**Switch:** `reconstruct_surface(..., blind_debris=False)`, or for a whole run set the environment
+variable `TIPMONITOR_BLIND_DEBRIS=0`. Default: on.
+
+### Results
+
+Official `surface_rmse` in nm, blind-tip rule against plain erosion, on Volodymyr's generated debris
+scans. The difference is rule − plain, with a 95% paired bootstrap interval over scans.
+
+**Tuning:** the 20 debris scans `scan_extra_000050`–`000149`. The settings (window, threshold) and the
+1 nm/px restriction were chosen here.
+
+| pixel size | n | plain | rule | difference | better | worse |
+|---|---|---|---|---|---|---|
+| all | 20 | 5.89 | 5.40 | −0.49 [−1.26, +0.10] | 11 | 7 |
+| 1 nm/px | 10 | 6.48 | 5.31 | −1.18 | 6 | 2 |
+| 5 nm/px | 10 | 5.30 | 5.49 | +0.19 | 5 | 5 |
+
+At 5 nm/px the blind tip did not help, so the rule keeps plain erosion there. The threshold (2, 3 or
+4 × noise) made no difference.
+
+**Confirmation, run once with the rule fixed beforehand:** 20 fresh debris scans,
+`scan_extra_000154`–`000249` with numbers ending in 4 or 9, run through TipMonitor unchanged.
+
+| pixel size | n | plain | rule | difference [95% interval] | better | worse |
+|---|---|---|---|---|---|---|
+| **1 nm/px** | 10 | 4.54 | **3.39** | **−1.15 [−2.04, −0.34]** | **7** | **0** |
+| 5 nm/px (rule keeps plain) | 10 | 5.34 | 5.34 | 0 | 0 | 0 |
+| all | 20 | 4.94 | 4.37 | −0.58 [−1.11, −0.13] | 7 | 0 |
+
+The blind tip was used on 7 of the 10 scans at 1 nm/px. The other 3: too few sharp features (2 scans),
+or not predicted debris (1 scan). The large gains are on beads (for example 5.60 → 2.15 nm).
+The code in this repository reproduces the confirmation numbers to within 4 × 10⁻⁸ nm.
+
+**Wrong-class check (safety only, nothing chosen on it):** every non-debris scan that TipMonitor calls
+debris, among 99 generated scans and 34 damaged analytic val scans. There are 3, all generated and all
+class 2; none in val. None is changed by the rule:
+
+| scan | pixel size | why the rule keeps plain erosion | plain = rule |
+|---|---|---|---|
+| `scan_extra_000062` | 1 nm/px | too few sharp features (0) | 7.37 |
+| `scan_extra_000077` | 5 nm/px | pixel size | 7.55 |
+| `scan_extra_000097` | 5 nm/px | pixel size | 8.20 |
+
+Without the pixel-size condition, `scan_extra_000077` would have got worse by 4.79 nm. The 1 nm/px
+restriction was chosen after seeing this scan, so this protection was not tested on fresh data.
+
+**Clean scans (class 0):** the surface is not scored on clean scans, so a clean scan wrongly called
+debris cannot change the surface score. No clean scan was checked.
+
+### Limits of this step
+
+- **Small samples:** 10 confirmation scans at 1 nm/px, so the interval is wide; most of the gain comes
+  from 4 bead scans.
+- **Analytic scenes only.** All test scans are simulated analytic scenes; real or image-based scenes
+  have different peaks and noise.
+- **5 nm/px is not helped:** at that pixel size the step is off.
+- **First-order estimate:** apex contact only, without Villarrubia's further iterations, so the tip is
+  an outer bound: never sharper than the real tip, possibly blunter.
+- **Time:** see Timing.
 
 ## Limits
 
