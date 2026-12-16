@@ -1,0 +1,87 @@
+{
+ "metric": "organizers' metrics.radius_rmse from the true onset, nm",
+ "classes": [
+  1,
+  2
+ ],
+ "constant_nm": 21.836553832531127,
+ "sets": {
+  "public_val": {
+   "submitted": {
+    "n": 20,
+    "mean": 7.692220968950801,
+    "median": 5.136276866485469,
+    "source": "tokens",
+    "folder": "outputs/predictions"
+   },
+   "submitted_harness": {
+    "n": 20,
+    "mean": 7.69234342225692,
+    "median": 5.13597000163967,
+    "source": "harness",
+    "folder": "../project/results/official/cls_nn_s1patch2d_v5ens_val"
+   },
+   "organizers_baseline": {
+    "n": 20,
+    "mean": 12.069273744949005,
+    "median": 9.58085911430481,
+    "source": "harness",
+    "folder": "outputs/radius_rmse/organizers_baseline_public_val"
+   },
+   "nominal": {
+    "n": 20,
+    "mean": 17.567115020891528,
+    "median": 15.815667859047945,
+    "source": "reference"
+   },
+   "constant": {
+    "n": 20,
+    "mean": 9.72255040058381,
+    "median": 10.140472436456044,
+    "source": "reference"
+   }
+  },
+  "d2b": {
+   "submitted": {
+    "n": 384,
+    "mean": 6.341137018889945,
+    "median": 4.54406691014011,
+    "source": "tokens",
+    "folder": "outputs/predictions"
+   },
+   "nominal": {
+    "n": 384,
+    "mean": 18.453799161677228,
+    "median": 16.638206069711664,
+    "source": "reference"
+   },
+   "constant": {
+    "n": 384,
+    "mean": 8.943627262849636,
+    "median": 8.928975324700819,
+    "source": "reference"
+   }
+  },
+  "d3": {
+   "submitted_batch": {
+    "n": 192,
+    "mean": 7.556620973468551,
+    "median": 4.5823145702407455,
+    "source": "tokens",
+    "folder": "../project/outputs/cls_preds/v5ens/d3"
+   },
+   "nominal": {
+    "n": 192,
+    "mean": 20.71218594399844,
+    "median": 20.293764488766094,
+    "source": "reference"
+   },
+   "constant": {
+    "n": 192,
+    "mean": 8.402641724974039,
+    "median": 8.579183492659112,
+    "source": "reference"
+   }
+  }
+ }
+}

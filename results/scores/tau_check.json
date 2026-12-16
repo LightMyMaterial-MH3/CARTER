@@ -1,0 +1,101 @@
+{
+ "clean_scans": 40,
+ "tau_by_source": {
+  "harness (score.py run of the submitted detector)": 0.9365905268705114,
+  "tipmonitor predict (batch)": 0.9365285634994508,
+  "pipeline used before this package (batch)": 0.9365285634994508
+ },
+ "max_peak_difference": {
+  "harness (score.py run of the submitted detector)": 0.0,
+  "tipmonitor predict (batch)": 0.0003284535937123634,
+  "pipeline used before this package (batch)": 0.0003284535937123634
+ },
+ "sets": {
+  "public_val": {
+   "scans": 50,
+   "at_tau_submitted": {
+    "macro_f1": 0.8799498746867169,
+    "latency_mean": 91.7,
+    "latency_median": 5.0,
+    "clean_alarms": 2,
+    "clean_scans": 10
+   },
+   "at_tau_reported": {
+    "macro_f1": 0.8799498746867169,
+    "latency_mean": 91.675,
+    "latency_median": 5.0,
+    "clean_alarms": 2,
+    "clean_scans": 10
+   },
+   "scans_whose_alarm_line_changes": [
+    "scan_val_032"
+   ]
+  },
+  "d2b": {
+   "scans": 960,
+   "at_tau_submitted": {
+    "macro_f1": 0.8667478187926483,
+    "latency_mean": 88.97135416666667,
+    "latency_median": 5.0,
+    "clean_alarms": 0,
+    "clean_scans": 192
+   },
+   "at_tau_reported": {
+    "macro_f1": 0.8667478187926483,
+    "latency_mean": 88.96744791666667,
+    "latency_median": 5.0,
+    "clean_alarms": 0,
+    "clean_scans": 192
+   },
+   "scans_whose_alarm_line_changes": [
+    "sim_20261304_00196",
+    "sim_20261304_00361",
+    "sim_20261304_00604"
+   ]
+  },
+  "release_test": {
+   "scans": 480,
+   "at_tau_submitted": {
+    "macro_f1": 0.8773817664966733,
+    "latency_mean": 91.91145833333333,
+    "latency_median": 4.0,
+    "clean_alarms": 0,
+    "clean_scans": 96
+   },
+   "at_tau_reported": {
+    "macro_f1": 0.8773817664966733,
+    "latency_mean": 91.90885416666667,
+    "latency_median": 4.0,
+    "clean_alarms": 0,
+    "clean_scans": 96
+   },
+   "scans_whose_alarm_line_changes": [
+    "scan_extra_000361"
+   ]
+  },
+  "d3": {
+   "scans": 480,
+   "at_tau_submitted": {
+    "macro_f1": 0.8661231400690369,
+    "latency_mean": 84.734375,
+    "latency_median": 4.0,
+    "clean_alarms": 0,
+    "clean_scans": 96
+   },
+   "at_tau_reported": {
+    "macro_f1": 0.8661231400690369,
+    "latency_mean": 84.7265625,
+    "latency_median": 4.0,
+    "clean_alarms": 0,
+    "clean_scans": 96
+   },
+   "scans_whose_alarm_line_changes": [
+    "sim_20261303_00107",
+    "sim_20261303_00171",
+    "sim_20261303_00398"
+   ]
+  }
+ },
+ "tau_submitted": 0.9365905268705114,
+ "tau_reported": 0.9365285634994508
+}

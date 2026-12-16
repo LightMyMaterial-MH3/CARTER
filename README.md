@@ -34,7 +34,7 @@ None of these scans was used for training.
 
 | Set | Scans | What it is | Used for |
 |---|---|---|---|
-| Public val | 50 (10 clean) | The organizers' public validation scans | Reporting only |
+| Public val | 50 (10 clean) | The organizers' public validation scans | Reporting; its 10 clean scans help set the threshold, so not held out |
 | d2b | 960 (192 clean) | Our simulated scans, analytic scenes, fresh seeds | Choosing between models |
 | d3 | 480 (96 clean) | Our simulated scans, analytic scenes, fresh seeds | Final check, opened once after the system was frozen |
 | ext_final | 130 (28 clean) | Simulated scans of real AFM height maps (SimuScan, afMLevel and AFMDB collections), imaged by the organizers' simulator | Final check on real-image scenes, opened once after the freeze |
@@ -52,33 +52,60 @@ CC BY 4.0; the tip, its damage and the noise come from the organizers' simulator
 | AFMDB (PSDI), DNA scans in Bruker `.spm` format | https://data-collections.psdi.ac.uk/communities/afmdb | 15 |
 
 ### Metrics
+- **Latency,** the organizers' primary criterion: lines between the true onset and the alarm. A
+  missed or premature alarm counts as the rest of the scan.
+- **L_mix:** the mean latency over damaged scans, weighted like the hidden test: 0.86 on d3
+  (analytic scenes) and 0.07 each on the SimuScan and afMLevel scans of ext_final.
 - **Macro-F1:** the official score, the F1 averaged over the five classes. A scan with no alarm
   counts as clean.
 - **Clean alarms:** clean scans on which the detector raises an alarm. The organizers ask for at
   most 5%.
-- **Latency:** lines between the true onset and the alarm. A missed or premature alarm counts as
-  the rest of the scan.
 - **Threshold:** for every row, the organizers' `calibrate_threshold` on the 40 public clean scans.
   Brackets are 95% intervals from resampling base surfaces.
 
 ### Scores
-| | Public val | d3 | d3 clean alarms | ext_final | ext_final clean alarms | `release_test` | `release_test` clean alarms |
-|---|---|---|---|---|---|---|---|
-| **This system** | **0.880** | **0.866** [0.835, 0.896] | **0 / 96** | 0.447 | 12 / 28 | **0.877** [0.847, 0.906] | **0 / 96** |
-| Organizers' baseline | 0.251 | 0.179 [0.150, 0.207] | 15 / 96 | 0.209 | 0 / 28 | | |
+d3 is the headline: it is held out and was opened once, after the freeze. Public val is not held
+out: its 10 clean scans are among the 40 that set the threshold, and earlier design choices were
+looked at on it.
 
-- **Median alarm delay on d3: 4 lines.** The baseline's is 226.
+| | d3 | `release_test` | ext_final | Public val (not held out) |
+|---|---|---|---|---|
+| **Latency mean / median (lines)** | **85 / 4** | 92 / 4 | 286 / 223 | 92 / 5 |
+| Baseline | 345 / 226 | | 381 / 325 | 283 / 184 |
+| **Macro-F1** | **0.866** [0.835, 0.896] | 0.877 [0.847, 0.906] | 0.447 [0.352, 0.533] | 0.880 [0.766, 0.959] |
+| Baseline | 0.179 [0.150, 0.207] | | 0.209 | 0.251 |
+| **Clean alarms** | **0 / 96** | 0 / 96 | 12 / 28 | 2 / 10 |
+| Baseline | 15 / 96 | | 0 / 28 | 1 / 10 |
+
+"Baseline" is the organizers' baseline detector.
+
+- **Latency.** The median alarm on d3 comes 4 lines after onset; the baseline's comes after 226.
+  L_mix is 117 lines, against 354 for the baseline (difference 237 lines [212, 262]) and 534 for
+  never raising an alarm.
 - **Seed spread.** The stream model was trained with three seeds. The submitted one, seed 0, was
-  the only one trained before the freeze, and it scores highest. Over the three seeds, macro-F1 on
-  d2b is 0.837 ± 0.029 (0.867, 0.834, 0.810). Every seed keeps 0 clean alarms on d2b and
+  the only one trained before the freeze, and it scored best of the three on d2b (0.867, 0.834,
+  0.810) and on `release_test` (0.877, 0.836, 0.809). A retrained model should expect a macro-F1
+  of about 0.84. Seeds 1 and 2 were not scored on d3. Every seed keeps 0 clean alarms on d2b and
   `release_test`.
-- **Tip radius RMSE on public val:** 7.7 / 5.2 nm (mean / median), against 12.1 / 9.6 nm for the
-  baseline.
+- **Tip radius RMSE** (blunting and fracture scans, from the onset, the organizers' `radius_rmse`):
+  7.6 / 4.6 nm (mean / median) on d3 and 7.7 / 5.1 nm on public val. On public val the baseline
+  scores 12.1 / 9.6 nm, and a constant 21.8 nm (the median radius of the public train scans) scores
+  9.7 / 10.1 nm. The hidden-test CSV has no radius column, so the radius is scored here only.
 - **`release_test` shares the simulator with our own sets.** It shows that the scores do not depend
   on our particular seeds and code. It does not show transfer to new kinds of scenes; ext_final does.
-- **Main limitation: scenes built from real images.** The models were trained on simulated analytic
-  and composite scenes only, and 12 of the 28 clean real-image scans raise an alarm. On public val,
-  2 of the 10 clean scans raise an alarm, both on SimuScan scenes.
+- **ext_final per source is anecdotal.** It has 28 clean scans in all, and its AFMDB share has 15
+  scans and no clean one. Only the overall row is a result.
+
+### Limitations
+- **False alarms on real height maps.** On clean scans of real height maps the alarm probability
+  drifts upward and crosses the threshold on 12 of 28 in ext_final: these maps look slightly
+  damaged to a model trained on analytic scenes only, and in a controlled test objects that first
+  appear late in a clean scan were enough to raise the alarm (`docs/false_alarms.md`, branch
+  `analysis/false-alarms`).
+- **Missed double tips.** Most missed double tips, with a faint ghost or a ghost that overlaps its
+  own feature, print above the noise, so they are model failures rather than invisible damage;
+  catching them would add 0.068 macro-F1 on d2b (`docs/missed_detections.md`, branch
+  `analysis/missed-detections`).
 
 ## Data
 Every set is declared in `configs/data.yaml` with a role (train, calib, tau, select, final, report).
@@ -146,15 +173,26 @@ Every number in the Results section comes from a file in `results/`:
 |---|---|
 | `scores/stream_seed0.json` | Public val and d2b, the submitted system |
 | `scores/stream_seed0_release_test.json` | `release_test`, the submitted system (the set was called `volodymyr_eval` when this file was written) |
-| `scores/stream_seed1.json`, `scores/stream_seed2.json` | Seed spread: the same system with stream seeds 1 and 2 |
-| `final_look/submitted_system.txt`, `.json` | d3 and ext_final, opened once after the freeze, with per-source breakdown |
+| `scores/stream_seed1.json`, `scores/stream_seed2.json` | Seed spread: the same system with stream seeds 1 and 2, each with its own threshold |
+| `scores/radius_rmse.json` | Tip radius RMSE on public val, d2b and d3, with the baseline and constant references (`scripts/radius_rmse.py`) |
+| `scores/organizers_baseline_public_val.json` | The organizers' baseline on public val, run and scored with their `score.py` |
+| `scores/tau_check.json` | Both thresholds traced to their predictions, and every set scored under each (`scripts/tau_check.py`) |
+| `final_look/submitted_system.txt`, `.json` | d3 and ext_final, opened once after the freeze. The per-source rows of ext_final are anecdotal |
 | `final_look/with_end_of_frame_check.txt` | The same final look with the end-of-frame check on (ablation, not submitted) |
-| `final_look/latency_comparison.md`, `.json` | Weighted latency L_mix: submitted system, GLR v4, organizers' baseline, do-nothing |
-| `final_look/organizers_baseline.json`, `glr_v4.json` | Macro-F1 of the comparison detectors on the final sets |
+| `final_look/latency_comparison.md`, `.json` | L_mix: submitted system, GLR v4, organizers' baseline, never alarming |
+| `final_look/organizers_baseline.json`, `glr_v4.json` | Macro-F1 and latency of the comparison detectors on the final sets |
 
 The `final_look` files were produced by the pipeline used before this package was written.
 `tipmonitor` reproduced its outputs bit for bit on all 50 public val scans when it was written;
 `tests/test_submitted_system.py` keeps one of them (`scan_val_042`) as a golden test.
+
+**Which threshold the scores use.** The scores in `results/` use tau = 0.9365285634994508: the
+organizers' rule applied to the batch predictions (`tipmonitor predict`) of the 40 public clean
+scans. The submission and `configs/submission.yaml` use tau = 0.9365905268705114: the same rule
+applied to the submitted detector run through the organizers' harness. The two runs differ by at
+most 3.3e-4 in peak probability. Under either threshold every macro-F1, median latency and clean
+alarm count above is the same, and no mean latency moves by more than 0.03 lines; the alarm line
+of 1 to 3 scans per set moves (`scores/tau_check.json`).
 
 ## Submit
 The organizers' `blind_submit.py`, unmodified, runs the detector on the hidden test:
