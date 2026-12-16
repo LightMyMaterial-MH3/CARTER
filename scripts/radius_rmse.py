@@ -10,7 +10,8 @@ The organizers average radius RMSE over blunting and fracture scans only
 Each ``--tokens NAME=SET:FOLDER`` scores stored classifier tokens. Each
 ``--harness NAME=SET:FOLDER`` scores the ``tip_radius_per_line`` written by the organizers'
 ``score.py run`` (our detector or their baseline run through the harness). Two reference rows
-are added to every set:
+are added to every set. Every row is also split by class, and every prediction gets its mean gain
+over the constant, with a 95% interval from resampling base surfaces:
 
     nominal    2 nm on every line, what score.py stores when a detector returns no radius
     constant   the median post-onset radius of the public train blunting and fracture scans
@@ -61,6 +62,28 @@ def summary(values: list[float]) -> dict:
     return {"n": len(values), "mean": float(np.mean(values)), "median": float(np.median(values))}
 
 
+def by_class(values: list[float], records) -> dict:
+    """Summary per damage class (1 blunting, 2 fracture)."""
+    return {
+        str(c): summary([v for v, r in zip(values, records, strict=True) if r.cls == c])
+        for c in sorted({r.cls for r in records})
+    }
+
+
+def gain_interval(gain: np.ndarray, records, draws: int = 3000, seed: int = 0) -> list[float]:
+    """95% interval of the mean per-scan gain, resampling base surfaces."""
+    groups: dict[str, list[int]] = {}
+    for i, r in enumerate(records):
+        groups.setdefault(r.group_id, []).append(i)
+    members = list(groups.values())
+    rng = np.random.default_rng(seed)
+    means = []
+    for _ in range(draws):
+        picked = np.concatenate([members[k] for k in rng.integers(0, len(members), len(members))])
+        means.append(gain[picked].mean())
+    return [float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))]
+
+
 def parse_source(text: str) -> tuple[str, str, Path]:
     """Split NAME=SET:FOLDER."""
     name, rest = text.split("=", 1)
@@ -99,6 +122,7 @@ def main() -> None:
         records = [r for r in read_set(config, set_name).records if r.cls in metrics.RADIUS_CLASSES]
         truths = {r.scan_id: r.stored_radius() for r in records}
         rows: dict = {}
+        scored: dict = {}
         for name, wanted, folder, kind in sources:
             if wanted != set_name:
                 continue
@@ -110,13 +134,28 @@ def main() -> None:
                     else:
                         predicted = z["tip_radius_per_line"]
                 values.append(metrics.radius_rmse(predicted, truths[r.scan_id], r.onset))
-            rows[name] = {**summary(values), "source": kind, "folder": str(folder)}
+            scored[name] = values
+            rows[name] = {
+                **summary(values),
+                "by_class": by_class(values, records),
+                "source": kind,
+                "folder": str(folder),
+            }
         for name, value in (("nominal", NOMINAL_RADIUS_NM), ("constant", constant)):
             values = [
                 metrics.radius_rmse(np.full(t.size, value), t, r.onset)
                 for r, t in ((r, truths[r.scan_id]) for r in records)
             ]
-            rows[name] = {**summary(values), "source": "reference"}
+            scored[name] = values
+            rows[name] = {**summary(values), "by_class": by_class(values, records)}
+            rows[name]["source"] = "reference"
+        for name in [n for n in scored if n not in ("nominal", "constant")]:
+            gain = np.array(scored["constant"]) - np.array(scored[name])
+            rows[name]["mean_gain_over_constant"] = {
+                "mean": float(gain.mean()),
+                "interval_95": gain_interval(gain, records),
+                "scans_better": int((gain > 0).sum()),
+            }
         report["sets"][set_name] = rows
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1) + "\n")
