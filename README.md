@@ -38,6 +38,10 @@ were opened once, after the system was frozen.
 | **This system** | **0.866** [0.835, 0.896] | **0 / 96** | 0.447 | 12 / 28 | **0.880** |
 | Organizers' baseline | 0.179 [0.150, 0.207] | 15 / 96 | 0.209 | 0 / 28 | 0.251 |
 
+- **Independent-seed check:** on the 480 pinned scans of `release_test`, generated with independent
+  seeds in the organizers' release format, macro-F1 is 0.877 [0.847, 0.906] with 0 of 96 clean
+  scans raising an alarm. These scans come from the same simulator family, so they test for
+  overfitting to our seeds and code, not for domain shift.
 - **Median alarm delay on d3: 4 lines.** The baseline's is 226.
 - **Tip radius RMSE on public val:** 7.7 / 5.2 nm (mean / median), against 12.1 / 9.6 nm for the
   baseline.
@@ -75,6 +79,7 @@ Place the organizers' challenge package so that `data/raw/c310/code` holds their
 tipmonitor decode                                    # public train and val containers to npz
 tipmonitor simulate train_v1 d1 train_v2 train_v3    # training sets, replayed from their seeds
 tipmonitor simulate c1 d2b d3                        # evaluation sets
+tipmonitor rebuild release_train                     # optional extra training scans, from their manifest
 tipmonitor audit                                     # no base surface shared with training
 tipmonitor train stream --config configs/stream.yaml --out outputs/stream --seed 0
 tipmonitor train classifier --config configs/classifier.yaml --out outputs/classifier_s0 --seed 0
@@ -109,5 +114,11 @@ Pass the threshold exactly as written in `configs/submission.yaml`.
 `pytest` runs the tests. `tests/test_submitted_system.py` checks that the detector reproduces the
 submitted system's outputs bit for bit on a public validation scan.
 
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the change process and what is frozen.
+
 ## Prior work and AI assistance
 See [PRIOR_WORK.md](PRIOR_WORK.md).
+
+## Licence
+MIT, see [LICENSE](LICENSE). The organizers' simulator and evaluation code are not included.
