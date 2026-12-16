@@ -1,0 +1,24 @@
+# Streaming detector: a 2-D patch encoder per line, a lagged reference, a causal GRU.
+model:
+  d: 128              # line embedding size
+  h: 128              # GRU width
+  gru_layers: 2
+  gap: 64             # the reference window ends this many lines before the current line
+  history: 512        # and spans at most this many lines
+
+train:
+  sets: [train_v1, d1, public_train_deg]
+  holdout_fraction: 0.1   # by base surface; monitored, never used to pick a checkpoint
+  steps: 2000
+  batch: 8
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_steps: 100
+  grad_clip: 1.0
+  workers: 4
+  limit: null          # set to a few scans for a quick check of the training code
+
+loss:
+  silent_max: 0.5     # weight of the penalty on the highest score of lines that must stay silent
+  radius: 0.2         # weight of the tip radius regression
+  damage_class: 0.2   # weight of the per-line damage class

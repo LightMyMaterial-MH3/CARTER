@@ -1,0 +1,45 @@
+# Data used by every model. Paths are relative to the repository root.
+#
+# Roles decide what a set may be used for:
+#   train   fitted by the models
+#   calib   held-out simulated clean scans, for false-alarm checks
+#   tau     the 40 public clean scans that set the official threshold; never fitted
+#   select  model selection
+#   final   opened once, after the system was frozen
+#   report  public validation scans, reported only
+
+paths:
+  organizers: data/raw/c310/code        # the organizers' package (simulator and evaluation)
+  public_manifests: data/raw/c310/data/release
+  public_scans: data/processed/c310     # decoded public scans, one npz per scan
+  cache: data/sim/cache_cls             # preprocessed float16 copies for classifier training
+
+preprocess:
+  warmup: 32          # early lines used for the noise estimate and the frozen x profile
+
+augment:
+  p_mirror: 0.5       # mirror x and swap trace and retrace, all classes except debris
+  p_flip_clean: 0.5   # flip y, clean scans only
+  p_noise: 0.3        # extra independent noise, up to the simulator's maximum
+
+labels:
+  snr_clip: 10.0      # weight of a positive line is clip(SNR / snr_clip, 0.1, 1)
+
+# Generation recipes:
+#   analytic  class x pixel size x the six analytic surface kinds
+#   mixed     the same grid plus three composite scenes and random surface transforms
+sets:
+  train_v1: {role: train, path: data/sim/train_v1, recipe: {plan: mixed, base_seed: 20261501, n_per_cell: 16}}
+  d1: {role: train, path: data/sim/d1, recipe: {plan: analytic, base_seed: 20261214, n_per_cell: 8}}
+  train_v2: {role: train, path: data/sim/cache_cls/sim_train_v2, cache_only: true,
+             recipe: {plan: mixed, base_seed: 20261506, n_per_cell: 16}}
+  train_v3: {role: train, path: data/sim/cache_cls/sim_train_v3, cache_only: true,
+             recipe: {plan: mixed, base_seed: 20261507, n_per_cell: 16}}
+  public_train_deg: {role: train, path: "public:train", filter: {not_cls: [0]}}
+  public_tau_train: {role: tau, path: "public:train", filter: {cls: [0]}}
+  public_tau_val: {role: tau, path: "public:val", filter: {cls: [0]}}
+  public_val: {role: report, path: "public:val"}
+  c1: {role: calib, path: data/sim/c1, recipe: {plan: analytic, base_seed: 20261301, n_per_cell: 32, classes: [0]}}
+  d2: {role: select, path: data/sim/d2, recipe: {plan: analytic, base_seed: 20261302, n_per_cell: 8}}
+  d2b: {role: select, path: data/sim/d2b, recipe: {plan: analytic, base_seed: 20261304, n_per_cell: 16}}
+  d3: {role: final, path: data/sim/d3, recipe: {plan: analytic, base_seed: 20261303, n_per_cell: 8}}
