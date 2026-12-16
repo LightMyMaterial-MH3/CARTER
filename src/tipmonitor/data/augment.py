@@ -28,7 +28,9 @@ def augment_raw(trace, retrace, cls: int, sigma_now: float, rng, settings: dict)
     ``settings`` holds the probabilities ``p_mirror``, ``p_flip_clean`` and ``p_noise``.
     """
     if cls != DEBRIS and rng.uniform() < settings["p_mirror"]:
-        trace, retrace = np.ascontiguousarray(retrace[:, ::-1]), np.ascontiguousarray(trace[:, ::-1])
+        mirrored_trace = np.ascontiguousarray(retrace[:, ::-1])
+        mirrored_retrace = np.ascontiguousarray(trace[:, ::-1])
+        trace, retrace = mirrored_trace, mirrored_retrace
     if cls == 0 and rng.uniform() < settings["p_flip_clean"]:
         trace, retrace = np.ascontiguousarray(trace[::-1]), np.ascontiguousarray(retrace[::-1])
     if rng.uniform() < settings["p_noise"]:

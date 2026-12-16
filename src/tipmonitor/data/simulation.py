@@ -154,9 +154,7 @@ def composite_surface(name: str, seed: int, pixel_nm: float) -> np.ndarray:
         upper_count = max(1, int(_feature_count(upper, pixel_nm, 1.0) * cut / depth))
         lower_count = max(1, int(_feature_count(lower, pixel_nm, 1.0) * (depth - cut) / depth))
         _stamp_features(surface, upper, pixel_nm, rng, upper_count, lambda: rng.uniform(0, cut))
-        _stamp_features(
-            surface, lower, pixel_nm, rng, lower_count, lambda: rng.uniform(cut, depth)
-        )
+        _stamp_features(surface, lower, pixel_nm, rng, lower_count, lambda: rng.uniform(cut, depth))
     elif name == "composite_entering":
         base = ("beads", "linear_fibers", "circular_fibers", "pores")[int(rng.integers(4))]
         count = _feature_count(base, pixel_nm, rng.uniform(0.3, 1.0))

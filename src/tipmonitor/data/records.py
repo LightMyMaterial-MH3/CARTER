@@ -45,7 +45,7 @@ class ScanRecord:
     def change_l2(self) -> np.ndarray | None:
         """Per-line norm of the image change, stored for simulated scans only."""
         with np.load(self.path) as z:
-            return z["d_l2"] if "d_l2" in z else None
+            return z.get("d_l2")
 
     def line_targets(self) -> np.ndarray:
         """Per-line targets, see :func:`tipmonitor.data.labels.line_targets`."""
@@ -124,7 +124,15 @@ def _simulated_source(entry: dict) -> str:
 def read_simulated(folder: Path, name: str) -> list[ScanRecord]:
     """Read a simulated set written by :mod:`tipmonitor.data.simulation`."""
     entries = json.loads((folder / "manifest.json").read_text())
-    kept = ("seed", "surface_seed", "tip_seed", "confounders", "line_rate_hz", "scene", "transforms")
+    kept = (
+        "seed",
+        "surface_seed",
+        "tip_seed",
+        "confounders",
+        "line_rate_hz",
+        "scene",
+        "transforms",
+    )
     return [
         ScanRecord(
             scan_id=e["scan_id"],

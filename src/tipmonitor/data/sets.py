@@ -59,12 +59,13 @@ def in_holdout(group_id: str, fraction: float) -> bool:
 def training_records(
     config: DataConfig, names: list[str], holdout_fraction: float
 ) -> tuple[list[ScanRecord], list[ScanRecord]]:
-    """Return the fit and hold-out records of the named training sets, after checking their roles."""
+    """Return the fit and hold-out records of the named training sets, checking their roles."""
     fit, holdout = [], []
     for name in names:
         scan_set = read_set(config, name)
         if scan_set.role != TRAIN:
-            raise ValueError(f"set {name} has role {scan_set.role!r}; only {TRAIN!r} sets are fitted")
+            message = f"set {name} has role {scan_set.role!r}; only {TRAIN!r} sets are fitted"
+            raise ValueError(message)
         for record in scan_set.records:
             if record.origin.startswith("public") and record.cls == 0:
                 raise ValueError("public clean scans set the threshold and are never fitted")

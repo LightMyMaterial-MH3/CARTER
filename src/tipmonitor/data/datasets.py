@@ -75,6 +75,8 @@ class StreamScans(Dataset):
         radius_known = np.isfinite(radius) & (radius > 0)
         log_radius = np.log(np.where(radius_known, radius, 2.0) / 2.0)
         offsets = np.stack([scan["off_trace"], scan["off_retrace"]], 1)
+        log_radius = np.where(radius_known, log_radius, 0).astype(np.float32)
+        line_cls = np.where(damaged > 0, record.cls - 1, -1).astype(np.int64)
 
         return {
             "trace": torch.from_numpy(np.ascontiguousarray(scan["trace"], np.float32)),
@@ -89,9 +91,9 @@ class StreamScans(Dataset):
             "silent": torch.from_numpy(must_stay_silent.astype(np.float32)),
             "weight": torch.from_numpy(weights),
             "since_visible": torch.from_numpy(np.maximum(y - first_damaged, 0).astype(np.float32)),
-            "log_radius": torch.from_numpy(np.where(radius_known, log_radius, 0).astype(np.float32)),
+            "log_radius": torch.from_numpy(log_radius),
             "radius_known": torch.from_numpy(radius_known.astype(np.float32)),
-            "line_cls": torch.from_numpy(np.where(damaged > 0, record.cls - 1, -1).astype(np.int64)),
+            "line_cls": torch.from_numpy(line_cls),
         }
 
 
