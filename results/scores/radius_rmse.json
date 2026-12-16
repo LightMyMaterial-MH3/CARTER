@@ -1,0 +1,259 @@
+{
+ "metric": "organizers' metrics.radius_rmse from the true onset, nm",
+ "classes": [
+  1,
+  2
+ ],
+ "constant_nm": 21.836553832531127,
+ "sets": {
+  "public_val": {
+   "submitted": {
+    "n": 20,
+    "mean": 7.692220968950801,
+    "median": 5.136276866485469,
+    "by_class": {
+     "1": {
+      "n": 10,
+      "mean": 4.82311264484741,
+      "median": 3.4300879801339166
+     },
+     "2": {
+      "n": 10,
+      "mean": 10.561329293054191,
+      "median": 10.336752468316638
+     }
+    },
+    "source": "tokens",
+    "folder": "outputs/predictions",
+    "mean_gain_over_constant": {
+     "mean": 2.030329431633009,
+     "interval_95": [
+      -1.0911290658660386,
+      4.8662525019648655
+     ],
+     "scans_better": 13
+    }
+   },
+   "submitted_harness": {
+    "n": 20,
+    "mean": 7.69234342225692,
+    "median": 5.13597000163967,
+    "by_class": {
+     "1": {
+      "n": 10,
+      "mean": 4.823256822627007,
+      "median": 3.4300947196630815
+     },
+     "2": {
+      "n": 10,
+      "mean": 10.561430021886833,
+      "median": 10.33727119241435
+     }
+    },
+    "source": "harness",
+    "folder": "../project/results/official/cls_nn_s1patch2d_v5ens_val",
+    "mean_gain_over_constant": {
+     "mean": 2.030206978326889,
+     "interval_95": [
+      -1.0912566090323577,
+      4.866237749436433
+     ],
+     "scans_better": 13
+    }
+   },
+   "organizers_baseline": {
+    "n": 20,
+    "mean": 12.069273744949005,
+    "median": 9.58085911430481,
+    "by_class": {
+     "1": {
+      "n": 10,
+      "mean": 7.156405397285631,
+      "median": 3.9303080916786444
+     },
+     "2": {
+      "n": 10,
+      "mean": 16.982142092612378,
+      "median": 16.95900023641699
+     }
+    },
+    "source": "harness",
+    "folder": "outputs/radius_rmse/organizers_baseline_public_val",
+    "mean_gain_over_constant": {
+     "mean": -2.346723344365194,
+     "interval_95": [
+      -7.152687300619863,
+      2.4047558813198218
+     ],
+     "scans_better": 11
+    }
+   },
+   "nominal": {
+    "n": 20,
+    "mean": 17.567115020891528,
+    "median": 15.815667859047945,
+    "by_class": {
+     "1": {
+      "n": 10,
+      "mean": 12.675195626915924,
+      "median": 10.640746690566363
+     },
+     "2": {
+      "n": 10,
+      "mean": 22.459034414867126,
+      "median": 23.80504137954564
+     }
+    },
+    "source": "reference"
+   },
+   "constant": {
+    "n": 20,
+    "mean": 9.72255040058381,
+    "median": 10.140472436456044,
+    "by_class": {
+     "1": {
+      "n": 10,
+      "mean": 10.509689927786555,
+      "median": 10.140472436456044
+     },
+     "2": {
+      "n": 10,
+      "mean": 8.935410873381064,
+      "median": 10.373795243976064
+     }
+    },
+    "source": "reference"
+   }
+  },
+  "d2b": {
+   "submitted": {
+    "n": 384,
+    "mean": 6.341137018889945,
+    "median": 4.54406691014011,
+    "by_class": {
+     "1": {
+      "n": 192,
+      "mean": 4.522654454213382,
+      "median": 3.5678894471112566
+     },
+     "2": {
+      "n": 192,
+      "mean": 8.159619583566508,
+      "median": 5.936444059811727
+     }
+    },
+    "source": "tokens",
+    "folder": "outputs/predictions",
+    "mean_gain_over_constant": {
+     "mean": 2.602490243959691,
+     "interval_95": [
+      1.9904187178233725,
+      3.200983256404538
+     ],
+     "scans_better": 296
+    }
+   },
+   "nominal": {
+    "n": 384,
+    "mean": 18.453799161677228,
+    "median": 16.638206069711664,
+    "by_class": {
+     "1": {
+      "n": 192,
+      "mean": 18.073817414162914,
+      "median": 16.797021496464726
+     },
+     "2": {
+      "n": 192,
+      "mean": 18.83378090919154,
+      "median": 16.510267408104568
+     }
+    },
+    "source": "reference"
+   },
+   "constant": {
+    "n": 384,
+    "mean": 8.943627262849636,
+    "median": 8.928975324700819,
+    "by_class": {
+     "1": {
+      "n": 192,
+      "mean": 8.96426464656996,
+      "median": 9.05197087471949
+     },
+     "2": {
+      "n": 192,
+      "mean": 8.922989879129313,
+      "median": 8.770238065948707
+     }
+    },
+    "source": "reference"
+   }
+  },
+  "d3": {
+   "submitted_batch": {
+    "n": 192,
+    "mean": 7.556620973468551,
+    "median": 4.5823145702407455,
+    "by_class": {
+     "1": {
+      "n": 96,
+      "mean": 4.1116052027585726,
+      "median": 3.3991267523788364
+     },
+     "2": {
+      "n": 96,
+      "mean": 11.001636744178528,
+      "median": 8.157663141907445
+     }
+    },
+    "source": "tokens",
+    "folder": "../project/outputs/cls_preds/v5ens/d3",
+    "mean_gain_over_constant": {
+     "mean": 0.8460207515054873,
+     "interval_95": [
+      -0.0948614275988973,
+      1.77470574533716
+     ],
+     "scans_better": 124
+    }
+   },
+   "nominal": {
+    "n": 192,
+    "mean": 20.71218594399844,
+    "median": 20.293764488766094,
+    "by_class": {
+     "1": {
+      "n": 96,
+      "mean": 19.55916003944253,
+      "median": 19.674742676064994
+     },
+     "2": {
+      "n": 96,
+      "mean": 21.86521184855435,
+      "median": 21.54733533899303
+     }
+    },
+    "source": "reference"
+   },
+   "constant": {
+    "n": 192,
+    "mean": 8.402641724974039,
+    "median": 8.579183492659112,
+    "by_class": {
+     "1": {
+      "n": 96,
+      "mean": 8.426047389894356,
+      "median": 8.704229520329445
+     },
+     "2": {
+      "n": 96,
+      "mean": 8.37923606005372,
+      "median": 8.059540608476587
+     }
+    },
+    "source": "reference"
+   }
+  }
+ }
+}

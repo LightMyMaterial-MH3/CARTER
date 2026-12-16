@@ -1,0 +1,99 @@
+{
+ "n_scans": 50,
+ "tau": 0.5000257179162494,
+ "false_alarm_rate_clean": 0.1,
+ "meets_far_target": false,
+ "target_far": 0.05,
+ "latency_lines": {
+  "n": 40,
+  "mean": 283.175,
+  "median": 184.0
+ },
+ "latency_lines_by_class": {
+  "1": {
+   "n": 10,
+   "mean": 234.5,
+   "median": 143.5
+  },
+  "2": {
+   "n": 10,
+   "mean": 254.6,
+   "median": 197.0
+  },
+  "3": {
+   "n": 10,
+   "mean": 414.1,
+   "median": 448.0
+  },
+  "4": {
+   "n": 10,
+   "mean": 229.5,
+   "median": 132.5
+  }
+ },
+ "latency_lines_valid_triggers_only": {
+  "n": 16,
+  "mean": 108.6875,
+  "median": 104.5
+ },
+ "trigger_outcomes_degraded": {
+  "valid": 16,
+  "premature": 1,
+  "missed": 23
+ },
+ "macro_f1": 0.2514112554112554,
+ "f1_by_class": [
+  0.42857142857142855,
+  0.48,
+  0.18181818181818182,
+  0.0,
+  0.16666666666666666
+ ],
+ "confusion_true_by_predicted": [
+  [
+   9,
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   3,
+   6,
+   0,
+   0,
+   1
+  ],
+  [
+   6,
+   3,
+   1,
+   0,
+   0
+  ],
+  [
+   10,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   5,
+   0,
+   0,
+   1
+  ]
+ ],
+ "radius_rmse_nm_classes_1_2": {
+  "n": 0,
+  "mean": null,
+  "median": null
+ },
+ "surface_rmse_nm_degraded": {
+  "n": 0,
+  "mean": null,
+  "median": null
+ }
+}
