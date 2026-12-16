@@ -1,0 +1,16 @@
+official tau 0.9365285634994508 (stream only 0.9365285634994508); rescue active: True
+d3             F1 0.874 CI [0.843, 0.903] per-class [0.838, 0.968, 0.887, 0.78, 0.895] latency 84.7/4 {'valid': 347, 'premature': 0, 'missed': 37} clean FA 0/96
+               without rescue: F1 0.866 outcomes {'valid': 343, 'premature': 0, 'missed': 41}
+               clean FA by source (stream / with rescue): {'analytic': {'n': 96, 'stream': 0, 'with_rescue': 0}}
+ext_final      F1 0.464 CI [0.368, 0.554] per-class [0.471, 0.566, 0.421, 0.5, 0.364] latency 286.0/223 {'valid': 54, 'premature': 24, 'missed': 24} clean FA 12/28
+               without rescue: F1 0.447 outcomes {'valid': 51, 'premature': 24, 'missed': 27}
+               clean FA by source (stream / with rescue): {'afMLevel': {'n': 7, 'stream': 3, 'with_rescue': 3}, 'SimuScan': {'n': 21, 'stream': 9, 'with_rescue': 9}}
+ext_final@SimuScan F1 0.446 CI [0.336, 0.541] per-class [0.533, 0.571, 0.424, 0.558, 0.143] latency 244.5/176 {'valid': 38, 'premature': 14, 'missed': 12} clean FA 9/21
+               without rescue: F1 0.446 outcomes {'valid': 38, 'premature': 14, 'missed': 12}
+               clean FA by source (stream / with rescue): {'SimuScan': {'n': 21, 'stream': 9, 'with_rescue': 9}}
+ext_final@afMLevel F1 0.380 CI [0.221, 0.521] per-class [0.5, 0.444, 0.0, 0.421, 0.533] latency 384.8/327 {'valid': 10, 'premature': 8, 'missed': 5} clean FA 3/7
+               without rescue: F1 0.354 outcomes {'valid': 8, 'premature': 8, 'missed': 7}
+               clean FA by source (stream / with rescue): {'afMLevel': {'n': 7, 'stream': 3, 'with_rescue': 3}}
+ext_final@AFMDB F1 0.400 CI [0.133, 0.591] per-class [0.0, 0.667, 0.5, 0.333, 0.5] latency 311.3/218 {'valid': 6, 'premature': 2, 'missed': 7} clean FA 0/0
+               without rescue: F1 0.367 outcomes {'valid': 5, 'premature': 2, 'missed': 8}
+               clean FA by source (stream / with rescue): {}

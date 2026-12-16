@@ -1,0 +1,77 @@
+{
+ "tau": 0.9743457436561586,
+ "sets": {
+  "public_val": {
+   "scans": 50,
+   "macro_f1": 0.8243935926773455,
+   "f1_by_class": [
+    0.696,
+    0.842,
+    0.9,
+    0.737,
+    0.947
+   ],
+   "latency_mean": 112.375,
+   "latency_median": 7.5,
+   "outcomes": {
+    "valid": 35,
+    "premature": 0,
+    "missed": 5
+   },
+   "clean_alarms": 2,
+   "clean_scans": 10,
+   "macro_f1_interval": [
+    0.700699604743083,
+    0.9212357742181542
+   ]
+  },
+  "d2b": {
+   "scans": 960,
+   "macro_f1": 0.834369056778344,
+   "f1_by_class": [
+    0.754,
+    0.874,
+    0.889,
+    0.708,
+    0.945
+   ],
+   "latency_mean": 108.49088541666667,
+   "latency_median": 6.0,
+   "outcomes": {
+    "valid": 643,
+    "premature": 0,
+    "missed": 125
+   },
+   "clean_alarms": 0,
+   "clean_scans": 192,
+   "macro_f1_interval": [
+    0.810688529562225,
+    0.8561672018692169
+   ]
+  },
+  "release_test": {
+   "scans": 480,
+   "macro_f1": 0.8355692681723228,
+   "f1_by_class": [
+    0.747,
+    0.842,
+    0.913,
+    0.732,
+    0.944
+   ],
+   "latency_mean": 122.39583333333333,
+   "latency_median": 6.0,
+   "outcomes": {
+    "valid": 319,
+    "premature": 0,
+    "missed": 65
+   },
+   "clean_alarms": 0,
+   "clean_scans": 96,
+   "macro_f1_interval": [
+    0.8016147779056203,
+    0.8657582825256932
+   ]
+  }
+ }
+}

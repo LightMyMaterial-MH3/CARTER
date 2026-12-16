@@ -116,11 +116,45 @@ tipmonitor audit                                     # no base surface shared wi
 tipmonitor train stream --config configs/stream.yaml --out outputs/stream --seed 0
 tipmonitor train classifier --config configs/classifier.yaml --out outputs/classifier_s0 --seed 0
 tipmonitor train classifier --config configs/classifier.yaml --out outputs/classifier_s1 --seed 1
-tipmonitor predict public_tau_train public_val d2b release_test --out outputs/predictions
-tipmonitor score public_val d2b release_test --predictions outputs/predictions
+tipmonitor predict public_tau_train public_val d2b d3 release_test --out outputs/predictions
+tipmonitor score public_val d2b d3 release_test --predictions outputs/predictions
 ```
 Training used a Kaggle 2x T4. The stream model trains in about 80 minutes and each classifier in
 a few hours. Inference runs on CPU.
+
+## Checkpoints
+The submitted system's weights are in `checkpoints/`, so a fresh clone runs it without training:
+
+| File | sha256 |
+|---|---|
+| `stream_seed0.pt` | `ec3e8e745a86737801b056606f2b7cf2708628dc73461fd417eda8a27a7393f0` |
+| `classifier_seed0.pt` | `2035c664eb64c8ae8151116f055e32ec9160c7be4a4f3ba0922eb6795fed7cc2` |
+| `classifier_seed1.pt` | `26b10fb08027e6d1054252f451e276a4c5b9870bef90c4cd9c1dec7485aac45a` |
+
+## Hidden test predictions
+`results/hidden_test/predictions.csv` is our submission for the organizers' 50 blinded scans
+(sha256 `b49bdad677af01be7a3231c576eec7d9964057041273b50437ac2820f7d670fb`). It was produced
+once, on Dec 16 at 17:05 CET, after the system was frozen, by the organizers' `blind_submit.py`,
+unmodified, with the checkpoints above and the threshold in `configs/submission.yaml`.
+`results/hidden_test/run_log.txt` records the hashes of the blind package, of the organizers'
+scripts, of each checkpoint and of the CSV. 39 of the 50 scans are flagged degraded.
+
+## Results files
+Every number in the Results section comes from a file in `results/`:
+
+| File | Contents |
+|---|---|
+| `scores/stream_seed0.json` | Public val and d2b, the submitted system |
+| `scores/stream_seed0_release_test.json` | `release_test`, the submitted system (the set was called `volodymyr_eval` when this file was written) |
+| `scores/stream_seed1.json`, `scores/stream_seed2.json` | Seed spread: the same system with stream seeds 1 and 2 |
+| `final_look/submitted_system.txt`, `.json` | d3 and ext_final, opened once after the freeze, with per-source breakdown |
+| `final_look/with_end_of_frame_check.txt` | The same final look with the end-of-frame check on (ablation, not submitted) |
+| `final_look/latency_comparison.md`, `.json` | Weighted latency L_mix: submitted system, GLR v4, organizers' baseline, do-nothing |
+| `final_look/organizers_baseline.json`, `glr_v4.json` | Macro-F1 of the comparison detectors on the final sets |
+
+The `final_look` files were produced by the pipeline used before this package was written.
+`tipmonitor` reproduced its outputs bit for bit on all 50 public val scans when it was written;
+`tests/test_submitted_system.py` keeps one of them (`scan_val_042`) as a golden test.
 
 ## Submit
 The organizers' `blind_submit.py`, unmodified, runs the detector on the hidden test:

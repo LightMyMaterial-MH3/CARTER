@@ -1,0 +1,54 @@
+{
+ "pred": "outputs/preds/baseline",
+ "tau_official": 0.5000256896018983,
+ "sets": {
+  "d3": {
+   "n": 480,
+   "macro_f1": 0.17944389426433327,
+   "f1_by_class": [
+    0.434,
+    0.301,
+    0.129,
+    0.0,
+    0.033
+   ],
+   "latency_mean": 344.984375,
+   "latency_median": 225.5,
+   "outcomes": {
+    "valid": 167,
+    "premature": 21,
+    "missed": 196
+   },
+   "clean_fa": 15,
+   "n_clean": 96,
+   "macro_f1_ci": [
+    0.1502202827472161,
+    0.20731850919162412
+   ]
+  },
+  "ext_final": {
+   "n": 130,
+   "macro_f1": 0.20933223864258346,
+   "f1_by_class": [
+    0.444,
+    0.464,
+    0.138,
+    0.0,
+    0.0
+   ],
+   "latency_mean": 381.3921568627451,
+   "latency_median": 324.5,
+   "outcomes": {
+    "valid": 30,
+    "premature": 2,
+    "missed": 70
+   },
+   "clean_fa": 0,
+   "n_clean": 28,
+   "macro_f1_ci": [
+    0.1550771717171717,
+    0.2628193378556962
+   ]
+  }
+ }
+}
