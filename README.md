@@ -42,7 +42,14 @@ None of these scans was used for training.
 
 The hidden test is about 86% analytic scenes and 14% SimuScan and afMLevel scenes, so d3 and
 ext_final together bracket it. ext_final was built by the hackathon prototype code, which is not
-part of this repository.
+part of this repository. Its surfaces are real AFM height maps from three public collections, all
+CC BY 4.0; the tip, its damage and the noise come from the organizers' simulator:
+
+| Collection | Source | ext_final scans |
+|---|---|---|
+| SimuScan (ORNL), `SyntheticAFM Datasets.zip` | https://zenodo.org/records/17037230 | 85 |
+| afMLevel (Heath AFM Lab), test images | https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data | 30 |
+| AFMDB (PSDI), DNA scans in Bruker `.spm` format | https://data-collections.psdi.ac.uk/communities/afmdb | 15 |
 
 ### Metrics
 - **Macro-F1:** the official score, the F1 averaged over the five classes. A scan with no alarm
