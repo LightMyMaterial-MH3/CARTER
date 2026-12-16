@@ -29,24 +29,49 @@ from line to line, and a tilt profile is frozen from the first 32 lines, which a
 the intact tip. One scan takes about 3 s on one CPU core.
 
 ## Results
-Every threshold below follows the organizers' rule: `calibrate_threshold` on the 40 public clean
-scans. The 480 simulated scans of d3 and the 130 simulated twins of real images in ext_final
-were opened once, after the system was frozen.
+### Evaluation sets
+None of these scans was used for training.
 
-| | d3 macro-F1 [95% CI] | d3 clean alarms | ext_final macro-F1 | ext_final clean alarms | Public val macro-F1 |
-|---|---|---|---|---|---|
-| **This system** | **0.866** [0.835, 0.896] | **0 / 96** | 0.447 | 12 / 28 | **0.880** |
-| Organizers' baseline | 0.179 [0.150, 0.207] | 15 / 96 | 0.209 | 0 / 28 | 0.251 |
+| Set | Scans | What it is | Used for |
+|---|---|---|---|
+| Public val | 50 (10 clean) | The organizers' public validation scans | Reporting only |
+| d2b | 960 (192 clean) | Our simulated scans, analytic scenes, fresh seeds | Choosing between models |
+| d3 | 480 (96 clean) | Our simulated scans, analytic scenes, fresh seeds | Final check, opened once after the system was frozen |
+| ext_final | 130 (28 clean) | Simulated scans of real AFM height maps (SimuScan, afMLevel and AFMDB collections), imaged by the organizers' simulator | Final check on real-image scenes, opened once after the freeze |
+| `release_test` | 480 (96 clean) | Analytic scans generated independently by a teammate, in the organizers' release format | Independent-seed check |
 
-- **Independent-seed check:** on the 480 pinned scans of `release_test`, generated with independent
-  seeds in the organizers' release format, macro-F1 is 0.877 [0.847, 0.906] with 0 of 96 clean
-  scans raising an alarm. These scans come from the same simulator family, so they test for
-  overfitting to our seeds and code, not for domain shift.
+The hidden test is about 86% analytic scenes and 14% SimuScan and afMLevel scenes, so d3 and
+ext_final together bracket it. ext_final was built by the hackathon prototype code, which is not
+part of this repository.
+
+### Metrics
+- **Macro-F1:** the official score, the F1 averaged over the five classes. A scan with no alarm
+  counts as clean.
+- **Clean alarms:** clean scans on which the detector raises an alarm. The organizers ask for at
+  most 5%.
+- **Latency:** lines between the true onset and the alarm. A missed or premature alarm counts as
+  the rest of the scan.
+- **Threshold:** for every row, the organizers' `calibrate_threshold` on the 40 public clean scans.
+  Brackets are 95% intervals from resampling base surfaces.
+
+### Scores
+| | Public val | d3 | d3 clean alarms | ext_final | ext_final clean alarms | `release_test` | `release_test` clean alarms |
+|---|---|---|---|---|---|---|---|
+| **This system** | **0.880** | **0.866** [0.835, 0.896] | **0 / 96** | 0.447 | 12 / 28 | **0.877** [0.847, 0.906] | **0 / 96** |
+| Organizers' baseline | 0.251 | 0.179 [0.150, 0.207] | 15 / 96 | 0.209 | 0 / 28 | | |
+
 - **Median alarm delay on d3: 4 lines.** The baseline's is 226.
+- **Seed spread.** The stream model was trained with three seeds. The submitted one, seed 0, was
+  the only one trained before the freeze, and it scores highest. Over the three seeds, macro-F1 on
+  d2b is 0.837 ± 0.029 (0.867, 0.834, 0.810). Every seed keeps 0 clean alarms on d2b and
+  `release_test`.
 - **Tip radius RMSE on public val:** 7.7 / 5.2 nm (mean / median), against 12.1 / 9.6 nm for the
   baseline.
-- **Main limitation:** scenes built from real images. The models were trained on simulated
-  analytic and composite scenes only, and 12 of the 28 clean real-image scans raise an alarm.
+- **`release_test` shares the simulator with our own sets.** It shows that the scores do not depend
+  on our particular seeds and code. It does not show transfer to new kinds of scenes; ext_final does.
+- **Main limitation: scenes built from real images.** The models were trained on simulated analytic
+  and composite scenes only, and 12 of the 28 clean real-image scans raise an alarm. On public val,
+  2 of the 10 clean scans raise an alarm, both on SimuScan scenes.
 
 ## Data
 Every set is declared in `configs/data.yaml` with a role (train, calib, tau, select, final, report).
