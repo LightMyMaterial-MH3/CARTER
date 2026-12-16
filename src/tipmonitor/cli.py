@@ -83,6 +83,29 @@ def predict(args) -> None:
         print(f"{name}: {len(records)} scans predicted")
 
 
+def replay(args) -> None:
+    """Evaluate on an organizer-format manifest by rebuilding its scans batch by batch."""
+    from tipmonitor.evaluation.replayed import balanced_subset, replay_and_predict
+    from tipmonitor.models.classifier import ScanClassifier
+    from tipmonitor.models.stream import StreamModel
+
+    config = _data_config(args)
+    submission = SubmissionConfig.load(args.submission)
+    entries = json.loads(Path(args.manifest).read_text())
+    if args.per_cell:
+        entries = balanced_subset(entries, args.per_cell)
+    count = replay_and_predict(
+        entries,
+        args.name,
+        config.root / config.raw["sets"][args.name]["path"],
+        Path(args.predictions),
+        [StreamModel.from_checkpoint(p) for p in submission.stream_checkpoints],
+        [ScanClassifier.from_checkpoint(p) for p in submission.classifier_checkpoints],
+        workers=args.workers,
+    )
+    print(f"{args.name}: {count} scans replayed and predicted")
+
+
 def score(args) -> None:
     """Score stored predictions with the official metrics."""
     from tipmonitor.data.sets import read_set
@@ -131,6 +154,15 @@ def main(argv: list[str] | None = None) -> None:
     command.add_argument("--submission", default="configs/submission.yaml")
     command.add_argument("--workers", type=int, default=4)
     command.set_defaults(run=predict)
+
+    command = commands.add_parser("replay", help=replay.__doc__)
+    command.add_argument("manifest")
+    command.add_argument("--name", required=True, help="set name in configs/data.yaml")
+    command.add_argument("--per-cell", type=int, help="balanced subset: scans per cell")
+    command.add_argument("--predictions", required=True)
+    command.add_argument("--submission", default="configs/submission.yaml")
+    command.add_argument("--workers", type=int, default=8)
+    command.set_defaults(run=replay)
 
     command = commands.add_parser("score", help=score.__doc__)
     command.add_argument("sets", nargs="+")

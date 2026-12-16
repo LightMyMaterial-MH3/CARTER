@@ -259,6 +259,42 @@ def simulate(spec: dict) -> tuple[dict, dict]:
     return arrays, label
 
 
+def replay_release_entry(entry: dict) -> tuple[dict, dict]:
+    """Rebuild one analytic scan from a manifest entry in the organizers' release format.
+
+    The entry already holds every random draw (surface seed, tip parameters, confounders, line
+    rate and noise seed), so the simulator reproduces the scan exactly. The label is returned in
+    this package's format, with the scene stored as ``surface_kind``.
+    """
+    from simulator.surfaces import generate_surface
+    from simulator.tips import CLASSES as TIP_CLASSES
+    from simulator.tips import tip_schedule
+    from simulator.twin import Confounders, simulate_scan
+
+    if entry["sample_source"] != "analytic":
+        raise ValueError(f"{entry['scan_id']}: only analytic scenes can be replayed")
+    pixel_nm = entry["pixel_size_nm"]
+    surface = generate_surface(
+        entry["sample_category"], seed=entry["surface_seed"], pixel_size_nm=pixel_nm
+    )
+    schedule = tip_schedule(
+        TIP_CLASSES[entry["degradation_class"]],
+        entry["onset_line"],
+        n_lines=N_LINES,
+        **entry["tip_params"],
+    )
+    scan = simulate_scan(
+        surface,
+        schedule,
+        pixel_nm,
+        seed=entry["seed"],
+        confounders=Confounders(**entry["confounders"]),
+        line_rate_hz=entry["line_rate_hz"],
+    )
+    arrays = {"height_trace": scan["height_trace"], "height_retrace": scan["height_retrace"]}
+    return arrays, dict(entry, surface_kind=entry["sample_category"])
+
+
 def cache_arrays(trace, retrace, warmup: int) -> dict:
     """Preprocess a scan into the float16 cache format used for classifier training."""
     scan = preprocess_scan(trace, retrace, warmup)
