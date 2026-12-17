@@ -18,6 +18,12 @@ from tipmonitor.detectors.surface import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.fixture(autouse=True)
+def blind_step_only(monkeypatch):
+    """Test the blind-tip debris step on its own; the tip-shape step has its own tests."""
+    monkeypatch.setenv("TIPMONITOR_TIP_SHAPE", "0")
+
+
 def dilate(surface, kernel):
     """Image of ``surface`` with one tip on every line, as the simulator's dilate_rows makes it."""
     h = kernel.shape[0] // 2

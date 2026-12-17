@@ -43,6 +43,7 @@ NOMINAL_RADIUS_NM = 2.0
 
 BLIND_DEBRIS_ENV = "TIPMONITOR_BLIND_DEBRIS"  # "0" turns the blind-tip debris step off
 DEBRIS_CLASS = 4
+TIP_SHAPE_ENV = "TIPMONITOR_TIP_SHAPE"
 BLIND_PIXEL_SIZE_NM = 1.0  # the step is used only at this pixel size
 BLIND_NOISE_MULTIPLIER = 2.0  # threshold t = 2 * sqrt(sigma_px^2 + sigma_line^2)
 BLIND_WINDOW_START = 32  # window = onset + 32 lines .. last line
@@ -165,6 +166,11 @@ def _radius_kernels(rounded_radius, pixel_size_nm, relief, half_angle_deg=HALF_A
     half_width = int(np.ceil(reach / float(pixel_size_nm)))
     kernels = np.stack([tip_kernel(r, pixel_size_nm, half_width, half_angle_deg) for r in unique])
     return kernels, index
+
+
+def tip_shape_enabled() -> bool:
+    """Return the default of the tip-shape step: on, unless ``TIPMONITOR_TIP_SHAPE=0``."""
+    return os.environ.get(TIP_SHAPE_ENV, "1").strip() not in ("0", "false", "False", "off")
 
 
 def blind_debris_enabled() -> bool:
@@ -307,6 +313,16 @@ def reconstruct_surface(
         info["reason"] = reason
         return erode_per_line(img, radius_per_line, pixel_size_nm, half_angle_deg), info
 
+    if class_probs is not None and p_per_line is not None and tip_shape_enabled():
+        from tipmonitor.detectors.tipshape import fitted_kernels
+
+        onset = onset_from_p(p_per_line)
+        predicted = int(np.argmax(np.asarray(class_probs, float)))
+        fitted = fitted_kernels(img, radius_per_line, pixel_size_nm, onset, predicted)
+        if fitted is not None:
+            kernels, rows, fit_info = fitted
+            info.update(tip_shape=True, onset=onset, **fit_info)
+            return erode_with_kernels(img, kernels, rows), info
     if not blind_debris:
         return plain("switched off")
     if class_probs is None or p_per_line is None:
