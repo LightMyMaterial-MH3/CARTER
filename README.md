@@ -169,17 +169,17 @@ Pass the threshold exactly as written in `configs/submission.yaml`.
 
 ## Surface reconstruction
 `TipMonitor.finalize()` also returns a surface: min(trace, retrace), levelled
-(`tipmonitor/detectors/levelling.py`), then eroded line by line with the organizers' cone-sphere tip
-at TipMonitor's own radius (`tipmonitor/detectors/surface.py`). On 92 fresh generated damaged scans,
-its surface RMSE is 3.20 nm against 3.47 nm for the organizers' baseline (difference −0.28 nm
-[−0.52, −0.05], better on 57) and 4.32 nm for the scorer's default. It is still worse than the
-baseline on debris at 5 nm/px and on gratings. These numbers are without the tip-shape step:
-for scans predicted fracture, double tip (5 nm/px) or debris, `tipmonitor/detectors/tipshape.py`
-replaces the radius tip from the onset with the organizers' simulator tip that best fits the image.
-Its gains so far come from the scans used to choose it and are not confirmed. It relies on the test
-tips being simulator tips, so set `TIPMONITOR_TIP_SHAPE=0` on real scans. Results, limits and
-timing are in [docs/surface_reconstruction.md](docs/surface_reconstruction.md); the numbers are in
-`results/scores/surface_rmse.json`.
+(`tipmonitor/detectors/levelling.py`), eroded line by line with the organizers' cone-sphere tip at
+TipMonitor's own radius (`tipmonitor/detectors/surface.py`), and, for scans predicted fracture,
+double tip (5 nm/px) or debris, eroded from the onset with the simulator tip that best fits the image
+(`tipmonitor/detectors/tipshape.py`). On the final set d3 (384 damaged scans, run once) its surface
+RMSE is 2.69 nm against 3.62 nm for the organizers' baseline (difference −0.93 nm [−1.14, −0.73],
+better on 290) and 4.42 nm for the scorer's default. On real_test (120 damaged scans of 30 real AFM
+maps through the simulator) it is 0.80 nm against 1.04 nm (−0.24 [−0.52, −0.06], better on 90). The
+largest gain is on debris (5.11 to 3.25 nm on d3); gratings remain the largest error. The tip-shape
+step relies on the test tips being simulator tips, so set `TIPMONITOR_TIP_SHAPE=0` on raw real
+scans. Tables, limits and timing are in [docs/surface_reconstruction.md](docs/surface_reconstruction.md);
+the numbers are in `results/scores/surface_final.json`.
 
 ## Code layout
 | Module | Contents |

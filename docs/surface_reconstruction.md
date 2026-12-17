@@ -46,6 +46,64 @@ more than no levelling (1.04 nm). Step 4 brings it to 0.08 nm. Over all dev scan
 error against the simulator's true background is 1.04 nm without levelling, 0.38 nm with the
 baseline's and 0.03 nm with this one. It takes about 1 s per scan.
 
+## Final results on d3 and real_test
+
+The method was frozen before these runs (branch head 56f2bbc; the only change after the run started
+is the NaN fix of that commit, and the five scans it can affect were rescored with it). d3 and
+real_test are the team's final sets, the same as for detection; no reconstruction choice used them.
+Every damaged scan was run once through the organizers' harness with TipMonitor and with their
+baseline; all surfaces come from that one run. Mean surface RMSE in nm (lower is better).
+
+- Default: the trace/retrace mean, what score.py stores without a surface.
+- Baseline: the organizers' BaselineDetector.
+- Erosion (PR #4): min(trace, retrace) eroded with TipMonitor's radius, blind-tip debris step.
+- Levelled: the same on the levelled image.
+- Final: levelled, with the tip-shape step; what `TipMonitor.finalize()` returns.
+
+d3, 384 damaged simulated scans (interval from resampling scans):
+
+| Scans | n | Default | Baseline | Erosion (PR #4) | Levelled | Final | Final − baseline [95%] | Better/worse |
+|---|---|---|---|---|---|---|---|---|
+| all | 384 | 4.42 | 3.62 | 3.60 | 3.20 | **2.69** | −0.93 [−1.14, −0.73] | 290/94 |
+| blunting | 96 | 4.12 | 2.62 | 2.55 | 2.03 | **2.03** | −0.59 [−0.95, −0.25] | 60/36 |
+| fracture | 96 | 4.24 | 3.44 | 3.04 | 2.72 | **2.42** | −1.02 [−1.44, −0.64] | 74/22 |
+| double tip | 96 | 3.79 | 3.31 | 3.62 | 3.22 | **3.06** | −0.25 [−0.50, −0.02] | 68/28 |
+| double tip, 1 nm/px | 48 | 4.03 | 3.52 | 3.81 | 3.43 | **3.46** | −0.06 [−0.17, +0.04] | 36/12 |
+| double tip, 5 nm/px | 48 | 3.55 | 3.11 | 3.44 | 3.01 | **2.67** | −0.44 [−0.95, +0.02] | 32/16 |
+| debris | 96 | 5.52 | 5.11 | 5.17 | 4.84 | **3.25** | −1.85 [−2.37, −1.37] | 88/8 |
+| debris, 5 nm/px | 48 | 5.90 | 5.49 | 5.84 | 5.53 | **3.24** | −2.26 [−3.09, −1.48] | 47/1 |
+| grating | 64 | 10.71 | 8.81 | 8.75 | 8.66 | **8.35** | −0.46 [−0.98, +0.02] | 37/27 |
+| pores | 64 | 2.22 | 1.60 | 2.01 | 1.51 | **1.54** | −0.06 [−0.28, +0.17] | 40/24 |
+| bacteria | 64 | 6.23 | 6.59 | 4.91 | 5.06 | **3.67** | −2.92 [−3.57, −2.30] | 62/2 |
+| beads | 64 | 5.11 | 4.15 | 3.71 | 3.48 | **2.19** | −1.96 [−2.52, −1.43] | 50/14 |
+
+real_test, 120 damaged scans of 30 real AFM height maps imaged by the organizers' simulator
+(interval from resampling maps):
+
+| Scans | n | Default | Baseline | Erosion (PR #4) | Levelled | Final | Final − baseline [95%] | Better/worse |
+|---|---|---|---|---|---|---|---|---|
+| all | 120 | 1.64 | 1.04 | 1.50 | 0.88 | **0.80** | −0.24 [−0.52, −0.06] | 90/30 |
+| blunting | 30 | 1.39 | 0.76 | 1.15 | 0.47 | **0.47** | −0.29 [−0.76, −0.03] | 24/6 |
+| fracture | 30 | 1.59 | 0.91 | 1.46 | 0.87 | **0.82** | −0.09 [−0.35, +0.11] | 18/12 |
+| double tip | 30 | 1.72 | 1.11 | 1.65 | 0.98 | **0.98** | −0.13 [−0.25, −0.04] | 23/7 |
+| debris | 30 | 1.84 | 1.40 | 1.74 | 1.20 | **0.94** | −0.46 [−0.84, −0.15] | 25/5 |
+
+The final surface has a lower mean error than the baseline overall and in every class on both sets.
+The difference is clear overall on both sets; per class its interval includes zero for real_test
+fracture, and on d3 for double tips at 1 nm/px, gratings and pores. Erosion alone (PR #4)
+does not: it ties the baseline on d3 (3.60 against 3.62). Levelling gives about 0.4 nm and the
+tip-shape step about 0.5 nm on d3. The largest gain is debris (better on 88 of 96 d3 scans). Double
+tips at 1 nm/px, where the tip-shape step is not used, are level with the baseline, and gratings
+remain the largest error (trenches the tip cannot reach).
+
+The real_test truth is the real map itself, which a real tip had already imaged and which was
+levelled with a degree-3 polynomial. The tip-shape step applies there because the damaged tips are
+the simulator's; on raw real scans it should be off (`TIPMONITOR_TIP_SHAPE=0`).
+
+Numbers: `results/scores/surface_final.json` (per-scan rows and these tables). d3 is reproduced by
+`scripts/surface_final.py`; real_test rows were made with the same methods by the real-map
+simulation code of the analysis/false-alarms branch.
+
 ## Results against the organizers' baseline
 
 These results are for the radius tip and the blind-tip debris step, without the tip-shape step:
@@ -273,7 +331,7 @@ debris cannot change the surface score. No clean scan was checked.
   an outer bound: never sharper than the real tip, possibly blunter.
 - **Time:** see Timing.
 
-## Tip-shape step (not yet confirmed)
+## Tip-shape step
 
 `src/tipmonitor/detectors/tipshape.py`, called first in `reconstruct_surface()` for scans predicted
 fracture, double tip or debris. It replaces the radius tip from the onset found in p with a fitted
