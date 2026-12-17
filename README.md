@@ -168,11 +168,14 @@ python data/raw/c310/code/evaluation/blind_submit.py \
 Pass the threshold exactly as written in `configs/submission.yaml`.
 
 ## Surface reconstruction
-`TipMonitor.finalize()` also returns a surface: min(trace, retrace) eroded line by line with the
-organizers' cone-sphere tip at TipMonitor's own radius (`tipmonitor/detectors/surface.py`). On 40
-held-out blunting and fracture scans, it lowers the surface RMSE from 4.76 to 3.24 nm, better on 40 of 40.
-It doesn't harm double tips or debris. Results, relative errors and timing are in
-[docs/surface_reconstruction.md](docs/surface_reconstruction.md).
+`TipMonitor.finalize()` also returns a surface: min(trace, retrace), levelled
+(`tipmonitor/detectors/levelling.py`), then eroded line by line with the organizers' cone-sphere tip
+at TipMonitor's own radius (`tipmonitor/detectors/surface.py`). On 92 fresh generated damaged scans,
+its surface RMSE is 3.20 nm against 3.47 nm for the organizers' baseline (difference −0.28 nm
+[−0.52, −0.05], better on 57) and 4.32 nm for the scorer's default. It is still worse than the
+baseline on debris at 5 nm/px and on gratings. Results, limits and timing are in
+[docs/surface_reconstruction.md](docs/surface_reconstruction.md); the numbers are in
+`results/scores/surface_rmse.json`.
 
 ## Code layout
 | Module | Contents |

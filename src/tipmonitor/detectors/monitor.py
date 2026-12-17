@@ -19,6 +19,7 @@ import torch
 
 from tipmonitor.config import SubmissionConfig
 from tipmonitor.data.preprocess import preprocess_scan
+from tipmonitor.detectors.levelling import level_scan
 from tipmonitor.detectors.stream import PREPROCESS_WARMUP, StreamDetector
 from tipmonitor.detectors.surface import reconstruct_surface
 from tipmonitor.models.classifier import LINES_PER_TOKEN, ScanClassifier
@@ -115,7 +116,8 @@ class TipMonitor:
     def finalize(self) -> dict:
         """Return the tip radius per line and the surface, once the whole scan was seen.
 
-        The radius comes from the classifier. The surface is min(trace, retrace) eroded line by line
+        The radius comes from the classifier. The surface is the levelled min(trace, retrace)
+        (:func:`tipmonitor.detectors.levelling.level_scan`) eroded line by line
         with the tip of that radius; for a scan predicted debris at 1 nm/px, lines from the onset
         found in p use a blind tip estimated from the image when that estimate is valid (see
         :func:`tipmonitor.detectors.surface.reconstruct_surface`; off with
@@ -129,7 +131,7 @@ class TipMonitor:
         radius = outputs.get("tip_radius_per_line")
         if radius is not None and self.trace_rows:
             try:
-                image = np.minimum(np.stack(self.trace_rows), np.stack(self.retrace_rows))
+                image = level_scan(np.stack(self.trace_rows), np.stack(self.retrace_rows))
                 outputs["surface"], self.surface_info = reconstruct_surface(
                     image, radius, self.pixel_size, self.p_rows, self.last_class_probs
                 )

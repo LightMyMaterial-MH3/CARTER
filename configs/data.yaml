@@ -50,5 +50,11 @@ sets:
   # shares have no surface in common.
   release_test: {role: report, manifest: manifests/release_gen.json, images: data/release_gen,
                  ids: configs/splits/release_test_ids.txt}
+  # Damaged release_test scans with id >= 250, never used by the first surface work: even ids
+  # developed the levelling and tip-step choices, odd ids confirmed them once (docs/surface_reconstruction.md).
+  surface_dev: {role: select, manifest: manifests/release_gen.json, images: data/release_gen,
+                ids: configs/splits/surface_dev_ids.txt}
+  surface_confirm: {role: report, manifest: manifests/release_gen.json, images: data/release_gen,
+                    ids: configs/splits/surface_confirm_ids.txt}
   release_train: {role: train, manifest: manifests/release_gen.json,
                   ids: configs/splits/release_train_ids.txt, images: data/sim/release_train}

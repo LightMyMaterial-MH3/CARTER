@@ -1,0 +1,1695 @@
+{
+ "metric": "organizers' metrics.surface_rmse from the true onset, nm",
+ "sets": {
+  "surface_confirm": {
+   "default": {
+    "n": 92,
+    "mean": 4.318242639779854,
+    "median": 3.036284830530845
+   },
+   "baseline": {
+    "n": 92,
+    "mean": 3.474463430771786,
+    "median": 2.1145975842918467
+   },
+   "unlevelled": {
+    "n": 92,
+    "mean": 3.6075500886360916,
+    "median": 1.8651699720345873
+   },
+   "levelled": {
+    "n": 92,
+    "mean": 3.1984503563575166,
+    "median": 1.4585772880348242
+   },
+   "by_class": {
+    "1": {
+     "default": {
+      "n": 23,
+      "mean": 2.808839590558962,
+      "median": 1.5786361190820286
+     },
+     "baseline": {
+      "n": 23,
+      "mean": 1.7106615903720086,
+      "median": 0.42208306206042134
+     },
+     "unlevelled": {
+      "n": 23,
+      "mean": 1.9628090783501206,
+      "median": 1.289392004079919
+     },
+     "levelled": {
+      "n": 23,
+      "mean": 1.3713764419509005,
+      "median": 0.3723929442824489
+     }
+    },
+    "2": {
+     "default": {
+      "n": 23,
+      "mean": 3.7179962550165793,
+      "median": 4.360781808454219
+     },
+     "baseline": {
+      "n": 23,
+      "mean": 2.2557040460823985,
+      "median": 1.3405898153675417
+     },
+     "unlevelled": {
+      "n": 23,
+      "mean": 2.095443462270312,
+      "median": 1.6772160717512923
+     },
+     "levelled": {
+      "n": 23,
+      "mean": 1.6695517629679375,
+      "median": 1.4176452028337294
+     }
+    },
+    "3": {
+     "default": {
+      "n": 23,
+      "mean": 3.955216454191023,
+      "median": 2.5955219706687735
+     },
+     "baseline": {
+      "n": 23,
+      "mean": 3.576763739851682,
+      "median": 2.4102933791346324
+     },
+     "unlevelled": {
+      "n": 23,
+      "mean": 3.6172929693050597,
+      "median": 1.6685661651291503
+     },
+     "levelled": {
+      "n": 23,
+      "mean": 3.225825879611509,
+      "median": 1.6921942202286047
+     }
+    },
+    "4": {
+     "default": {
+      "n": 23,
+      "mean": 6.790918259352851,
+      "median": 6.978048936948098
+     },
+     "baseline": {
+      "n": 23,
+      "mean": 6.354724346781056,
+      "median": 5.728586464069731
+     },
+     "unlevelled": {
+      "n": 23,
+      "mean": 6.754654844618873,
+      "median": 6.97626899989019
+     },
+     "levelled": {
+      "n": 23,
+      "mean": 6.527047340899719,
+      "median": 6.8870780822282205
+     }
+    }
+   },
+   "differences": {
+    "levelled - baseline": {
+     "mean": -0.27601307441426987,
+     "interval_95": [
+      -0.515450921428991,
+      -0.054504103886155966
+     ],
+     "better": 57,
+     "worse": 35
+    },
+    "levelled - unlevelled": {
+     "mean": -0.40909973227857477,
+     "interval_95": [
+      -0.48906792865318627,
+      -0.33397451856739513
+     ],
+     "better": 86,
+     "worse": 6
+    },
+    "levelled - default": {
+     "mean": -1.1197922834223377,
+     "interval_95": [
+      -1.3384492296169184,
+      -0.9201980032333562
+     ],
+     "better": 92,
+     "worse": 0
+    },
+    "baseline - default": {
+     "mean": -0.8437792090080679,
+     "interval_95": [
+      -1.0896763734800037,
+      -0.6067507029677285
+     ],
+     "better": 86,
+     "worse": 6
+    }
+   },
+   "scans": [
+    {
+     "default": 7.326490031323978,
+     "baseline": 7.028161682777255,
+     "unlevelled": 6.938438184743456,
+     "levelled": 6.596583318254281,
+     "scan_id": "scan_extra_000251",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:7167490807464012890",
+     "blind_debris": false
+    },
+    {
+     "default": 1.5178919515958296,
+     "baseline": 0.5289289798375295,
+     "unlevelled": 0.7250336847819374,
+     "levelled": 0.6073180889674862,
+     "scan_id": "scan_extra_000257",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:6284075069163021530",
+     "blind_debris": false
+    },
+    {
+     "default": 15.693346967267198,
+     "baseline": 14.651931598327494,
+     "unlevelled": 15.68161871488998,
+     "levelled": 15.620857730219274,
+     "scan_id": "scan_extra_000259",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:5427002610619755416",
+     "blind_debris": false
+    },
+    {
+     "default": 1.7852262076779106,
+     "baseline": 0.1713639740160541,
+     "unlevelled": 1.7737001604527736,
+     "levelled": 0.11997207582632664,
+     "scan_id": "scan_extra_000261",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:circular_fibers:8545017646516380900",
+     "blind_debris": false
+    },
+    {
+     "default": 1.1111431026179197,
+     "baseline": 0.057793943197200215,
+     "unlevelled": 1.1099211494344838,
+     "levelled": 0.05600247642949468,
+     "scan_id": "scan_extra_000263",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:circular_fibers:1399424702134815883",
+     "blind_debris": false
+    },
+    {
+     "default": 4.49289366909235,
+     "baseline": 1.3115292953994642,
+     "unlevelled": 2.080206850150442,
+     "levelled": 1.47321177816446,
+     "scan_id": "scan_extra_000267",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:4761526490330604047",
+     "blind_debris": false
+    },
+    {
+     "default": 16.713376307889174,
+     "baseline": 16.618662259185697,
+     "unlevelled": 16.713637555656042,
+     "levelled": 16.63666197271405,
+     "scan_id": "scan_extra_000269",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:12444404012734156464",
+     "blind_debris": false
+    },
+    {
+     "default": 1.3845937504251067,
+     "baseline": 0.42208306206042134,
+     "unlevelled": 0.8041551679976812,
+     "levelled": 0.3723929442824489,
+     "scan_id": "scan_extra_000271",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:pores:4939909471410684959",
+     "blind_debris": false
+    },
+    {
+     "default": 1.156812124877329,
+     "baseline": 0.6844792997948398,
+     "unlevelled": 1.114937537407188,
+     "levelled": 0.6673551847969599,
+     "scan_id": "scan_extra_000277",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:337490469469681436",
+     "blind_debris": false
+    },
+    {
+     "default": 7.584911097012344,
+     "baseline": 7.561363878975566,
+     "unlevelled": 7.581422280766379,
+     "levelled": 7.55896358874824,
+     "scan_id": "scan_extra_000279",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:8654136504968949242",
+     "blind_debris": false
+    },
+    {
+     "default": 1.2106729638462828,
+     "baseline": 0.24580281924177316,
+     "unlevelled": 1.1846141724001953,
+     "levelled": 0.11201217702278822,
+     "scan_id": "scan_extra_000281",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:2393764324513994042",
+     "blind_debris": false
+    },
+    {
+     "default": 5.8993443214610295,
+     "baseline": 5.663115918666889,
+     "unlevelled": 5.721280967046499,
+     "levelled": 5.672225828570157,
+     "scan_id": "scan_extra_000283",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:beads:17660228662167550660",
+     "blind_debris": false
+    },
+    {
+     "default": 1.4913675459671665,
+     "baseline": 1.2094374693393872,
+     "unlevelled": 1.2091986709568892,
+     "levelled": 0.8179654770997576,
+     "scan_id": "scan_extra_000287",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:544544218402529482",
+     "blind_debris": false
+    },
+    {
+     "default": 11.300692219795447,
+     "baseline": 11.281140983937442,
+     "unlevelled": 11.296562198611017,
+     "levelled": 11.298591584425044,
+     "scan_id": "scan_extra_000289",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:bacteria:15460598564399515649",
+     "blind_debris": false
+    },
+    {
+     "default": 4.627870759091245,
+     "baseline": 2.7175825247349157,
+     "unlevelled": 1.711389256267448,
+     "levelled": 1.1963482089346402,
+     "scan_id": "scan_extra_000291",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:beads:3962221374686257440",
+     "blind_debris": false
+    },
+    {
+     "default": 0.9827409839964493,
+     "baseline": 0.03996920452023849,
+     "unlevelled": 0.9790910995239295,
+     "levelled": 0.0385938305824254,
+     "scan_id": "scan_extra_000293",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:9935309740907458087",
+     "blind_debris": false
+    },
+    {
+     "default": 1.3404366146328408,
+     "baseline": 0.5175290073043359,
+     "unlevelled": 1.2955770285659733,
+     "levelled": 0.43630896192299745,
+     "scan_id": "scan_extra_000297",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:17224853680711230163",
+     "blind_debris": false
+    },
+    {
+     "default": 10.47582776278422,
+     "baseline": 10.40817162208306,
+     "unlevelled": 10.064685522287476,
+     "levelled": 10.057504122580289,
+     "scan_id": "scan_extra_000299",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:bacteria:7367056413769244888",
+     "blind_debris": false
+    },
+    {
+     "default": 4.3667200929951395,
+     "baseline": 3.9233929025390206,
+     "unlevelled": 1.337421011193366,
+     "levelled": 1.210256197132722,
+     "scan_id": "scan_extra_000301",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:beads:16678661538772699879",
+     "blind_debris": false
+    },
+    {
+     "default": 1.196205516421316,
+     "baseline": 0.16775340326409197,
+     "unlevelled": 1.186446679274667,
+     "levelled": 0.16133821072955423,
+     "scan_id": "scan_extra_000303",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:circular_fibers:10334364225003594764",
+     "blind_debris": false
+    },
+    {
+     "default": 1.1880683754374557,
+     "baseline": 0.21960344900959422,
+     "unlevelled": 1.1556486396334145,
+     "levelled": 0.24059146495052944,
+     "scan_id": "scan_extra_000307",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:6813141282914776490",
+     "blind_debris": false
+    },
+    {
+     "default": 7.60032855398168,
+     "baseline": 7.528579572324398,
+     "unlevelled": 7.592341621368202,
+     "levelled": 7.526395525209638,
+     "scan_id": "scan_extra_000309",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:10250109071431483465",
+     "blind_debris": false
+    },
+    {
+     "default": 1.4644494130007288,
+     "baseline": 0.5139440147249043,
+     "unlevelled": 0.8732167859935387,
+     "levelled": 0.37232946525150895,
+     "scan_id": "scan_extra_000311",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:pores:18239174016603305459",
+     "blind_debris": false
+    },
+    {
+     "default": 1.959729867411891,
+     "baseline": 1.3405898153675417,
+     "unlevelled": 1.6545326438563408,
+     "levelled": 0.8137664645293012,
+     "scan_id": "scan_extra_000317",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:8235043235498104759",
+     "blind_debris": false
+    },
+    {
+     "default": 1.4506730879664913,
+     "baseline": 0.33872013838081805,
+     "unlevelled": 1.4506264774690942,
+     "levelled": 0.3293984600664244,
+     "scan_id": "scan_extra_000319",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:8380512072119246319",
+     "blind_debris": false
+    },
+    {
+     "default": 3.1208730338662316,
+     "baseline": 6.587539434864094,
+     "unlevelled": 1.5937466164084626,
+     "levelled": 1.4439427979051884,
+     "scan_id": "scan_extra_000321",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:6191127318818649655",
+     "blind_debris": false
+    },
+    {
+     "default": 1.523060478993271,
+     "baseline": 1.1924189087676444,
+     "unlevelled": 1.3115194454260768,
+     "levelled": 1.192954286750655,
+     "scan_id": "scan_extra_000323",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:beads:18090713363647463804",
+     "blind_debris": false
+    },
+    {
+     "default": 0.8069988462934021,
+     "baseline": 0.4096225282056086,
+     "unlevelled": 0.7436228625475947,
+     "levelled": 0.2623370565853098,
+     "scan_id": "scan_extra_000327",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:10911239679031605412",
+     "blind_debris": false
+    },
+    {
+     "default": 1.0383511754994879,
+     "baseline": 0.3954520900528141,
+     "unlevelled": 1.0398902114849127,
+     "levelled": 0.3964621973277768,
+     "scan_id": "scan_extra_000329",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:circular_fibers:1527835631643374459",
+     "blind_debris": false
+    },
+    {
+     "default": 3.5289243448379137,
+     "baseline": 3.4573544798234828,
+     "unlevelled": 2.342800362180456,
+     "levelled": 1.6307086140831262,
+     "scan_id": "scan_extra_000331",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:13495123340927651145",
+     "blind_debris": false
+    },
+    {
+     "default": 2.740728407715568,
+     "baseline": 2.4102933791346324,
+     "unlevelled": 2.5168490871888283,
+     "levelled": 2.4154403438176417,
+     "scan_id": "scan_extra_000333",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:beads:863765722623077160",
+     "blind_debris": false
+    },
+    {
+     "default": 1.2046557084206209,
+     "baseline": 0.46854072149117093,
+     "unlevelled": 1.1608008009514936,
+     "levelled": 0.4771589356645829,
+     "scan_id": "scan_extra_000337",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:circular_fibers:11913522934540948991",
+     "blind_debris": false
+    },
+    {
+     "default": 2.4645240375056927,
+     "baseline": 2.4438477953542717,
+     "unlevelled": 2.461908143997378,
+     "levelled": 2.439126494038288,
+     "scan_id": "scan_extra_000339",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:1076247075851538630",
+     "blind_debris": false
+    },
+    {
+     "default": 1.5786361190820286,
+     "baseline": 0.15214098983129698,
+     "unlevelled": 1.5450101122610511,
+     "levelled": 0.13858695061347495,
+     "scan_id": "scan_extra_000341",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:circular_fibers:11101101743105807485",
+     "blind_debris": false
+    },
+    {
+     "default": 1.383770912620853,
+     "baseline": 0.16199223715740316,
+     "unlevelled": 1.3670044342794303,
+     "levelled": 0.21716900884266555,
+     "scan_id": "scan_extra_000347",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:1063431454329902870",
+     "blind_debris": false
+    },
+    {
+     "default": 1.422318232562604,
+     "baseline": 0.3597789277263006,
+     "unlevelled": 1.4249062300151305,
+     "levelled": 0.40849386466855725,
+     "scan_id": "scan_extra_000349",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:circular_fibers:8894273472934603430",
+     "blind_debris": false
+    },
+    {
+     "default": 14.13167095249612,
+     "baseline": 13.293219074368123,
+     "unlevelled": 13.211533388922497,
+     "levelled": 13.189680508731561,
+     "scan_id": "scan_extra_000353",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:13561967372425290293",
+     "blind_debris": false
+    },
+    {
+     "default": 4.360781808454219,
+     "baseline": 1.688179147946891,
+     "unlevelled": 1.6772160717512923,
+     "levelled": 1.4176452028337294,
+     "scan_id": "scan_extra_000357",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:15058925505335870423",
+     "blind_debris": false
+    },
+    {
+     "default": 9.553513729208342,
+     "baseline": 9.381100575418962,
+     "unlevelled": 9.551895470618604,
+     "levelled": 9.486910854578895,
+     "scan_id": "scan_extra_000359",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:4295672530896786048",
+     "blind_debris": false
+    },
+    {
+     "default": 1.1598847468026119,
+     "baseline": 0.25243526703376745,
+     "unlevelled": 0.9435175107761333,
+     "levelled": 0.4494975213764476,
+     "scan_id": "scan_extra_000361",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:pores:10318714470702337341",
+     "blind_debris": false
+    },
+    {
+     "default": 3.7150795002242374,
+     "baseline": 4.768655797102151,
+     "unlevelled": 3.522881636068508,
+     "levelled": 3.379813446668525,
+     "scan_id": "scan_extra_000363",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:15886301779173201308",
+     "blind_debris": false
+    },
+    {
+     "default": 6.349280228671309,
+     "baseline": 3.491724634373398,
+     "unlevelled": 2.570178924944582,
+     "levelled": 2.448946605171851,
+     "scan_id": "scan_extra_000367",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:9470516263388792716",
+     "blind_debris": false
+    },
+    {
+     "default": 1.0087578265057269,
+     "baseline": 0.2762127439101724,
+     "unlevelled": 0.9882765467296097,
+     "levelled": 0.16824036247462287,
+     "scan_id": "scan_extra_000371",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:pores:10510347182204772394",
+     "blind_debris": false
+    },
+    {
+     "default": 10.89573318254371,
+     "baseline": 10.316545473506888,
+     "unlevelled": 10.31389500761686,
+     "levelled": 10.318131303024275,
+     "scan_id": "scan_extra_000373",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:2470615234304617710",
+     "blind_debris": false
+    },
+    {
+     "default": 4.671800849629985,
+     "baseline": 4.488889435995651,
+     "unlevelled": 1.9953243894060473,
+     "levelled": 1.799165313661772,
+     "scan_id": "scan_extra_000377",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:17395589496319244269",
+     "blind_debris": false
+    },
+    {
+     "default": 9.649590826302166,
+     "baseline": 9.62712411386726,
+     "unlevelled": 9.637026480705753,
+     "levelled": 9.624767958142112,
+     "scan_id": "scan_extra_000379",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:bacteria:8816513357475593534",
+     "blind_debris": false
+    },
+    {
+     "default": 1.2920764294936011,
+     "baseline": 0.8223368800958487,
+     "unlevelled": 0.4579070659770352,
+     "levelled": 0.3367150083064428,
+     "scan_id": "scan_extra_000381",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:pores:4380152847684135282",
+     "blind_debris": false
+    },
+    {
+     "default": 3.0994215291632106,
+     "baseline": 2.552987993203601,
+     "unlevelled": 2.846885248712384,
+     "levelled": 2.5929163220707956,
+     "scan_id": "scan_extra_000383",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:beads:11320669139870497148",
+     "blind_debris": false
+    },
+    {
+     "default": 1.0896527203051194,
+     "baseline": 0.5728417773378911,
+     "unlevelled": 1.052862203535663,
+     "levelled": 0.5580783780645749,
+     "scan_id": "scan_extra_000387",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:circular_fibers:5317279117138285959",
+     "blind_debris": false
+    },
+    {
+     "default": 6.964879496764306,
+     "baseline": 6.895391282116488,
+     "unlevelled": 6.952411762164702,
+     "levelled": 6.8870780822282205,
+     "scan_id": "scan_extra_000389",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:14116419873720672034",
+     "blind_debris": false
+    },
+    {
+     "default": 2.933763736357615,
+     "baseline": 2.6607503674426614,
+     "unlevelled": 2.933528589143259,
+     "levelled": 2.854020829396733,
+     "scan_id": "scan_extra_000399",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:18412746846063384312",
+     "blind_debris": false
+    },
+    {
+     "default": 3.939008177480916,
+     "baseline": 1.5521236398093503,
+     "unlevelled": 2.702887040389012,
+     "levelled": 2.2567122464372353,
+     "scan_id": "scan_extra_000401",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:546181491036937168",
+     "blind_debris": false
+    },
+    {
+     "default": 7.71558659233688,
+     "baseline": 3.9600438463676766,
+     "unlevelled": 5.321697598560861,
+     "levelled": 5.177347580013785,
+     "scan_id": "scan_extra_000407",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:14814422283129283416",
+     "blind_debris": false
+    },
+    {
+     "default": 6.053788038011704,
+     "baseline": 2.9149155395531374,
+     "unlevelled": 4.116895952168337,
+     "levelled": 4.0783729468638885,
+     "scan_id": "scan_extra_000411",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:4326986008156159461",
+     "blind_debris": false
+    },
+    {
+     "default": 10.994485428105525,
+     "baseline": 10.566824874750301,
+     "unlevelled": 10.327594534595356,
+     "levelled": 10.120581700634562,
+     "scan_id": "scan_extra_000413",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:9651060710979061202",
+     "blind_debris": false
+    },
+    {
+     "default": 3.040437049578265,
+     "baseline": 1.3332107883211324,
+     "unlevelled": 1.5951164357067282,
+     "levelled": 1.440698590659195,
+     "scan_id": "scan_extra_000417",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:4096815518322855712",
+     "blind_debris": false
+    },
+    {
+     "default": 2.004402408519624,
+     "baseline": 0.405934610152205,
+     "unlevelled": 1.1366473442057885,
+     "levelled": 0.5463792110414578,
+     "scan_id": "scan_extra_000421",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:pores:2765280360469755590",
+     "blind_debris": false
+    },
+    {
+     "default": 7.726857630096186,
+     "baseline": 7.736027265769949,
+     "unlevelled": 7.134937956460213,
+     "levelled": 7.168242839868526,
+     "scan_id": "scan_extra_000423",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:7438488358595067817",
+     "blind_debris": false
+    },
+    {
+     "default": 6.156904182783287,
+     "baseline": 6.117939718218399,
+     "unlevelled": 2.0194854160214413,
+     "levelled": 1.7774819210805193,
+     "scan_id": "scan_extra_000427",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:bacteria:10721888749962288962",
+     "blind_debris": false
+    },
+    {
+     "default": 15.75884793574661,
+     "baseline": 15.398359200583972,
+     "unlevelled": 15.750466252446305,
+     "levelled": 15.666722020675866,
+     "scan_id": "scan_extra_000429",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:17026540910279719564",
+     "blind_debris": false
+    },
+    {
+     "default": 0.9080534472730258,
+     "baseline": 0.22934897186882458,
+     "unlevelled": 0.8643136897043031,
+     "levelled": 0.13609310341541567,
+     "scan_id": "scan_extra_000431",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:14438038817527578153",
+     "blind_debris": false
+    },
+    {
+     "default": 4.719954017073334,
+     "baseline": 4.411653840767727,
+     "unlevelled": 2.071709000796761,
+     "levelled": 1.1974936673727048,
+     "scan_id": "scan_extra_000437",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:747018796929523857",
+     "blind_debris": false
+    },
+    {
+     "default": 1.1828470963860072,
+     "baseline": 0.41304864422427967,
+     "unlevelled": 1.1832746967379946,
+     "levelled": 0.41381149673170975,
+     "scan_id": "scan_extra_000439",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:circular_fibers:14423184416488606320",
+     "blind_debris": false
+    },
+    {
+     "default": 1.0691991097185825,
+     "baseline": 0.24913999753318203,
+     "unlevelled": 0.9984518442640788,
+     "levelled": 0.19728152586612066,
+     "scan_id": "scan_extra_000441",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:4602333726154716277",
+     "blind_debris": false
+    },
+    {
+     "default": 5.219458240533085,
+     "baseline": 5.2427783563935995,
+     "unlevelled": 4.842204287396079,
+     "levelled": 4.862613072643576,
+     "scan_id": "scan_extra_000443",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:4848549528011941235",
+     "blind_debris": false
+    },
+    {
+     "default": 5.859446416059226,
+     "baseline": 2.0876007337825255,
+     "unlevelled": 2.6832999286259756,
+     "levelled": 2.593120312124672,
+     "scan_id": "scan_extra_000447",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:5577244726276228112",
+     "blind_debris": false
+    },
+    {
+     "default": 10.557098079722488,
+     "baseline": 10.418926226442576,
+     "unlevelled": 10.20787880834732,
+     "levelled": 10.079587635034633,
+     "scan_id": "scan_extra_000449",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:bacteria:9145924038889004287",
+     "blind_debris": false
+    },
+    {
+     "default": 1.3007910373051461,
+     "baseline": 0.21033318371886697,
+     "unlevelled": 1.289392004079919,
+     "levelled": 0.10288642754671727,
+     "scan_id": "scan_extra_000451",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:circular_fibers:7588078089715545107",
+     "blind_debris": false
+    },
+    {
+     "default": 1.218198408574247,
+     "baseline": 0.19473038592236752,
+     "unlevelled": 1.2150645885849607,
+     "levelled": 0.08140608736484559,
+     "scan_id": "scan_extra_000453",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:1988704110794061788",
+     "blind_debris": false
+    },
+    {
+     "default": 6.09175291814298,
+     "baseline": 5.991559600687429,
+     "unlevelled": 2.858617190880308,
+     "levelled": 2.688573499703564,
+     "scan_id": "scan_extra_000457",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:18132304481694798146",
+     "blind_debris": false
+    },
+    {
+     "default": 7.046500306954935,
+     "baseline": 5.728586464069731,
+     "unlevelled": 7.036718255062723,
+     "levelled": 6.883263131982982,
+     "scan_id": "scan_extra_000459",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:10354084897577505809",
+     "blind_debris": false
+    },
+    {
+     "default": 3.6333112130634646,
+     "baseline": 3.1114166364902975,
+     "unlevelled": 3.4585584708896713,
+     "levelled": 3.1713431888306656,
+     "scan_id": "scan_extra_000463",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:beads:13525923531184369685",
+     "blind_debris": false
+    },
+    {
+     "default": 6.487732402327037,
+     "baseline": 6.362965875346211,
+     "unlevelled": 4.600035752030279,
+     "levelled": 4.528844011668214,
+     "scan_id": "scan_extra_000477",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:bacteria:13944815596568698289",
+     "blind_debris": false
+    },
+    {
+     "default": 3.107926458302413,
+     "baseline": 2.892916626025198,
+     "unlevelled": 3.1071762327488464,
+     "levelled": 3.0122241527403646,
+     "scan_id": "scan_extra_000479",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:2672187494111413270",
+     "blind_debris": false
+    },
+    {
+     "default": 5.162232379865993,
+     "baseline": 2.399296087976483,
+     "unlevelled": 1.9566397836164013,
+     "levelled": 1.516186142319789,
+     "scan_id": "scan_extra_000487",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:3414863186495651076",
+     "blind_debris": false
+    },
+    {
+     "default": 3.032132611483425,
+     "baseline": 2.906331227628174,
+     "unlevelled": 3.0302741897754584,
+     "levelled": 2.94410224523174,
+     "scan_id": "scan_extra_000489",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:12688602580916591641",
+     "blind_debris": false
+    },
+    {
+     "default": 4.470856755721238,
+     "baseline": 2.1061603987168183,
+     "unlevelled": 3.3954946623287694,
+     "levelled": 3.036280122721595,
+     "scan_id": "scan_extra_000491",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:7172062171494415043",
+     "blind_debris": false
+    },
+    {
+     "default": 2.5955219706687735,
+     "baseline": 3.8527759179201477,
+     "unlevelled": 1.6685661651291503,
+     "levelled": 1.6921942202286047,
+     "scan_id": "scan_extra_000493",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:18403461231254941583",
+     "blind_debris": false
+    },
+    {
+     "default": 9.78997381614306,
+     "baseline": 4.662142248974921,
+     "unlevelled": 7.021420633342016,
+     "levelled": 6.796424246176035,
+     "scan_id": "scan_extra_000501",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:13683413669633546678",
+     "blind_debris": false
+    },
+    {
+     "default": 1.2697502308811257,
+     "baseline": 1.6525680083602277,
+     "unlevelled": 1.1337560726124476,
+     "levelled": 1.167093518196137,
+     "scan_id": "scan_extra_000503",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:15338242952411983345",
+     "blind_debris": false
+    },
+    {
+     "default": 6.978048936948098,
+     "baseline": 5.357735457552202,
+     "unlevelled": 6.97626899989019,
+     "levelled": 6.9022330230683915,
+     "scan_id": "scan_extra_000509",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:13030931498715031677",
+     "blind_debris": false
+    },
+    {
+     "default": 2.0408861835994667,
+     "baseline": 1.61989842122689,
+     "unlevelled": 1.3440893337165418,
+     "levelled": 0.9843050390099582,
+     "scan_id": "scan_extra_000513",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:62011453515516669",
+     "blind_debris": false
+    },
+    {
+     "default": 2.712740402950466,
+     "baseline": 2.462893886276215,
+     "unlevelled": 2.7122088618032403,
+     "levelled": 2.67023027102882,
+     "scan_id": "scan_extra_000519",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:5780282231464414674",
+     "blind_debris": false
+    },
+    {
+     "default": 0.7653407840833727,
+     "baseline": 0.15704017273187323,
+     "unlevelled": 0.7616142548801796,
+     "levelled": 0.06879079222030482,
+     "scan_id": "scan_extra_000533",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:14024126555810770804",
+     "blind_debris": false
+    },
+    {
+     "default": 0.918775896862788,
+     "baseline": 0.13327843415660875,
+     "unlevelled": 0.9179486346592552,
+     "levelled": 0.1324809558486235,
+     "scan_id": "scan_extra_000543",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:6041210343002496302",
+     "blind_debris": false
+    },
+    {
+     "default": 0.60228377446612,
+     "baseline": 0.23470843647204362,
+     "unlevelled": 0.5336235921321765,
+     "levelled": 0.11094308851805688,
+     "scan_id": "scan_extra_000551",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:8548185091726860031",
+     "blind_debris": false
+    },
+    {
+     "default": 1.1116573380818158,
+     "baseline": 0.2603346905916266,
+     "unlevelled": 1.1127919476449972,
+     "levelled": 0.11969238841894052,
+     "scan_id": "scan_extra_000563",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:2806366752781256668",
+     "blind_debris": false
+    },
+    {
+     "default": 7.265726683803931,
+     "baseline": 2.1230347698668752,
+     "unlevelled": 5.286453783210135,
+     "levelled": 5.242926902064144,
+     "scan_id": "scan_extra_000567",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:7900144959401023657",
+     "blind_debris": false
+    },
+    {
+     "default": 0.968880905724413,
+     "baseline": 0.4278470379687077,
+     "unlevelled": 0.9703338702440578,
+     "levelled": 0.4246815998554742,
+     "scan_id": "scan_extra_000569",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:circular_fibers:7061307071298794018",
+     "blind_debris": false
+    },
+    {
+     "default": 0.6097782992681977,
+     "baseline": 0.21005877610383958,
+     "unlevelled": 0.5912890860571589,
+     "levelled": 0.13269960482016993,
+     "scan_id": "scan_extra_000571",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:1805918726058904511",
+     "blind_debris": false
+    },
+    {
+     "default": 7.457677594002514,
+     "baseline": 7.086498906915322,
+     "unlevelled": 5.842263277812245,
+     "levelled": 5.50414640355238,
+     "scan_id": "scan_extra_000593",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:17367286200047472627",
+     "blind_debris": false
+    },
+    {
+     "default": 0.7229295522083324,
+     "baseline": 0.1886408496280219,
+     "unlevelled": 0.7180450604205494,
+     "levelled": 0.10400846687250685,
+     "scan_id": "scan_extra_000613",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:17860572690708357138",
+     "blind_debris": false
+    }
+   ]
+  },
+  "public_val": {
+   "default": {
+    "n": 34,
+    "mean": 4.3998956753908995,
+    "median": 2.480487446142437
+   },
+   "baseline": {
+    "n": 34,
+    "mean": 3.64312841564103,
+    "median": 2.575793805729977
+   },
+   "unlevelled": {
+    "n": 34,
+    "mean": 3.4054997669219627,
+    "median": 1.5795860997680828
+   },
+   "levelled": {
+    "n": 34,
+    "mean": 2.9645462209052655,
+    "median": 1.069607972798313
+   },
+   "by_class": {
+    "1": {
+     "default": {
+      "n": 9,
+      "mean": 3.3852660622328177,
+      "median": 1.586586988563319
+     },
+     "baseline": {
+      "n": 9,
+      "mean": 2.279620430722571,
+      "median": 0.4729963311606339
+     },
+     "unlevelled": {
+      "n": 9,
+      "mean": 2.053946954900246,
+      "median": 1.1776772824779846
+     },
+     "levelled": {
+      "n": 9,
+      "mean": 1.527016352638362,
+      "median": 0.24536071787141372
+     }
+    },
+    "2": {
+     "default": {
+      "n": 9,
+      "mean": 3.273087503580181,
+      "median": 1.4959268214710462
+     },
+     "baseline": {
+      "n": 9,
+      "mean": 2.354920265281374,
+      "median": 1.1068063832561648
+     },
+     "unlevelled": {
+      "n": 9,
+      "mean": 1.6394627689586647,
+      "median": 1.4667798173777309
+     },
+     "levelled": {
+      "n": 9,
+      "mean": 1.3201396503828253,
+      "median": 0.9911298600308246
+     }
+    },
+    "3": {
+     "default": {
+      "n": 8,
+      "mean": 4.0457227921594665,
+      "median": 1.8875461596298928
+     },
+     "baseline": {
+      "n": 8,
+      "mean": 3.3807179580849818,
+      "median": 1.3713948852763262
+     },
+     "unlevelled": {
+      "n": 8,
+      "mean": 3.9094716594187737,
+      "median": 1.717867834463863
+     },
+     "levelled": {
+      "n": 8,
+      "mean": 3.2730804070967157,
+      "median": 0.9385339606968955
+     }
+    },
+    "4": {
+     "default": {
+      "n": 8,
+      "mean": 7.163186066712228,
+      "median": 6.93241742632944
+     },
+     "baseline": {
+      "n": 8,
+      "mean": 6.888719525384957,
+      "median": 7.1126374694299335
+     },
+     "unlevelled": {
+      "n": 8,
+      "mean": 6.408816410658293,
+      "median": 5.217431820697765
+     },
+     "levelled": {
+      "n": 8,
+      "mean": 6.123190528351827,
+      "median": 4.975045079031613
+     }
+    }
+   },
+   "differences": {
+    "levelled - baseline": {
+     "mean": -0.6785821947357641,
+     "interval_95": [
+      -1.158670436775692,
+      -0.2717784856517995
+     ],
+     "better": 19,
+     "worse": 15
+    },
+    "levelled - unlevelled": {
+     "mean": -0.44095354601669684,
+     "interval_95": [
+      -0.5868190367784359,
+      -0.30222717975385704
+     ],
+     "better": 33,
+     "worse": 1
+    },
+    "levelled - default": {
+     "mean": -1.4353494544856331,
+     "interval_95": [
+      -1.9588527761424135,
+      -0.9753432569235052
+     ],
+     "better": 34,
+     "worse": 0
+    },
+    "baseline - default": {
+     "mean": -0.7567672597498687,
+     "interval_95": [
+      -1.1365097121146353,
+      -0.4506400596203411
+     ],
+     "better": 32,
+     "worse": 2
+    }
+   },
+   "scans": [
+    {
+     "default": 0.9317397589243515,
+     "baseline": 0.1327309442517993,
+     "unlevelled": 0.9239289616819174,
+     "levelled": 0.1537825737000763,
+     "scan_id": "scan_val_004",
+     "cls": 1,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:circular_fibers:16730687990112541480",
+     "blind_debris": false
+    },
+    {
+     "default": 9.182590843310368,
+     "baseline": 9.141131502800327,
+     "unlevelled": 9.172764638059604,
+     "levelled": 9.157289899984537,
+     "scan_id": "scan_val_009",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:bacteria:242567154307465380",
+     "blind_debris": false
+    },
+    {
+     "default": 1.4029159618133944,
+     "baseline": 0.1570061837547523,
+     "unlevelled": 1.3948234900319019,
+     "levelled": 0.13390073385444887,
+     "scan_id": "scan_val_010",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:circular_fibers:7870348755687380058",
+     "blind_debris": false
+    },
+    {
+     "default": 1.3518689634903047,
+     "baseline": 0.3376005863574762,
+     "unlevelled": 1.3523300719362603,
+     "levelled": 0.33766420166159905,
+     "scan_id": "scan_val_012",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:12291407680571848551",
+     "blind_debris": false
+    },
+    {
+     "default": 0.9375568567987085,
+     "baseline": 0.1534370545561996,
+     "unlevelled": 0.9392690083042015,
+     "levelled": 0.15946904667706646,
+     "scan_id": "scan_val_014",
+     "cls": 1,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:11820732679785229159",
+     "blind_debris": false
+    },
+    {
+     "default": 15.036353394036539,
+     "baseline": 14.844312653957344,
+     "unlevelled": 15.025370119960092,
+     "levelled": 15.016289548380534,
+     "scan_id": "scan_val_015",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:11026440819775355757",
+     "blind_debris": false
+    },
+    {
+     "default": 3.1071849531618017,
+     "baseline": 2.8489174837069977,
+     "unlevelled": 3.1065769483640695,
+     "levelled": 2.9656214332893316,
+     "scan_id": "scan_val_017",
+     "cls": 4,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:6832841940117915005",
+     "blind_debris": false
+    },
+    {
+     "default": 12.984802831564265,
+     "baseline": 12.263318459492886,
+     "unlevelled": 12.3312374019167,
+     "levelled": 12.28726407218032,
+     "scan_id": "scan_val_018",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:7852901025966665979",
+     "blind_debris": false
+    },
+    {
+     "default": 1.4959268214710462,
+     "baseline": 1.1068063832561648,
+     "unlevelled": 1.49333388084089,
+     "levelled": 1.1011745048896988,
+     "scan_id": "scan_val_020",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:8637784322568078911",
+     "blind_debris": false
+    },
+    {
+     "default": 8.68462467388031,
+     "baseline": 4.4238244939593105,
+     "unlevelled": 5.378820242599999,
+     "levelled": 5.398734245166321,
+     "scan_id": "scan_val_021",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:16007208337228977939",
+     "blind_debris": false
+    },
+    {
+     "default": 13.92499982163704,
+     "baseline": 13.381016257489078,
+     "unlevelled": 11.477525344769077,
+     "levelled": 11.222003118372987,
+     "scan_id": "scan_val_022",
+     "cls": 4,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:15464953558002499057",
+     "blind_debris": true
+    },
+    {
+     "default": 1.3054634330445194,
+     "baseline": 0.3064173920852899,
+     "unlevelled": 1.3005036201388365,
+     "levelled": 0.30682836369032196,
+     "scan_id": "scan_val_023",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:16968610148097327575",
+     "blind_debris": false
+    },
+    {
+     "default": 1.3835044873987359,
+     "baseline": 0.11905740068727327,
+     "unlevelled": 1.3851485247402113,
+     "levelled": 0.1047191637856381,
+     "scan_id": "scan_val_026",
+     "cls": 3,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:circular_fibers:9305721752224183175",
+     "blind_debris": false
+    },
+    {
+     "default": 5.970870836867313,
+     "baseline": 6.659395356728482,
+     "unlevelled": 5.771205858132795,
+     "levelled": 5.4555503362897335,
+     "scan_id": "scan_val_027",
+     "cls": 4,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:7736046986046291142",
+     "blind_debris": false
+    },
+    {
+     "default": 0.5640597796579937,
+     "baseline": 0.1851671038590517,
+     "unlevelled": 0.5260091577206689,
+     "levelled": 0.22408407484867512,
+     "scan_id": "scan_val_028",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:867055991291220747",
+     "blind_debris": false
+    },
+    {
+     "default": 7.7201026900322445,
+     "baseline": 2.8675716059087493,
+     "unlevelled": 3.3706715582176012,
+     "levelled": 3.1002102655506487,
+     "scan_id": "scan_val_029",
+     "cls": 2,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:grating:8172678524586399473",
+     "blind_debris": false
+    },
+    {
+     "default": 7.8939640157915685,
+     "baseline": 7.565879582131385,
+     "unlevelled": 4.663657783262735,
+     "levelled": 4.494539821773492,
+     "scan_id": "scan_val_030",
+     "cls": 4,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:beads:176632718009441955",
+     "blind_debris": true
+    },
+    {
+     "default": 2.111190334504674,
+     "baseline": 2.4363723784673628,
+     "unlevelled": 1.76989735023245,
+     "levelled": 1.5702395577034691,
+     "scan_id": "scan_val_031",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:2969699034694044885",
+     "blind_debris": false
+    },
+    {
+     "default": 5.410888774624813,
+     "baseline": 5.095332748148538,
+     "unlevelled": 2.444258843934272,
+     "levelled": 2.372449572760208,
+     "scan_id": "scan_val_032",
+     "cls": 2,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:beads:12513598065399822594",
+     "blind_debris": false
+    },
+    {
+     "default": 2.8551636288828495,
+     "baseline": 2.7152152329925907,
+     "unlevelled": 1.1359829310747214,
+     "levelled": 1.0380414407069274,
+     "scan_id": "scan_val_033",
+     "cls": 1,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:7405634702019077420",
+     "blind_debris": false
+    },
+    {
+     "default": 10.141851082495265,
+     "baseline": 9.423109643702347,
+     "unlevelled": 4.512682330603931,
+     "levelled": 4.374350524570417,
+     "scan_id": "scan_val_034",
+     "cls": 1,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:15554913798193934663",
+     "blind_debris": false
+    },
+    {
+     "default": 1.6639019847551118,
+     "baseline": 0.12717435664552784,
+     "unlevelled": 1.6658383186952757,
+     "levelled": 0.1272519492328831,
+     "scan_id": "scan_val_036",
+     "cls": 3,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:circular_fibers:16953285958791013487",
+     "blind_debris": false
+    },
+    {
+     "default": 0.9719409322428099,
+     "baseline": 0.7130365566620664,
+     "unlevelled": 0.9436140254810966,
+     "levelled": 0.7070103066222622,
+     "scan_id": "scan_val_038",
+     "cls": 2,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:linear_fibers:15989677906034188420",
+     "blind_debris": false
+    },
+    {
+     "default": 1.586586988563319,
+     "baseline": 0.4729963311606339,
+     "unlevelled": 1.1776772824779846,
+     "levelled": 0.23131606107004216,
+     "scan_id": "scan_val_039",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:pores:6994951363100056526",
+     "blind_debris": false
+    },
+    {
+     "default": 3.6407761524634785,
+     "baseline": 3.458538755812153,
+     "unlevelled": 1.4667798173777309,
+     "levelled": 0.9911298600308246,
+     "scan_id": "scan_val_040",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:bacteria:3998426388056948734",
+     "blind_debris": false
+    },
+    {
+     "default": 2.8497845577802,
+     "baseline": 2.8385036011861002,
+     "unlevelled": 2.1242302402926856,
+     "levelled": 2.008191830128546,
+     "scan_id": "scan_val_041",
+     "cls": 1,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:bacteria:17591342845457285590",
+     "blind_debris": false
+    },
+    {
+     "default": 7.697470368659612,
+     "baseline": 6.721364828926616,
+     "unlevelled": 2.797600216079731,
+     "levelled": 2.6950406860748877,
+     "scan_id": "scan_val_042",
+     "cls": 2,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:grating:15072526098460395191",
+     "blind_debris": false
+    },
+    {
+     "default": 1.0611606586941824,
+     "baseline": 0.6179012051718846,
+     "unlevelled": 0.8791865639598289,
+     "levelled": 0.32286956586091076,
+     "scan_id": "scan_val_043",
+     "cls": 2,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:pores:11832964476442017946",
+     "blind_debris": false
+    },
+    {
+     "default": 1.077171050956962,
+     "baseline": 0.19976039093940215,
+     "unlevelled": 0.898108107034872,
+     "levelled": 0.24536071787141372,
+     "scan_id": "scan_val_044",
+     "cls": 1,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:pores:8334120097802128420",
+     "blind_debris": false
+    },
+    {
+     "default": 0.895461354375449,
+     "baseline": 0.42856319978714424,
+     "unlevelled": 0.8337108570161642,
+     "levelled": 0.367288016807312,
+     "scan_id": "scan_val_045",
+     "cls": 2,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:circular_fibers:16164658250797319134",
+     "blind_debris": false
+    },
+    {
+     "default": 4.884748348819823,
+     "baseline": 4.779249898123582,
+     "unlevelled": 4.8300897726445635,
+     "levelled": 4.773486065557044,
+     "scan_id": "scan_val_046",
+     "cls": 3,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:beads:1132045901249610765",
+     "blind_debris": false
+    },
+    {
+     "default": 1.141877509571012,
+     "baseline": 0.26223911653098825,
+     "unlevelled": 1.1420596205535585,
+     "levelled": 0.2611544522370648,
+     "scan_id": "scan_val_047",
+     "cls": 3,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:linear_fibers:13241650874431359997",
+     "blind_debris": false
+    },
+    {
+     "default": 6.89029340761759,
+     "baseline": 6.751914662646944,
+     "unlevelled": 6.85099866642859,
+     "levelled": 6.753699632386983,
+     "scan_id": "scan_val_048",
+     "cls": 3,
+     "pixel_nm": 5.0,
+     "group_id": "analytic:bacteria:2105072398227206571",
+     "blind_debris": false
+    },
+    {
+     "default": 0.837655705402895,
+     "baseline": 0.3315027799085686,
+     "unlevelled": 0.701100520781707,
+     "levelled": 0.33656586706240504,
+     "scan_id": "scan_val_049",
+     "cls": 4,
+     "pixel_nm": 1.0,
+     "group_id": "analytic:circular_fibers:10700158397588971683",
+     "blind_debris": true
+    }
+   ]
+  }
+ }
+}
