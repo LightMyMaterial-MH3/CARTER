@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from tipmonitor.data.records import ScanRecord
+from tipmonitor.evaluation.storage import prediction_path
 
 
 def _metrics():
@@ -20,7 +21,7 @@ def _metrics():
 
 def load_prediction(folder: Path, record: ScanRecord) -> tuple[np.ndarray, np.ndarray]:
     """Return the damage probabilities and class logits stored for one scan."""
-    with np.load(folder / f"{record.scan_id}.npz") as z:
+    with np.load(prediction_path(folder, record)) as z:
         return z["p_deg"].astype(float), z["cls_logits"].astype(float)
 
 

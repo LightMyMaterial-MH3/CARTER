@@ -27,6 +27,7 @@ import numpy as np
 
 from tipmonitor.config import DataConfig
 from tipmonitor.data.sets import read_set
+from tipmonitor.evaluation.storage import prediction_path
 from tipmonitor.organizers import use_organizer_code
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,16 +40,16 @@ def peaks(folder: Path, records) -> list[float]:
     """Peak damage probability of each scan."""
     values = []
     for r in records:
-        with np.load(folder / f"{r.scan_id}.npz") as z:
+        with np.load(prediction_path(folder, r)) as z:
             values.append(float(z["p_deg"].max()))
     return values
 
 
-def load(stream: Path, classes: Path, scan_id: str) -> tuple[np.ndarray, np.ndarray]:
+def load(stream: Path, classes: Path, record) -> tuple[np.ndarray, np.ndarray]:
     """Damage probability per line and class logits of one scan."""
-    with np.load(stream / f"{scan_id}.npz") as z:
+    with np.load(prediction_path(stream, record)) as z:
         p_deg = z["p_deg"].astype(float)
-    with np.load(classes / f"{scan_id}.npz") as z:
+    with np.load(prediction_path(classes, record)) as z:
         logits = z["cls_logits"].astype(float)
     return p_deg, logits
 
@@ -58,7 +59,7 @@ def score(metrics, records, stream: Path, classes: Path, tau: float) -> tuple[di
     true, predicted, latencies, alarms = [], [], [], {}
     clean_alarms = 0
     for r in records:
-        p_deg, logits = load(stream, classes, r.scan_id)
+        p_deg, logits = load(stream, classes, r)
         alarm = metrics.predicted_onset(p_deg, tau)
         guess = metrics.predicted_class(alarm, logits)
         alarms[r.scan_id] = alarm

@@ -156,6 +156,11 @@ tipmonitor score public_val d2b d3 release_test --predictions outputs/prediction
 Training used a Kaggle 2x T4. The stream model trains in about 80 minutes and each classifier in
 a few hours. Inference runs on CPU.
 
+Use a fresh `--out` directory for each set of weights or changed input manifest. Batch predictions
+live under `by_origin/<encoded origin>/<scan_id>.npz`, so two datasets can reuse a scan ID.
+Pass the same output root to `score`. Repeating `predict` resumes completed files and checks the
+checkpoint hashes in `checkpoints.json`. Older flat prediction folders remain readable for scoring.
+
 ## Checkpoints
 The submitted system's weights are in `checkpoints/`, so a fresh clone runs it without training:
 

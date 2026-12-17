@@ -70,6 +70,7 @@ def predict(args) -> None:
     """Write batch predictions of the submitted system for some sets."""
     from tipmonitor.data.sets import read_set
     from tipmonitor.evaluation.predict import predict_scans
+    from tipmonitor.evaluation.storage import bind_checkpoints
     from tipmonitor.models.classifier import ScanClassifier
     from tipmonitor.models.stream import StreamModel
 
@@ -77,6 +78,7 @@ def predict(args) -> None:
     submission = SubmissionConfig.load(args.submission)
     streams = [StreamModel.from_checkpoint(p) for p in submission.stream_checkpoints]
     classifiers = [ScanClassifier.from_checkpoint(p) for p in submission.classifier_checkpoints]
+    bind_checkpoints(Path(args.out), submission)
     for name in args.sets:
         records = read_set(config, name).records
         predict_scans(records, streams, classifiers, Path(args.out), args.workers)

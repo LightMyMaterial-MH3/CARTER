@@ -44,6 +44,7 @@ import numpy as np
 from tipmonitor.config import DataConfig
 from tipmonitor.data.labels import NOMINAL_RADIUS_NM
 from tipmonitor.data.sets import read_set
+from tipmonitor.evaluation.storage import prediction_path
 from tipmonitor.models.classifier import LINES_PER_TOKEN
 from tipmonitor.organizers import use_organizer_code
 
@@ -128,7 +129,7 @@ def main() -> None:
                 continue
             values = []
             for r in records:
-                with np.load(folder / f"{r.scan_id}.npz") as z:
+                with np.load(prediction_path(folder, r)) as z:
                     if kind == "tokens":
                         predicted = radius_from_tokens(z["tok_rlog"], truths[r.scan_id].size)
                     else:
