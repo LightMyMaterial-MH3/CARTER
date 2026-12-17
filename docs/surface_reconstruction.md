@@ -257,7 +257,8 @@ candidate the image allows.
 - Debris: the ten fixed shapes of the simulator's `DEBRIS_CATALOG`, ranked by the residual on the raw
   window and on a smoothed window; the best summed rank wins.
 - Fracture: TipMonitor's radius with a plateau of 0 to 32 nm.
-- Double tip: a second apex 5 to 40 nm from the apex, dz 0 to 3 nm (threshold still being chosen).
+- Double tip, at 5 nm/px only: a second apex 5 to 40 nm from the apex, dz 0 to 3 nm. At 1 nm/px
+  the fit gained little (2.49 to 2.37 nm on 10 scans) and took minutes per scan, so it is not used.
 
 `TIPMONITOR_TIP_SHAPE=0` switches it off. When the organizers' simulator is not importable, or the
 class is blunting or clean, the surface is as before.
@@ -273,6 +274,7 @@ damaged `release_test` scans with id < 250), by predicted class:
 | Debris (77) | 5.18 | 4.85 | 3.18 | 2.98 |
 | Debris at 5 nm/px (25) | 4.74 | 4.93 | 2.94 | 2.65 |
 | Fracture (64) | 4.06 | 3.12 | 2.51 | |
+| Double tip at 5 nm/px (18) | 2.77 | 2.75 | 1.49 | 0.74 |
 
 These numbers chose the rules, so they are optimistic. The one-shot test on fresh simulated scans
 (new seed) is pending; until then this step is not part of any claim.

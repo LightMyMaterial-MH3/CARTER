@@ -10,8 +10,8 @@ The candidates come from the organizers' simulator (``simulator.tips``):
 
 - debris: the ten fixed shapes of ``DEBRIS_CATALOG``, ranked by the residual of the raw window and
   of a smoothed window (smoothing lowers the noise bias of the test); the best summed rank wins.
-- double tip: a second apex at every whole-pixel offset 5 to 40 nm from the apex, with its height
-  dz in 0 to 3 nm. At 1 nm/px the offset is searched on a 5x subsampled window, then refined.
+- double tip (5 nm/px only): a second apex at every whole-pixel offset 5 to 40 nm from the apex,
+  with its height dz in 0 to 3 nm.
 - fracture: TipMonitor's radius with a flat plateau of 0 to 32 nm.
 
 The catalog and the parameter ranges are the simulator's own, so the step relies on the test tips
@@ -34,7 +34,8 @@ MIN_WINDOW_LINES = 64
 SECOND_APEX_NM = (5.0, 40.0)
 SECOND_APEX_DZ_STEP = {1.0: 0.25, 5.0: 0.1}
 SECOND_APEX_RADII = {1.0: (2.0, 4.0, 6.0), 5.0: (4.0,)}
-DOUBLE_TIP_MULTIPLIER = 20.0  # residual allowed, in units of the smallest residual of the grid
+DOUBLE_TIP_MULTIPLIER = 40.0  # residual allowed, in units of the smallest residual of the grid
+DOUBLE_TIP_MIN_PIXEL_NM = 5.0  # at 1 nm/px the fit gained little and took minutes; not used
 FRACTURE_MULTIPLIER = 10.0
 PLATEAUS_NM = tuple(float(p) for p in range(0, 33))
 
@@ -190,6 +191,8 @@ def fitted_kernels(image, radius_per_line, pixel_size_nm, onset, predicted_class
     lines after the onset, or the organizers' simulator is not importable).
     """
     if predicted_class not in (FRACTURE_CLASS, DOUBLE_TIP_CLASS, DEBRIS_CLASS):
+        return None
+    if predicted_class == DOUBLE_TIP_CLASS and float(pixel_size_nm) < DOUBLE_TIP_MIN_PIXEL_NM:
         return None
     try:
         from simulator import tips
