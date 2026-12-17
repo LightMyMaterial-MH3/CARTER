@@ -6,16 +6,18 @@ constant removed) against its true surface. Four surfaces per scan:
     default      the trace/retrace mean, what score.py stores when a detector returns no surface
     baseline     the organizers' BaselineDetector run through their harness
     unlevelled   the surface step on min(trace, retrace), as first pushed (no levelling)
-    levelled     the surface step on the levelled image, as finalize() now returns it
+    levelled     the surface step on the levelled image, as finalize() returns it
 
 TipMonitor's radius, p and class come from stored batch predictions (``p_deg``, ``cls_logits``,
 ``tok_rlog``), turned into the radius and final class probabilities exactly as TipMonitor does.
 Damaged scans with analytic scenes only: image-based scenes have no true surface here. Differences
 get a 95% interval from resampling base surfaces.
 
-Run that wrote results/scores/surface_rmse.json::
+The organizers' simulator is importable here, so the tip-shape step is on in both surface steps
+unless ``TIPMONITOR_TIP_SHAPE=0``. results/scores/surface_rmse.json was written before that step
+existed; to reproduce it, switch the step off::
 
-    python scripts/surface_rmse.py --set surface_confirm --set public_val \
+    TIPMONITOR_TIP_SHAPE=0 python scripts/surface_rmse.py --set surface_confirm --set public_val \
         --predictions outputs/predictions --workers 6
 """
 

@@ -32,8 +32,6 @@ DEBRIS_WINDOW_LINES = 384
 DOUBLE_WINDOW_LINES = {1.0: 256, 5.0: 384}
 MIN_WINDOW_LINES = 64
 SECOND_APEX_NM = (5.0, 40.0)
-SECOND_APEX_DZ_STEP = {1.0: 0.25, 5.0: 0.1}
-SECOND_APEX_RADII = {1.0: (2.0, 4.0, 6.0), 5.0: (4.0,)}
 DOUBLE_TIP_MULTIPLIER = 40.0  # residual allowed, in units of the smallest residual of the grid
 DOUBLE_TIP_MIN_PIXEL_NM = 5.0  # at 1 nm/px the fit gained little and took minutes; not used
 FRACTURE_MULTIPLIER = 10.0
@@ -146,7 +144,12 @@ def _double_table(window, pixel_size_nm, offsets, dz_step, radii):
 
 
 def double_tip_state(window: np.ndarray, pixel_size_nm: float):
-    """Return the double tip whose second apex best explains the window."""
+    """Return the double tip whose second apex best explains the window.
+
+    At 5 nm/px and above: every offset, dz in steps of 0.1 nm, second apex radius 4 nm. Below
+    5 nm/px a coarse search on a 5x subsampled window is refined at full resolution;
+    :func:`fitted_kernels` does not use that branch.
+    """
     if pixel_size_nm >= 5.0:
         table = _double_table(window, pixel_size_nm, _offsets(pixel_size_nm), 0.1, (4.0,))
     else:
@@ -185,10 +188,12 @@ def fracture_state(window: np.ndarray, pixel_size_nm: float, radius_nm: float):
 
 
 def fitted_kernels(image, radius_per_line, pixel_size_nm, onset, predicted_class):
-    """Kernels and per-line kernel index with the fitted tip from ``onset`` on, or None.
+    """Return the kernels, the kernel index of each line and the fit info, or None.
 
-    Lines before the onset keep the intact tip. None means no fit applies (another class, too few
-    lines after the onset, or the organizers' simulator is not importable).
+    Kernel 0 is the simulator's intact tip, kernel 1 the fitted tip; lines from ``onset`` on use
+    kernel 1. The fit window starts 32 lines after the onset (earlier if fewer than 64 lines would
+    remain). None means no fit applies: another class, a double tip below 5 nm/px, too few lines
+    after the onset, or the organizers' simulator is not importable.
     """
     if predicted_class not in (FRACTURE_CLASS, DOUBLE_TIP_CLASS, DEBRIS_CLASS):
         return None

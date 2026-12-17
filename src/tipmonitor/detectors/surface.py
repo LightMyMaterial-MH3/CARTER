@@ -11,6 +11,14 @@ The kernel and reach formulas copy ``simulator/tips.py`` (``_depth``, ``_reach``
 so the kernels are identical to ``simulator.tips.tip_kernel``.
 Radii are rounded to 0.1 nm, so a scan needs only a few dozen distinct kernels.
 
+Tip-shape step (:func:`reconstruct_surface`, on by default)
+------------------------------------------------------------
+For a scan predicted fracture, double tip (5 nm/px and above) or debris, the tip from the onset on
+is first fitted among the organizers' simulator tips (:mod:`tipmonitor.detectors.tipshape`). It
+needs the simulator to be importable and relies on the test tips being simulator tips, so it should
+be off on real scans: ``TIPMONITOR_TIP_SHAPE=0``. When it applies, the blind-tip debris step below
+is not used.
+
 Blind-tip debris step (:func:`reconstruct_surface`, on by default)
 -------------------------------------------------------------------
 Debris on the tip is not a blunter sphere, so a radius alone describes it badly. When the detector
@@ -284,7 +292,12 @@ def reconstruct_surface(
     blind_debris: bool | None = None,
     half_angle_deg=HALF_ANGLE_DEG,
 ):
-    """Surface estimate: plain radius erosion, with the blind-tip debris step when it applies.
+    """Return the surface estimate: the tip-shape step, else the blind-tip debris step, else plain.
+
+    The tip-shape step is tried first when ``p_per_line`` and ``class_probs`` are given and
+    ``TIPMONITOR_TIP_SHAPE`` is not ``0``; it applies to predicted fracture, double tip (5 nm/px and
+    above) and debris when the organizers' simulator is importable. Otherwise the blind-tip debris
+    step is tried, and plain radius erosion is the fallback.
 
     Parameters
     ----------
@@ -301,8 +314,9 @@ def reconstruct_surface(
     Returns
     -------
     tuple
-        The surface estimate (float32, shape of ``image``) and a dict that says whether the step was
-        applied and, if not, why.
+        The surface estimate (shape of ``image``; float32, or float64 from the tip-shape step) and a
+        dict that says which step was applied: ``tip_shape`` with the onset and the fitted tip, or
+        ``blind_debris`` and, if it was not applied, why.
     """
     if blind_debris is None:
         blind_debris = blind_debris_enabled()

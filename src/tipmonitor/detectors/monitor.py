@@ -117,11 +117,12 @@ class TipMonitor:
         """Return the tip radius per line and the surface, once the whole scan was seen.
 
         The radius comes from the classifier. The surface is the levelled min(trace, retrace)
-        (:func:`tipmonitor.detectors.levelling.level_scan`) eroded line by line
-        with the tip of that radius; for a scan predicted debris at 1 nm/px, lines from the onset
-        found in p use a blind tip estimated from the image when that estimate is valid (see
-        :func:`tipmonitor.detectors.surface.reconstruct_surface`; off with
-        ``TIPMONITOR_BLIND_DEBRIS=0``).
+        (:func:`tipmonitor.detectors.levelling.level_scan`) eroded line by line with the tip of that
+        radius. From the onset found in p, a scan predicted fracture, double tip (5 nm/px) or debris
+        uses instead the simulator tip that fits the image (off with ``TIPMONITOR_TIP_SHAPE=0``);
+        failing that, a scan predicted debris at 1 nm/px uses a blind tip estimated from the image
+        when that estimate is valid (off with ``TIPMONITOR_BLIND_DEBRIS=0``). See
+        :func:`tipmonitor.detectors.surface.reconstruct_surface`.
         """
         outputs = self.stream.finalize()
         if self.diagnosis is not None:
