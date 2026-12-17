@@ -1,0 +1,37 @@
+# Data, checkpoints and run outputs live outside git
+/data
+/checkpoints/*
+/outputs/
+*.pt
+*.npz
+*.npy
+
+# The organizers' package is not ours to redistribute
+/organizers/
+
+# Environments and caches
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Golden outputs of the submitted system, used by the tests
+!tests/golden/*.npz
+
+# The submitted checkpoints (hashes in README), so a fresh clone runs the submitted system
+!/checkpoints/stream_seed0.pt
+!/checkpoints/classifier_seed0.pt
+!/checkpoints/classifier_seed1.pt
+# Streaming seeds 1 and 2, for the seed spread (configs/experiments/stream_seed{1,2}.yaml)
+!/checkpoints/stream_seed1.pt
+!/checkpoints/stream_seed2.pt
+
+# The real-data experiment checkpoints (hashes in tests/test_real_data_system.py)
+!/checkpoints/real_data/
+!/checkpoints/real_data/*.pt

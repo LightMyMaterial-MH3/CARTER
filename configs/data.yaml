@@ -1,0 +1,151 @@
+# Data used by every model. Paths are relative to the repository root.
+#
+# Roles decide what a set may be used for:
+#   train   fitted by the models
+#   calib   held-out simulated clean scans, for false-alarm checks
+#   tau     the 40 public clean scans that set the official threshold; never fitted
+#   select  model selection
+#   final   opened once, after the system was frozen
+#   report  public validation scans, reported only
+
+paths:
+  organizers: data/raw/c310/code        # the organizers' package (simulator and evaluation)
+  public_manifests: data/raw/c310/data/release
+  public_scans: data/processed/c310     # decoded public scans, one npz per scan
+  cache: data/sim/cache_cls             # preprocessed float16 copies for classifier training
+
+preprocess:
+  warmup: 32          # early lines used for the noise estimate and the frozen x profile
+
+augment:
+  p_mirror: 0.5       # mirror x and swap trace and retrace, all classes except debris
+  p_flip_clean: 0.5   # flip y, clean scans only
+  p_noise: 0.3        # extra independent noise, up to the simulator's maximum
+
+labels:
+  snr_clip: 10.0      # weight of a positive line is clip(SNR / snr_clip, 0.1, 1)
+
+# Generation recipes:
+#   analytic  class x pixel size x the six analytic surface kinds
+#   mixed     the same grid plus three composite scenes and random surface transforms
+sets:
+  train_v1: {role: train, path: data/sim/train_v1, recipe: {plan: mixed, base_seed: 20261501, n_per_cell: 16}}
+  d1: {role: train, path: data/sim/d1, recipe: {plan: analytic, base_seed: 20261214, n_per_cell: 8}}
+  train_v2: {role: train, path: data/sim/cache_cls/sim_train_v2, cache_only: true,
+             recipe: {plan: mixed, base_seed: 20261506, n_per_cell: 16}}
+  train_v3: {role: train, path: data/sim/cache_cls/sim_train_v3, cache_only: true,
+             recipe: {plan: mixed, base_seed: 20261507, n_per_cell: 16}}
+  public_train_deg: {role: train, path: "public:train", filter: {not_cls: [0]}}
+  public_tau_train: {role: tau, path: "public:train", filter: {cls: [0]}}
+  public_tau_val: {role: tau, path: "public:val", filter: {cls: [0]}}
+  public_val: {role: report, path: "public:val"}
+  c1: {role: calib, path: data/sim/c1, recipe: {plan: analytic, base_seed: 20261301, n_per_cell: 32, classes: [0]}}
+  d2: {role: select, path: data/sim/d2, recipe: {plan: analytic, base_seed: 20261302, n_per_cell: 8}}
+  d2b: {role: select, path: data/sim/d2b, recipe: {plan: analytic, base_seed: 20261304, n_per_cell: 16}}
+  d3: {role: final, path: data/sim/d3, recipe: {plan: analytic, base_seed: 20261303, n_per_cell: 8}}
+
+  # Independent-seed analytic scans in the organizers' release format (manifests/release_gen.json), read
+  # natively from their manifest. Missing images are rebuilt from the manifest when read;
+  # `carter rebuild release_train` writes them once for training. The test and training
+  # shares have no surface in common.
+  release_test: {role: report, manifest: manifests/release_gen.json, images: data/release_gen,
+                 ids: configs/splits/release_test_ids.txt}
+  # Damaged release_test scans with id >= 250, never used by the first surface work: even ids
+  # developed the levelling and tip-step choices, odd ids confirmed them once (docs/surface_reconstruction.md).
+  surface_dev: {role: select, manifest: manifests/release_gen.json, images: data/release_gen,
+                ids: configs/splits/surface_dev_ids.txt}
+  surface_confirm: {role: report, manifest: manifests/release_gen.json, images: data/release_gen,
+                    ids: configs/splits/surface_confirm_ids.txt}
+  release_train: {role: train, manifest: manifests/release_gen.json,
+                  ids: configs/splits/release_train_ids.txt, images: data/sim/release_train}
+
+
+  # Real-data experiment (docs/real_data_adaptation.md).
+  # Late-object scans: objects start between lines 150 and 700.
+  late_train: {role: train, path: data/sim/late_train,
+               recipe: {plan: mixed, base_seed: 20261811, n_per_cell: 7, late_start: [150, 700]}}
+
+  # Real-map scans, named as in the campaign (results/real_data/split_manifests.json). Training and
+  # panel sets are clean and damaged twins of each map; the dev_cal sets hold one clean scan per
+  # map and set each source's threshold. real2_s1_* and real2_s3_train_no_scheuring are afMLevel
+  # maps from labs other than Pyne Lab; real2_s3_* hold the Scheuring Lab maps out.
+  real2_s1_all: {role: train, external_ok: true, path: data/sim/real2_s1_all,
+      recipe: {plan: external, base_seed: 20261901, twins: true, mirrors: true,
+               maps: [configs/splits/real_maps/train_other.txt,
+                      configs/splits/real_maps/train_scheuring.txt]}}
+  real2_s1_145: {role: train, external_ok: true, path: data/sim/real2_s1_145,
+      recipe: {plan: external, base_seed: 20261901, twins: true, mirrors: true,
+               maps: configs/splits/real_maps/train_other_145.txt}}
+  real2_s1_300: {role: train, external_ok: true, path: data/sim/real2_s1_300,
+      recipe: {plan: external, base_seed: 20261901, twins: true, mirrors: true,
+               maps: configs/splits/real_maps/train_other_300.txt}}
+  real2_s1_600: {role: train, external_ok: true, path: data/sim/real2_s1_600,
+      recipe: {plan: external, base_seed: 20261901, twins: true, mirrors: true,
+               maps: configs/splits/real_maps/train_other_600.txt}}
+  real2_s3_train_no_scheuring: {role: train, external_ok: true, path: data/sim/real2_s3_train_no_scheuring,
+      recipe: {plan: external, base_seed: 20261901, twins: true, mirrors: true,
+               maps: configs/splits/real_maps/train_other.txt}}
+  real2_train_afmdb: {role: train, external_ok: true, path: data/sim/real2_train_afmdb,
+      recipe: {plan: external, base_seed: 20261903, twins: true, mirrors: true,
+               maps: configs/splits/real_maps/train_afmdb.txt}}
+  real2_train_simu_gh: {role: train, external_ok: true, path: data/sim/real2_train_simu_gh,
+      recipe: {plan: external, base_seed: 20261904, twins: true, mirrors: true,
+               maps: configs/splits/real_maps/train_simu_gh.txt}}
+  real2_dev_cal_other: {role: calib, path: data/sim/real2_dev_cal_other,
+      recipe: {plan: external, base_seed: 20261911, classes_per_map: [0], maps: configs/splits/real_maps/dev_cal_other.txt}}
+  real2_dev_cal_pyne: {role: calib, path: data/sim/real2_dev_cal_pyne,
+      recipe: {plan: external, base_seed: 20261912, classes_per_map: [0], maps: configs/splits/real_maps/dev_cal_pyne.txt}}
+  real2_s3_dev_cal_scheuring: {role: calib, path: data/sim/real2_s3_dev_cal_scheuring,
+      recipe: {plan: external, base_seed: 20261913, classes_per_map: [0], maps: configs/splits/real_maps/dev_cal_scheuring.txt}}
+  real2_dev_cal_simu_gh: {role: calib, path: data/sim/real2_dev_cal_simu_gh,
+      recipe: {plan: external, base_seed: 20261914, classes_per_map: [0], maps: configs/splits/real_maps/dev_cal_simu_gh.txt}}
+  real2_select_other: {role: select, path: data/sim/real2_select_other,
+                       recipe: {plan: external, base_seed: 20261921, twins: true,
+                                maps: configs/splits/real_maps/select_other.txt}}
+  real2_select_pyne: {role: select, path: data/sim/real2_select_pyne,
+                      recipe: {plan: external, base_seed: 20261922, twins: true,
+                               maps: configs/splits/real_maps/select_pyne.txt}}
+  real2_s3_select_scheuring: {role: select, path: data/sim/real2_s3_select_scheuring,
+      recipe: {plan: external, base_seed: 20261923, twins: true,
+               maps: configs/splits/real_maps/select_scheuring.txt}}
+  real2_select_afmdb: {role: select, path: data/sim/real2_select_afmdb,
+                       recipe: {plan: external, base_seed: 20261924, twins: true,
+                                maps: configs/splits/real_maps/select_afmdb.txt}}
+  real2_select_simu_gh: {role: select, path: data/sim/real2_select_simu_gh,
+                         recipe: {plan: external, base_seed: 20261925, twins: true,
+                                  maps: configs/splits/real_maps/select_simu_gh.txt}}
+  real2_locked_other: {role: final, path: data/sim/real2_locked_other,
+                       recipe: {plan: external, base_seed: 20261931, twins: true,
+                                maps: configs/splits/real_maps/locked_other.txt}}
+  real2_locked_pyne: {role: final, path: data/sim/real2_locked_pyne,
+                      recipe: {plan: external, base_seed: 20261932, twins: true,
+                               maps: configs/splits/real_maps/locked_pyne.txt}}
+  real2_locked_afmdb: {role: final, path: data/sim/real2_locked_afmdb,
+                       recipe: {plan: external, base_seed: 20261933, twins: true,
+                                maps: configs/splits/real_maps/locked_afmdb.txt}}
+  real2_locked_simu_gh: {role: final, path: data/sim/real2_locked_simu_gh,
+                         recipe: {plan: external, base_seed: 20261934, twins: true,
+                                  maps: configs/splits/real_maps/locked_simu_gh.txt}}
+
+# Real-data experiment (docs/real_data_adaptation.md). The map files live in data/real, outside
+# git; `carter split-real` groups them and writes the lists under configs/splits/real_maps.
+real_maps:
+  sources:
+    afMLevel:
+      files: [data/real/afmlevel/train_levelled/*.tif*, data/real/afmlevel/test_levelled/*.tif*]
+      families: [data/real/afmlevel/training_data_sources.csv, data/real/afmlevel/test_data_sources.csv]
+    AFMDB: {files: [data/real/afmdb/*/*.spm]}
+    SimuScan: {files: [data/real/simuscan_github/*.png]}
+  protect:      # maps behind these scans are never used, with their whole group
+    manifests: [data/raw/c310/data/release/train/manifest_train.json,
+                data/raw/c310/data/release/val/manifest_val.json]
+    lists: []
+  lists: configs/splits/real_maps
+  salt: real_data_20261217
+  panels:       # first matching rule wins; sizes are numbers of maps
+    pyne: {rule: {source: afMLevel, family_contains: Pyne}, locked: 40, select: 40, dev_cal: 21}
+    scheuring: {rule: {source: afMLevel, family_contains: Scheuring}, select: 100, dev_cal: 20}
+    other: {rule: {source: afMLevel}, locked: 100, select: 100, dev_cal: 60,
+            train_subsets: [145, 300, 600]}
+    afmdb: {rule: {source: AFMDB}, locked: 5, select: 23}
+    simu_gh: {rule: {source: SimuScan}, locked: 24, select: 24, dev_cal: 16}

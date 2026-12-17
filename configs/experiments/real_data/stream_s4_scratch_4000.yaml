@@ -1,0 +1,33 @@
+# S4: the S2 data learned from scratch, 4000 steps. Seed 0 gives
+# checkpoints/real_data/stream_s4_scratch_4000.pt. The settings are the arguments stored in that
+# checkpoint (results/real_data/checkpoint_args.json, job S4_scratch_4000).
+model:
+  d: 128
+  h: 128
+  gru_layers: 2
+  gap: 64
+  history: 512
+
+train:
+  weights:            # sampling weight of each scan of a set
+    train_v1: 1.0
+    d1: 1.0
+    public_train_deg: 1.0
+    late_train: 1.0
+    real2_s1_all: 0.48
+    real2_train_afmdb: 3.5
+    real2_train_simu_gh: 4.0
+  holdout_fraction: 0.05
+  steps: 4000
+  batch: 8
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_steps: 320
+  grad_clip: 1.0
+  workers: 4
+  limit: null
+
+loss:
+  silent_max: 0.5
+  radius: 0.2
+  damage_class: 0.2

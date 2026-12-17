@@ -1,0 +1,14 @@
+{
+ "tau": 0.9068308800895699,
+ "target_far": 0.05,
+ "n_clean_scans": 40,
+ "false_alarm_rate_clean": 0.05,
+ "labels": [
+  "<campaign>/tmp/manifest_train_clean.json",
+  "<campaign>/tipmonitor_snap/data/raw/c310/data/release/val/manifest_val.json"
+ ],
+ "n_clean_by_manifest": [
+  30,
+  10
+ ]
+}

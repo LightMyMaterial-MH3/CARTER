@@ -1,0 +1,12 @@
+downloaded 420530159 bytes, sha1 c772b5a31cc3806db4e7ac1a778bcfde0effcd6f
+tipmonitor code in /kaggle/input/<dataset>
+classifier_seed0.pt sha256 2035c664eb64c8ae8151116f055e32ec9160c7be4a4f3ba0922eb6795fed7cc2
+classifier_seed1.pt sha256 26b10fb08027e6d1054252f451e276a4c5b9870bef90c4cd9c1dec7485aac45a
+stream_seed0.pt sha256 ec3e8e745a86737801b056606f2b7cf2708628dc73461fd417eda8a27a7393f0
+manifest data/blind_test/manifest.json with 50 containers
+organizer blind_submit.py sha256 1c59156154b2bccba07cc4867f20d31a3521b6cb3d43f75db1aa7262d1adef45
+organizer harness.py sha256 115a2993bad49c05eb57aaf435db5b794e180ec06aceb3e9b61be0fdc3b98fd8
+organizer row_container.py sha256 e147cec1fcd568542cb49e9797d0b7fd0cb5e47a44bbee11486c4c994523dcd1
+running: /usr/bin/python3 /tmp/blind/package/code/evaluation/blind_submit.py --detector tipmonitor.detectors.monitor:TipMonitor --manifest /tmp/blind/package/data/blind_test/manifest.json --scans /tmp/blind/package/data/blind_test --out /kaggle/working/predictions.csv --tau 0.9365905268705114
+blind_submit exit code 0
+predictions.csv sha256 b49bdad677af01be7a3231c576eec7d9964057041273b50437ac2820f7d670fb

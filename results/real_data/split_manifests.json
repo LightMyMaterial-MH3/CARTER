@@ -1,0 +1,102 @@
+{
+  "real2_dev_cal_other": {
+    "count": 60,
+    "sha256": "1afd7a78035916d54fbdab79a526a66b033be5d92b678f52bb8aa9ffcda20f79",
+    "n_clusters": 60
+  },
+  "real2_select_other": {
+    "count": 200,
+    "sha256": "b109794d66e0f01cba5d78001dffba1eb0ad0ab734857922bbd4ad46f8b62fe0",
+    "n_clusters": 100
+  },
+  "real2_locked_other": {
+    "count": 200,
+    "sha256": "75be5a08637cdb3b25cb01a12b726c7bdd43f3868f25034595b4faf29e1e3c6d",
+    "n_clusters": 100
+  },
+  "real2_s1_all": {
+    "count": 1910,
+    "sha256": "1a82048be7cae2e2809ef4d504df4f48e2722316e1bb0db0106976d3bf4a0ef6",
+    "n_clusters": 562
+  },
+  "real2_dev_cal_pyne": {
+    "count": 21,
+    "sha256": "8ca7f550271ecc8044ae0bb578ae2eae45fb4d1560b33bf3361bcd9f29961ea8",
+    "n_clusters": 21
+  },
+  "real2_select_pyne": {
+    "count": 80,
+    "sha256": "d9791f23ee06dfeeec11c743b2652cf1d05eaf9c88d0fd7d724f9e86ea52094e",
+    "n_clusters": 40
+  },
+  "real2_locked_pyne": {
+    "count": 80,
+    "sha256": "6dd6170a129d5a2b25130e13a492af70d12b5221cc90b7b28f295be143bcff15",
+    "n_clusters": 40
+  },
+  "real2_train_afmdb": {
+    "count": 38,
+    "sha256": "68931a77d5efea7ab59ec60136b84113f4b6032cb8be1e06699cce6a10a99c7e",
+    "n_clusters": 1
+  },
+  "real2_select_afmdb": {
+    "count": 46,
+    "sha256": "f5e19bafe7acfde5bafe53cf291f5710bad33b9fa04bce0d73cd5979b129e11d",
+    "n_clusters": 2
+  },
+  "real2_locked_afmdb": {
+    "count": 10,
+    "sha256": "797f8f6911814b7012ed0bcf8b8f21fe183f0ca08454d69484984fdf9f5dff98",
+    "n_clusters": 1
+  },
+  "real2_dev_cal_simu_gh": {
+    "count": 16,
+    "sha256": "06fc07a9b76f7217850e2f4fc7a2962b341d9af5147655da8ceaef0a3881c32c",
+    "n_clusters": 2
+  },
+  "real2_select_simu_gh": {
+    "count": 48,
+    "sha256": "c43d91916f50af6e0d65098c84b8c92723443aa8d0aa078d2397f3e9e0fb34e0",
+    "n_clusters": 3
+  },
+  "real2_locked_simu_gh": {
+    "count": 48,
+    "sha256": "4789362191972f04c65dd41efd88f1ca274d80cfef92c91f78bc4bebd1322774",
+    "n_clusters": 3
+  },
+  "real2_train_simu_gh": {
+    "count": 32,
+    "sha256": "1d1876162406ec401f6d058284d26217439a67a597d083b660460d5c3e07dc86",
+    "n_clusters": 2
+  },
+  "real2_s1_145": {
+    "count": 290,
+    "sha256": "f72d6135fc4d35d2d99dc18d71b8080e1867c1c8b912bcf185dc11d9cbf2c1be",
+    "n_clusters": 99
+  },
+  "real2_s1_300": {
+    "count": 600,
+    "sha256": "ed7ed2cc45a33e226810fc555e61523e51e49174b16fa55704775781453e4c99",
+    "n_clusters": 122
+  },
+  "real2_s1_600": {
+    "count": 1200,
+    "sha256": "d8779064e6032b24a59edd6da5ff38f654ec61a6c96c24317f52ed50ea56dd77",
+    "n_clusters": 328
+  },
+  "real2_s3_train_no_scheuring": {
+    "count": 1406,
+    "sha256": "35040578f039f08358566c8a3b3f76fe56f48d5023968a38047b6eff2bebe7da",
+    "n_clusters": 414
+  },
+  "real2_s3_select_scheuring": {
+    "count": 200,
+    "sha256": "5628c924b2944d5cc71eb7a445ba7940b64dfa96e7fa5c8bd22563437f90a60a",
+    "n_clusters": 100
+  },
+  "real2_s3_dev_cal_scheuring": {
+    "count": 20,
+    "sha256": "3aab25b8b50156e3239d2c601ef55bb6cd53d894c43000f82b6e898e0eb07120",
+    "n_clusters": 20
+  }
+}

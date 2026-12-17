@@ -1,0 +1,19 @@
+# Whole-scan classifier, run once at the last line.
+model:
+  widths: [24, 32, 48, 64]   # channels of the four convolution stages
+  d: 128                     # token size
+  h: 96                      # width of the bidirectional GRU
+  gru_layers: 2
+  dropout: 0.1
+
+train:
+  sets: [train_v1, d1, train_v2, train_v3, public_train_deg]
+  holdout_fraction: 0.1
+  epochs: 20
+  batch: 4
+  accumulate: 2
+  lr: 1.0e-3
+  weight_decay: 0.02
+  workers: 4
+  limit: null          # set to a few scans for a quick check of the training code
+  ignore_invisible_damage: true   # no class loss on damaged scans whose change never shows

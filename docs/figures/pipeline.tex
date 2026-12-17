@@ -1,0 +1,65 @@
+% CARTER pipeline. Build: pdflatex pipeline.tex && pdftoppm -png -r 200 -singlefile pipeline.pdf pipeline
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{ink}{HTML}{222222}
+\definecolor{line}{HTML}{8A8A8A}
+\definecolor{lane}{HTML}{F4F4F2}
+\definecolor{output}{HTML}{E3ECF6}
+
+\tikzset{
+  block/.style={draw=line, rounded corners=2pt, fill=white, align=center, text=ink,
+    text width=3.5cm, minimum height=1.45cm, font=\small, inner sep=4pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  output/.style={block, fill=output},
+  flow/.style={-{Stealth[length=2.2mm]}, draw=ink, line width=0.6pt},
+  note/.style={font=\scriptsize, text=ink, fill=white, inner sep=1.5pt},
+  lanebox/.style={fill=lane, rounded corners=4pt, inner sep=9pt},
+  lanetitle/.style={font=\small\bfseries, text=ink, anchor=south west},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % Columns and rows
+  \def\cA{0} \def\cB{4.1} \def\cC{8.2} \def\cD{12.3} \def\cE{16.4}
+  \def\rA{0} \def\rB{-3.1} \def\rC{-5.9}
+
+  % During the scan, at every line
+  \node[block]  (line)   at (\cA,\rA) {\textbf{Scan line $y$}\\trace and retrace};
+  \node[block]  (pre)    at (\cB,\rA) {\textbf{Causal levelling}\\substrate tracking;\\tilt profile from lines 1--32};
+  \node[block]  (stream) at (\cC,\rA) {\textbf{Streaming model}\\CNN on the last 7 lines,\\compared with earlier lines;\\GRU};
+  \node[block]  (prob)   at (\cD,\rA) {\textbf{Damage}\\\textbf{probability} $p(y)$};
+  \node[output] (alarm)  at (\cE,\rA) {\textbf{Alarm}\\first line with $p(y) > \tau$};
+
+  % After the last line
+  \node[block]  (cls)    at (\cB,\rB) {\textbf{Whole-scan classifier}\\two seeds, averaged};
+  \node[output] (state)  at (\cC,\rB) {\textbf{Tip state} (5 classes)\\\textbf{tip radius}\\every 4 lines};
+  \node[block]  (level)  at (\cC,\rC) {\textbf{Levelling}\\min(trace, retrace);\\fast-axis profile;\\line offsets};
+  \node[block]  (tip)    at (\cD,\rC) {\textbf{Tip of each line}\\cone and cap at the\\estimated radius; from\\the onset, a fitted tip\\if fracture, double tip\\or debris};
+  \node[output] (surf)   at (\cE,\rC) {\textbf{Surface}\\erosion of the levelled\\image, line by line};
+
+  % Data flow
+  \draw[flow] (line) -- (pre);
+  \draw[flow] (pre) -- (stream);
+  \draw[flow] (stream) -- (prob);
+  \draw[flow] (prob) -- (alarm);
+  \draw[flow] (pre) -- node[note, right=2pt, pos=0.45] {whole scan} (cls);
+  \draw[flow] (cls) -- (state);
+  \draw[flow] (line.south) |- node[note, pos=0.83, above] {all raw lines} (level.west);
+  \draw[flow] (level) -- (tip);
+  \draw[flow] (tip) -- (surf);
+  \draw[flow] (prob.south) -- node[note, pos=0.5] {onset} (tip.north);
+  \draw[flow] (state.east) -| node[note, pos=0.25, above] {state, radius} ($(tip.north)+(-1.1,0)$);
+
+  % Lanes
+  \begin{scope}[on background layer]
+    \node[lanebox, fit=(line)(alarm)] (laneA) {};
+    \node[lanebox, fit=(cls)(state)(level)(surf)] (laneB) {};
+  \end{scope}
+  \node[lanetitle, anchor=south east] at ($(laneA.north east)+(-0.05,0.05)$) {At every line, during the scan (\texttt{step})};
+  \node[lanetitle, anchor=south east] at ($(laneB.north east)+(-0.05,0.05)$) {After the last line (\texttt{finalize})};
+\end{tikzpicture}
+\end{document}

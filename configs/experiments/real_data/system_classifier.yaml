@@ -1,0 +1,10 @@
+# The submitted stream model with the real-data classifier ensemble (K3a and K4, two seeds each).
+# The classifier never changes the damage probability, so the alarms and the official threshold
+# are those of configs/submission.yaml. Use through CARTER_CONFIG, as the submission.
+stream_checkpoints: [checkpoints/stream_seed0.pt]
+classifier_checkpoints:
+  - checkpoints/real_data/classifier_k3a_seed0.pt
+  - checkpoints/real_data/classifier_k3a_seed1.pt
+  - checkpoints/real_data/classifier_k4_e3_seed0.pt
+  - checkpoints/real_data/classifier_k4_e3_seed1.pt
+tau: "0.9365905268705114"

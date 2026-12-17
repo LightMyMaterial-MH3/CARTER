@@ -1,0 +1,162 @@
+{
+ "config": "configs/cls/nn_s1patch2d_v5ens_norescue.json",
+ "tau_official": 0.9365285634994508,
+ "tau_stream_only": 0.9365285634994508,
+ "rescue_active": false,
+ "sets": {
+  "d3": {
+   "n": 480,
+   "macro_f1": 0.8661231400690369,
+   "f1_by_class": [
+    0.824,
+    0.957,
+    0.881,
+    0.78,
+    0.889
+   ],
+   "latency_mean": 84.7265625,
+   "latency_median": 4.0,
+   "outcomes": {
+    "valid": 343,
+    "premature": 0,
+    "missed": 41
+   },
+   "clean_fa": 0,
+   "n_clean": 96,
+   "clean_fa_by_source": {
+    "analytic": {
+     "n": 96,
+     "stream": 0,
+     "with_rescue": 0
+    }
+   },
+   "macro_f1_ci": [
+    0.8347796704499421,
+    0.8963202012202492
+   ]
+  },
+  "ext_final": {
+   "n": 130,
+   "macro_f1": 0.4465598081107777,
+   "f1_by_class": [
+    0.451,
+    0.538,
+    0.421,
+    0.5,
+    0.323
+   ],
+   "latency_mean": 285.98039215686276,
+   "latency_median": 223.0,
+   "outcomes": {
+    "valid": 51,
+    "premature": 24,
+    "missed": 27
+   },
+   "clean_fa": 12,
+   "n_clean": 28,
+   "clean_fa_by_source": {
+    "afMLevel": {
+     "n": 7,
+     "stream": 3,
+     "with_rescue": 3
+    },
+    "SimuScan": {
+     "n": 21,
+     "stream": 9,
+     "with_rescue": 9
+    }
+   },
+   "macro_f1_ci": [
+    0.3521238438846953,
+    0.533342240351238
+   ]
+  },
+  "ext_final@SimuScan": {
+   "n": 85,
+   "macro_f1": 0.4460002013490386,
+   "f1_by_class": [
+    0.533,
+    0.571,
+    0.424,
+    0.558,
+    0.143
+   ],
+   "latency_mean": 244.484375,
+   "latency_median": 176.0,
+   "outcomes": {
+    "valid": 38,
+    "premature": 14,
+    "missed": 12
+   },
+   "clean_fa": 9,
+   "n_clean": 21,
+   "clean_fa_by_source": {
+    "SimuScan": {
+     "n": 21,
+     "stream": 9,
+     "with_rescue": 9
+    }
+   },
+   "macro_f1_ci": [
+    0.33599570468688933,
+    0.5410325748383024
+   ]
+  },
+  "ext_final@afMLevel": {
+   "n": 30,
+   "macro_f1": 0.3542959964012596,
+   "f1_by_class": [
+    0.444,
+    0.444,
+    0.0,
+    0.421,
+    0.462
+   ],
+   "latency_mean": 384.8695652173913,
+   "latency_median": 327.0,
+   "outcomes": {
+    "valid": 8,
+    "premature": 8,
+    "missed": 7
+   },
+   "clean_fa": 3,
+   "n_clean": 7,
+   "clean_fa_by_source": {
+    "afMLevel": {
+     "n": 7,
+     "stream": 3,
+     "with_rescue": 3
+    }
+   },
+   "macro_f1_ci": [
+    0.19693592269443663,
+    0.4982591706539075
+   ]
+  },
+  "ext_final@AFMDB": {
+   "n": 15,
+   "macro_f1": 0.36666666666666664,
+   "f1_by_class": [
+    0.0,
+    0.5,
+    0.5,
+    0.333,
+    0.5
+   ],
+   "latency_mean": 311.4,
+   "latency_median": 219.0,
+   "outcomes": {
+    "valid": 5,
+    "premature": 2,
+    "missed": 8
+   },
+   "clean_fa": 0,
+   "n_clean": 0,
+   "clean_fa_by_source": {},
+   "macro_f1_ci": [
+    0.1,
+    0.5666666666666667
+   ]
+  }
+ }
+}

@@ -1,0 +1,438 @@
+{
+ "what": "The streaming model retrained from scratch with this package's code (configs/stream.yaml), on a Kaggle 2x T4, seeds 0 and 1, then scored with the submitted classifiers. Each system's threshold is the organizers' calibrate_threshold on the 40 public clean scans.",
+ "training": {
+  "commands": [
+   "carter simulate train_v1 d1",
+   "carter audit",
+   "carter train stream --config configs/stream.yaml --seed <0|1>"
+  ],
+  "minutes": {
+   "simulate": 48.3,
+   "train_both_seeds_in_parallel": 51.8
+  },
+  "rebuilt_manifest_sha256": {
+   "train_v1": "d046676523d7d266540360b44f2afc94d48679b173467cf44f5e5be51607c377",
+   "d1": "112612ee18063a084589e243a301502c410cc8eb9cbceed7c290154ac96de250"
+  },
+  "rebuilt_vs_original_training_sets": "Same scans, seeds and parameters as the sets behind the submitted weights. The manifests differ in format (fields added and removed by later code) and, for 28 of 1,440 train_v1 scans, in the last binary digit of a random height scale; the surfaces' sha256 are equal."
+ },
+ "systems": {
+  "retrained_stream_seed0": {
+   "tau": 0.9826885461807252,
+   "sets": {
+    "public_val": {
+     "scans": 50,
+     "macro_f1": 0.768203842940685,
+     "f1_by_class": [
+      0.571,
+      0.9,
+      0.889,
+      0.533,
+      0.947
+     ],
+     "latency_mean": 130.35,
+     "latency_median": 55.5,
+     "outcomes": {
+      "valid": 30,
+      "premature": 0,
+      "missed": 10
+     },
+     "clean_alarms": 2,
+     "clean_scans": 10,
+     "macro_f1_interval": [
+      0.6471012125805229,
+      0.8659276633613017
+     ]
+    },
+    "d2b": {
+     "scans": 960,
+     "macro_f1": 0.7823053314084873,
+     "f1_by_class": [
+      0.687,
+      0.88,
+      0.857,
+      0.534,
+      0.954
+     ],
+     "latency_mean": 156.13151041666666,
+     "latency_median": 20.0,
+     "outcomes": {
+      "valid": 593,
+      "premature": 0,
+      "missed": 175
+     },
+     "clean_alarms": 0,
+     "clean_scans": 192,
+     "macro_f1_interval": [
+      0.7576450822217207,
+      0.8065756175990902
+     ]
+    },
+    "d3": {
+     "scans": 480,
+     "macro_f1": 0.7799836171504961,
+     "f1_by_class": [
+      0.701,
+      0.904,
+      0.851,
+      0.567,
+      0.877
+     ],
+     "latency_mean": 161.1484375,
+     "latency_median": 20.0,
+     "outcomes": {
+      "valid": 302,
+      "premature": 0,
+      "missed": 82
+     },
+     "clean_alarms": 0,
+     "clean_scans": 96,
+     "macro_f1_interval": [
+      0.7415375537327515,
+      0.8141979844897251
+     ]
+    },
+    "release_test": {
+     "scans": 480,
+     "macro_f1": 0.7810029582798176,
+     "f1_by_class": [
+      0.681,
+      0.835,
+      0.889,
+      0.556,
+      0.944
+     ],
+     "latency_mean": 164.5078125,
+     "latency_median": 19.0,
+     "outcomes": {
+      "valid": 293,
+      "premature": 1,
+      "missed": 90
+     },
+     "clean_alarms": 0,
+     "clean_scans": 96,
+     "macro_f1_interval": [
+      0.7459709528826804,
+      0.8148792474368278
+     ]
+    }
+   }
+  },
+  "retrained_stream_seed1": {
+   "tau": 0.9642560482025148,
+   "sets": {
+    "public_val": {
+     "scans": 50,
+     "macro_f1": 0.8799498746867169,
+     "f1_by_class": [
+      0.8,
+      0.952,
+      0.9,
+      0.8,
+      0.947
+     ],
+     "latency_mean": 96.0,
+     "latency_median": 6.0,
+     "outcomes": {
+      "valid": 36,
+      "premature": 2,
+      "missed": 2
+     },
+     "clean_alarms": 2,
+     "clean_scans": 10,
+     "macro_f1_interval": [
+      0.7660270146520146,
+      0.9594904577183483
+     ]
+    },
+    "d2b": {
+     "scans": 960,
+     "macro_f1": 0.8514984885800747,
+     "f1_by_class": [
+      0.785,
+      0.921,
+      0.889,
+      0.706,
+      0.956
+     ],
+     "latency_mean": 100.90494791666667,
+     "latency_median": 5.0,
+     "outcomes": {
+      "valid": 662,
+      "premature": 1,
+      "missed": 105
+     },
+     "clean_alarms": 0,
+     "clean_scans": 192,
+     "macro_f1_interval": [
+      0.828374237963301,
+      0.8723868729253909
+     ]
+    },
+    "d3": {
+     "scans": 480,
+     "macro_f1": 0.8596668227719564,
+     "f1_by_class": [
+      0.81,
+      0.951,
+      0.881,
+      0.761,
+      0.895
+     ],
+     "latency_mean": 92.60677083333333,
+     "latency_median": 5.0,
+     "outcomes": {
+      "valid": 338,
+      "premature": 1,
+      "missed": 45
+     },
+     "clean_alarms": 0,
+     "clean_scans": 96,
+     "macro_f1_interval": [
+      0.827442856171506,
+      0.8899407995309357
+     ]
+    },
+    "release_test": {
+     "scans": 480,
+     "macro_f1": 0.8693579555804085,
+     "f1_by_class": [
+      0.81,
+      0.941,
+      0.913,
+      0.739,
+      0.944
+     ],
+     "latency_mean": 98.30729166666667,
+     "latency_median": 5.0,
+     "outcomes": {
+      "valid": 339,
+      "premature": 0,
+      "missed": 45
+     },
+     "clean_alarms": 0,
+     "clean_scans": 96,
+     "macro_f1_interval": [
+      0.8384696059406169,
+      0.8980676547714
+     ]
+    }
+   }
+  }
+ },
+ "threshold_analysis": {
+  "summary": "The five trainings of the streaming model (three by the first code, two by this package) differ mostly in their official threshold, not in how well they separate damaged from clean scans. The organizers' rule lets 2 of the 40 clean public scans alarm, and every model alarms on the same two SimuScan bacteria scans (scan_val_001, scan_val_005), so the threshold is the third highest clean peak. For four of the five models it is scan_train_013, a clean SimuScan mixed scene at 1 nm/px, on which they peak between 0.964 and 0.987; the submitted model peaks 0.899 there and gets the lowest threshold. With a threshold set by the same rule for every model from the selection set's 192 clean scans (1% allowed), all five reach a macro-F1 of 0.868 to 0.890 and a median latency of 4 to 6 lines. That threshold is set on the scored set, so its absolute numbers are optimistic; the comparison between models is fair.",
+  "models": {
+   "submitted (first code, seed 0)": {
+    "highest_clean_public_peaks": [
+     {
+      "scan": "scan_val_005",
+      "peak": 0.9944
+     },
+     {
+      "scan": "scan_val_001",
+      "peak": 0.9925
+     },
+     {
+      "scan": "scan_train_118",
+      "peak": 0.9365
+     },
+     {
+      "scan": "scan_train_010",
+      "peak": 0.9226
+     }
+    ],
+    "official_threshold": 0.9365285634994508,
+    "selection_at_official_threshold": {
+     "macro_f1": 0.8667478187926483,
+     "latency_median": 5.0,
+     "outcomes": {
+      "valid": 676,
+      "premature": 0,
+      "missed": 92
+     }
+    },
+    "threshold_from_selection_clean_scans": 0.8773024678230287,
+    "selection_at_that_threshold": {
+     "macro_f1": 0.8732383642311344,
+     "latency_median": 4.0,
+     "outcomes": {
+      "valid": 682,
+      "premature": 1,
+      "missed": 85
+     },
+     "clean_alarms": 1
+    },
+    "peak_auroc_damaged_vs_clean_selection": 0.9769
+   },
+   "first code, seed 1": {
+    "highest_clean_public_peaks": [
+     {
+      "scan": "scan_val_001",
+      "peak": 0.9892
+     },
+     {
+      "scan": "scan_val_005",
+      "peak": 0.9802
+     },
+     {
+      "scan": "scan_train_013",
+      "peak": 0.9743
+     },
+     {
+      "scan": "scan_val_002",
+      "peak": 0.9409
+     }
+    ],
+    "official_threshold": 0.9743457436561586,
+    "selection_at_official_threshold": {
+     "macro_f1": 0.834369056778344,
+     "latency_median": 6.0,
+     "outcomes": {
+      "valid": 643,
+      "premature": 0,
+      "missed": 125
+     }
+    },
+    "threshold_from_selection_clean_scans": 0.7668356895446778,
+    "selection_at_that_threshold": {
+     "macro_f1": 0.8725309570727354,
+     "latency_median": 4.0,
+     "outcomes": {
+      "valid": 685,
+      "premature": 2,
+      "missed": 81
+     },
+     "clean_alarms": 1
+    },
+    "peak_auroc_damaged_vs_clean_selection": 0.968
+   },
+   "first code, seed 2": {
+    "highest_clean_public_peaks": [
+     {
+      "scan": "scan_val_005",
+      "peak": 0.9951
+     },
+     {
+      "scan": "scan_val_001",
+      "peak": 0.9945
+     },
+     {
+      "scan": "scan_train_013",
+      "peak": 0.9866
+     },
+     {
+      "scan": "scan_train_038",
+      "peak": 0.9213
+     }
+    ],
+    "official_threshold": 0.9866183400154115,
+    "selection_at_official_threshold": {
+     "macro_f1": 0.8104580820871938,
+     "latency_median": 7.0,
+     "outcomes": {
+      "valid": 625,
+      "premature": 0,
+      "missed": 143
+     }
+    },
+    "threshold_from_selection_clean_scans": 0.8489130139350892,
+    "selection_at_that_threshold": {
+     "macro_f1": 0.872688206834448,
+     "latency_median": 4.0,
+     "outcomes": {
+      "valid": 683,
+      "premature": 4,
+      "missed": 81
+     },
+     "clean_alarms": 1
+    },
+    "peak_auroc_damaged_vs_clean_selection": 0.9737
+   },
+   "package retrain, seed 0": {
+    "highest_clean_public_peaks": [
+     {
+      "scan": "scan_val_001",
+      "peak": 0.9927
+     },
+     {
+      "scan": "scan_val_005",
+      "peak": 0.9922
+     },
+     {
+      "scan": "scan_train_013",
+      "peak": 0.9827
+     },
+     {
+      "scan": "scan_train_038",
+      "peak": 0.9228
+     }
+    ],
+    "official_threshold": 0.9826885461807252,
+    "selection_at_official_threshold": {
+     "macro_f1": 0.7823053314084873,
+     "latency_median": 20.0,
+     "outcomes": {
+      "valid": 593,
+      "premature": 0,
+      "missed": 175
+     }
+    },
+    "threshold_from_selection_clean_scans": 0.8661996126174928,
+    "selection_at_that_threshold": {
+     "macro_f1": 0.8676837090177203,
+     "latency_median": 6.0,
+     "outcomes": {
+      "valid": 677,
+      "premature": 4,
+      "missed": 87
+     },
+     "clean_alarms": 1
+    },
+    "peak_auroc_damaged_vs_clean_selection": 0.9691
+   },
+   "package retrain, seed 1": {
+    "highest_clean_public_peaks": [
+     {
+      "scan": "scan_val_001",
+      "peak": 0.9957
+     },
+     {
+      "scan": "scan_val_005",
+      "peak": 0.9914
+     },
+     {
+      "scan": "scan_train_013",
+      "peak": 0.9643
+     },
+     {
+      "scan": "scan_train_010",
+      "peak": 0.9588
+     }
+    ],
+    "official_threshold": 0.9642560482025148,
+    "selection_at_official_threshold": {
+     "macro_f1": 0.8514984885800747,
+     "latency_median": 5.0,
+     "outcomes": {
+      "valid": 662,
+      "premature": 1,
+      "missed": 105
+     }
+    },
+    "threshold_from_selection_clean_scans": 0.5718147158622743,
+    "selection_at_that_threshold": {
+     "macro_f1": 0.8904350994672579,
+     "latency_median": 4.0,
+     "outcomes": {
+      "valid": 694,
+      "premature": 11,
+      "missed": 63
+     },
+     "clean_alarms": 1
+    },
+    "peak_auroc_damaged_vs_clean_selection": 0.9795
+   }
+  }
+ }
+}

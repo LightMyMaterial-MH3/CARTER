@@ -1,0 +1,7644 @@
+{
+ "job_id": "K1_on_S1all",
+ "timestamp_utc": "2026-12-17T10:16:27Z",
+ "dt_sec": 73.8,
+ "stream_ckpts": [
+  "<campaign>/runs/S1_all/final.pt"
+ ],
+ "cls_ckpts": [
+  "<campaign>/runs/K1_replay_s0/final.pt",
+  "<campaign>/runs/K1_replay_s1/final.pt"
+ ],
+ "taus": {
+  "official": 0.8907193644172375,
+  "c1": 0.4146466938027677,
+  "real2_dev_cal_pyne": 0.9841305060118894,
+  "real2_dev_cal_simu_gh": 0.9256621592045766,
+  "real2_s3_dev_cal_scheuring": 0.4859318826156003,
+  "real2_dev_cal_other": 0.7858615168110663
+ },
+ "detector_gates": {
+  "d2b_mf1": false,
+  "d2b_far": true,
+  "c1_far": true,
+  "d2b_lat": false,
+  "public_val_mf1": false,
+  "real2_select_other_auroc_lb0": true,
+  "real2_select_other_fa_le": false,
+  "real2_select_other_val_ge": true,
+  "real2_select_pyne_auroc_lb0": false,
+  "real2_select_pyne_fa_le": true,
+  "real2_select_pyne_val_ge": false,
+  "real2_select_simu_gh_auroc_lb0": true,
+  "real2_select_simu_gh_fa_le": true,
+  "real2_select_simu_gh_val_ge": true,
+  "real2_select_afmdb_auroc_lb0": false,
+  "real2_select_afmdb_fa_le": false,
+  "real2_select_afmdb_val_ge": true
+ },
+ "detector_gate_pass": false,
+ "classifier_gates": {
+  "real2_select_other_oacc_lb0": false,
+  "real2_select_pyne_oacc_lb0": false,
+  "real2_select_simu_gh_oacc_lb0": false,
+  "real2_select_afmdb_oacc_lb0": false,
+  "d2b_oacc": true,
+  "d2b_rad": true
+ },
+ "classifier_gate_pass": false,
+ "sets": {
+  "public_tau_train": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 30,
+    "n_clusters": 30,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 4,
+    "clean_scans": 30,
+    "clean_far": 0.13333333333333333,
+    "clean_far_ub95": 0.2796151658934821,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.9286,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      26,
+      2,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 15,
+      "n_clusters": 15,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 3,
+      "clean_scans": 15,
+      "clean_far": 0.2,
+      "clean_far_ub95": 0.43978443598155603,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.8889,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        12,
+        2,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 15,
+      "n_clusters": 15,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 1,
+      "clean_scans": 15,
+      "clean_far": 0.06666666666666667,
+      "clean_far_ub95": 0.2793961936128765,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.9655,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        14,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 30,
+    "n_clusters": 30,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 0,
+    "clean_scans": 30,
+    "clean_far": 0.0,
+    "clean_far_ub95": 0.09503385285530419,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      30,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 15,
+      "n_clusters": 15,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 15,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.18103627252208465,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        15,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 15,
+      "n_clusters": 15,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 15,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.18103627252208465,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        15,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": null,
+     "delta_auroc_ci95": null,
+     "delta_clean_fa": -1,
+     "delta_valid": null,
+     "delta_oracle_acc": null,
+     "delta_oracle_acc_ci95": null,
+     "delta_radius_rmse_12": null
+    },
+    "at_official_tau": {
+     "delta_macro_f1": null,
+     "delta_macro_f1_ci95": null,
+     "delta_lat_mean": null,
+     "delta_lat_mean_ci95": null,
+     "delta_lat_median": null
+    }
+   }
+  },
+  "public_tau_val": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 10,
+    "n_clusters": 10,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 2,
+    "clean_scans": 10,
+    "clean_far": 0.2,
+    "clean_far_ub95": 0.5069013010632024,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.8889,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      8,
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 5,
+      "n_clusters": 5,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 1,
+      "clean_scans": 5,
+      "clean_far": 0.2,
+      "clean_far_ub95": 0.6574083180011386,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.8889,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        4,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 5,
+      "n_clusters": 5,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 1,
+      "clean_scans": 5,
+      "clean_far": 0.2,
+      "clean_far_ub95": 0.6574083180011386,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.8889,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        4,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 10,
+    "n_clusters": 10,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 2,
+    "clean_scans": 10,
+    "clean_far": 0.2,
+    "clean_far_ub95": 0.5069013010632024,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.8889,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      8,
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 5,
+      "n_clusters": 5,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 1,
+      "clean_scans": 5,
+      "clean_far": 0.2,
+      "clean_far_ub95": 0.6574083180011386,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.8889,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        4,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 5,
+      "n_clusters": 5,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 1,
+      "clean_scans": 5,
+      "clean_far": 0.2,
+      "clean_far_ub95": 0.6574083180011386,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.8889,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        4,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": null,
+     "delta_auroc_ci95": null,
+     "delta_clean_fa": 0,
+     "delta_valid": null,
+     "delta_oracle_acc": null,
+     "delta_oracle_acc_ci95": null,
+     "delta_radius_rmse_12": null
+    },
+    "at_official_tau": {
+     "delta_macro_f1": null,
+     "delta_macro_f1_ci95": null,
+     "delta_lat_mean": null,
+     "delta_lat_mean_ci95": null,
+     "delta_lat_median": null
+    }
+   }
+  },
+  "c1": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 384,
+    "n_clusters": 384,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 19,
+    "clean_scans": 384,
+    "clean_far": 0.049479166666666664,
+    "clean_far_ub95": 0.07175952466481932,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.9746,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      365,
+      3,
+      3,
+      12,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 192,
+      "n_clusters": 192,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 12,
+      "clean_scans": 192,
+      "clean_far": 0.0625,
+      "clean_far_ub95": 0.09929771751247034,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.9677,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        180,
+        3,
+        2,
+        7,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 192,
+      "n_clusters": 192,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 7,
+      "clean_scans": 192,
+      "clean_far": 0.036458333333333336,
+      "clean_far_ub95": 0.06738606402861784,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.9814,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        185,
+        0,
+        1,
+        5,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 384,
+    "n_clusters": 384,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 1,
+    "clean_scans": 384,
+    "clean_far": 0.0026041666666666665,
+    "clean_far_ub95": 0.012293754345837998,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.9987,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      383,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 192,
+      "n_clusters": 192,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 192,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.015481679618674082,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        192,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 192,
+      "n_clusters": 192,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 1,
+      "clean_scans": 192,
+      "clean_far": 0.005208333333333333,
+      "clean_far_ub95": 0.02446803967495611,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.9974,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        191,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": null,
+     "delta_auroc_ci95": null,
+     "delta_clean_fa": 0,
+     "delta_valid": null,
+     "delta_oracle_acc": null,
+     "delta_oracle_acc_ci95": null,
+     "delta_radius_rmse_12": null
+    },
+    "at_official_tau": {
+     "delta_macro_f1": null,
+     "delta_macro_f1_ci95": null,
+     "delta_lat_mean": null,
+     "delta_lat_mean_ci95": null,
+     "delta_lat_median": null
+    }
+   }
+  },
+  "d2b": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 960,
+    "n_clusters": 960,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 10,
+    "clean_scans": 192,
+    "clean_far": 0.052083333333333336,
+    "clean_far_ub95": 0.08674338972820873,
+    "auroc_peak": 0.9750705295138888,
+    "vpm": {
+     "valid": 696,
+     "premature": 9,
+     "missed": 63
+    },
+    "latency_mean": 70.49088541666667,
+    "latency_median": 4.0,
+    "macro_f1": 0.8766336716707299,
+    "f1_by_class": [
+     0.833,
+     0.9529,
+     0.8747,
+     0.7715,
+     0.9512
+    ],
+    "cm5": [
+     [
+      182,
+      0,
+      0,
+      10,
+      0
+     ],
+     [
+      8,
+      182,
+      2,
+      0,
+      0
+     ],
+     [
+      6,
+      8,
+      164,
+      5,
+      9
+     ],
+     [
+      49,
+      0,
+      10,
+      130,
+      3
+     ],
+     [
+      0,
+      0,
+      7,
+      0,
+      185
+     ]
+    ],
+    "a0_stream_macro_f1": 0.8623255364371702,
+    "oracle_type_acc": 0.9270833333333334,
+    "oracle_type_mf1": 0.926640059533967,
+    "cm4": [
+     [
+      186,
+      2,
+      4,
+      0
+     ],
+     [
+      9,
+      165,
+      9,
+      9
+     ],
+     [
+      2,
+      10,
+      176,
+      4
+     ],
+     [
+      0,
+      7,
+      0,
+      185
+     ]
+    ],
+    "radius_rmse_12": 6.388797456428079,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 480,
+      "n_clusters": 480,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 7,
+      "clean_scans": 96,
+      "clean_far": 0.07291666666666667,
+      "clean_far_ub95": 0.13259494321400775,
+      "auroc_peak": 0.9650065104166666,
+      "vpm": {
+       "valid": 342,
+       "premature": 5,
+       "missed": 37
+      },
+      "latency_mean": 80.40104166666667,
+      "latency_median": 4.0,
+      "macro_f1": 0.8594451813217198,
+      "f1_by_class": [
+       0.8018,
+       0.9524,
+       0.8663,
+       0.7337,
+       0.943
+      ],
+      "cm5": [
+       [
+        89,
+        0,
+        0,
+        7,
+        0
+       ],
+       [
+        5,
+        90,
+        1,
+        0,
+        0
+       ],
+       [
+        4,
+        3,
+        81,
+        4,
+        4
+       ],
+       [
+        28,
+        0,
+        4,
+        62,
+        2
+       ],
+       [
+        0,
+        0,
+        5,
+        0,
+        91
+       ]
+      ],
+      "a0_stream_macro_f1": 0.8382980018340087,
+      "oracle_type_acc": 0.921875,
+      "oracle_type_mf1": 0.9214010003921931,
+      "cm4": [
+       [
+        93,
+        1,
+        2,
+        0
+       ],
+       [
+        4,
+        81,
+        7,
+        4
+       ],
+       [
+        1,
+        4,
+        89,
+        2
+       ],
+       [
+        0,
+        5,
+        0,
+        91
+       ]
+      ],
+      "radius_rmse_12": 7.439137581060494
+     },
+     "5": {
+      "n_scans": 480,
+      "n_clusters": 480,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 3,
+      "clean_scans": 96,
+      "clean_far": 0.03125,
+      "clean_far_ub95": 0.07878693308582686,
+      "auroc_peak": 0.9833984375,
+      "vpm": {
+       "valid": 354,
+       "premature": 4,
+       "missed": 26
+      },
+      "latency_mean": 60.580729166666664,
+      "latency_median": 4.0,
+      "macro_f1": 0.8940340722229777,
+      "f1_by_class": [
+       0.8651,
+       0.9534,
+       0.883,
+       0.8095,
+       0.9592
+      ],
+      "cm5": [
+       [
+        93,
+        0,
+        0,
+        3,
+        0
+       ],
+       [
+        3,
+        92,
+        1,
+        0,
+        0
+       ],
+       [
+        2,
+        5,
+        83,
+        1,
+        5
+       ],
+       [
+        21,
+        0,
+        6,
+        68,
+        1
+       ],
+       [
+        0,
+        0,
+        2,
+        0,
+        94
+       ]
+      ],
+      "a0_stream_macro_f1": 0.8861898426498573,
+      "oracle_type_acc": 0.9322916666666666,
+      "oracle_type_mf1": 0.9318827617424215,
+      "cm4": [
+       [
+        93,
+        1,
+        2,
+        0
+       ],
+       [
+        5,
+        84,
+        2,
+        5
+       ],
+       [
+        1,
+        6,
+        87,
+        2
+       ],
+       [
+        0,
+        2,
+        0,
+        94
+       ]
+      ],
+      "radius_rmse_12": 5.338457331795663
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 960,
+    "n_clusters": 960,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 1,
+    "clean_scans": 192,
+    "clean_far": 0.005208333333333333,
+    "clean_far_ub95": 0.02446803967495611,
+    "auroc_peak": 0.9750705295138888,
+    "vpm": {
+     "valid": 668,
+     "premature": 0,
+     "missed": 100
+    },
+    "latency_mean": 94.41536458333333,
+    "latency_median": 5.0,
+    "macro_f1": 0.8526829236343865,
+    "f1_by_class": [
+     0.7909,
+     0.9268,
+     0.8763,
+     0.7184,
+     0.9509
+    ],
+    "cm5": [
+     [
+      191,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      19,
+      171,
+      2,
+      0,
+      0
+     ],
+     [
+      9,
+      6,
+      163,
+      5,
+      9
+     ],
+     [
+      71,
+      0,
+      8,
+      111,
+      2
+     ],
+     [
+      1,
+      0,
+      7,
+      0,
+      184
+     ]
+    ],
+    "a0_stream_macro_f1": 0.8623255364371702,
+    "oracle_type_acc": 0.9270833333333334,
+    "oracle_type_mf1": 0.926640059533967,
+    "cm4": [
+     [
+      186,
+      2,
+      4,
+      0
+     ],
+     [
+      9,
+      165,
+      9,
+      9
+     ],
+     [
+      2,
+      10,
+      176,
+      4
+     ],
+     [
+      0,
+      7,
+      0,
+      185
+     ]
+    ],
+    "radius_rmse_12": 6.388797456428079,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 480,
+      "n_clusters": 480,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 1,
+      "clean_scans": 96,
+      "clean_far": 0.010416666666666666,
+      "clean_far_ub95": 0.048462071705057154,
+      "auroc_peak": 0.9650065104166666,
+      "vpm": {
+       "valid": 325,
+       "premature": 0,
+       "missed": 59
+      },
+      "latency_mean": 106.6953125,
+      "latency_median": 4.0,
+      "macro_f1": 0.8328814842690846,
+      "f1_by_class": [
+       0.76,
+       0.9162,
+       0.871,
+       0.6797,
+       0.9375
+      ],
+      "cm5": [
+       [
+        95,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        13,
+        82,
+        1,
+        0,
+        0
+       ],
+       [
+        6,
+        1,
+        81,
+        4,
+        4
+       ],
+       [
+        39,
+        0,
+        3,
+        52,
+        2
+       ],
+       [
+        1,
+        0,
+        5,
+        0,
+        90
+       ]
+      ],
+      "a0_stream_macro_f1": 0.8382980018340087,
+      "oracle_type_acc": 0.921875,
+      "oracle_type_mf1": 0.9214010003921931,
+      "cm4": [
+       [
+        93,
+        1,
+        2,
+        0
+       ],
+       [
+        4,
+        81,
+        7,
+        4
+       ],
+       [
+        1,
+        4,
+        89,
+        2
+       ],
+       [
+        0,
+        5,
+        0,
+        91
+       ]
+      ],
+      "radius_rmse_12": 7.439137581060494
+     },
+     "5": {
+      "n_scans": 480,
+      "n_clusters": 480,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 96,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.03072367683353283,
+      "auroc_peak": 0.9833984375,
+      "vpm": {
+       "valid": 343,
+       "premature": 0,
+       "missed": 41
+      },
+      "latency_mean": 82.13541666666667,
+      "latency_median": 5.0,
+      "macro_f1": 0.8726219381294907,
+      "f1_by_class": [
+       0.824,
+       0.9368,
+       0.8817,
+       0.7564,
+       0.9641
+      ],
+      "cm5": [
+       [
+        96,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        6,
+        89,
+        1,
+        0,
+        0
+       ],
+       [
+        3,
+        5,
+        82,
+        1,
+        5
+       ],
+       [
+        32,
+        0,
+        5,
+        59,
+        0
+       ],
+       [
+        0,
+        0,
+        2,
+        0,
+        94
+       ]
+      ],
+      "a0_stream_macro_f1": 0.8861898426498573,
+      "oracle_type_acc": 0.9322916666666666,
+      "oracle_type_mf1": 0.9318827617424215,
+      "cm4": [
+       [
+        93,
+        1,
+        2,
+        0
+       ],
+       [
+        5,
+        84,
+        2,
+        5
+       ],
+       [
+        1,
+        6,
+        87,
+        2
+       ],
+       [
+        0,
+        2,
+        0,
+        94
+       ]
+      ],
+      "radius_rmse_12": 5.338457331795663
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": -0.0017903645833333703,
+     "delta_auroc_ci95": [
+      -0.006119609547415872,
+      0.002525121237676869
+     ],
+     "delta_clean_fa": 3,
+     "delta_valid": 1,
+     "delta_oracle_acc": -0.005208333333333259,
+     "delta_oracle_acc_ci95": [
+      -0.01554404145077715,
+      0.00517464424320824
+     ],
+     "delta_radius_rmse_12": 0.047704606639833
+    },
+    "at_official_tau": {
+     "delta_macro_f1": -0.014064895158261814,
+     "delta_macro_f1_ci95": [
+      -0.02503641144790924,
+      -0.0035873033336964637
+     ],
+     "delta_lat_mean": 5.4453125,
+     "delta_lat_mean_ci95": [
+      1.292094188745679,
+      10.058683550905053
+     ],
+     "delta_lat_median": 0.0
+    }
+   }
+  },
+  "public_val": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 50,
+    "n_clusters": 50,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 2,
+    "clean_scans": 10,
+    "clean_far": 0.2,
+    "clean_far_ub95": 0.5069013010632024,
+    "auroc_peak": 0.95,
+    "vpm": {
+     "valid": 36,
+     "premature": 2,
+     "missed": 2
+    },
+    "latency_mean": 77.45,
+    "latency_median": 4.0,
+    "macro_f1": 0.8799498746867169,
+    "f1_by_class": [
+     0.8,
+     0.9524,
+     0.9,
+     0.8,
+     0.9474
+    ],
+    "cm5": [
+     [
+      8,
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      10,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      9,
+      1,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      8,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      9
+     ]
+    ],
+    "a0_stream_macro_f1": 0.8799498746867169,
+    "oracle_type_acc": 0.95,
+    "oracle_type_mf1": 0.9499373433583959,
+    "cm4": [
+     [
+      10,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      9,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      10,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      9
+     ]
+    ],
+    "radius_rmse_12": 7.400743690562601,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 25,
+      "n_clusters": 25,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 1,
+      "clean_scans": 5,
+      "clean_far": 0.2,
+      "clean_far_ub95": 0.6574083180011386,
+      "auroc_peak": 0.96,
+      "vpm": {
+       "valid": 19,
+       "premature": 0,
+       "missed": 1
+      },
+      "latency_mean": 62.05,
+      "latency_median": 4.0,
+      "macro_f1": 0.9195959595959596,
+      "f1_by_class": [
+       0.8,
+       0.9091,
+       1.0,
+       0.8889,
+       1.0
+      ],
+      "cm5": [
+       [
+        4,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        5
+       ]
+      ],
+      "a0_stream_macro_f1": 0.9195959595959596,
+      "oracle_type_acc": 1.0,
+      "oracle_type_mf1": 1.0,
+      "cm4": [
+       [
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        5,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        5
+       ]
+      ],
+      "radius_rmse_12": 9.003038845390117
+     },
+     "5": {
+      "n_scans": 25,
+      "n_clusters": 25,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 1,
+      "clean_scans": 5,
+      "clean_far": 0.2,
+      "clean_far_ub95": 0.6574083180011386,
+      "auroc_peak": 0.95,
+      "vpm": {
+       "valid": 17,
+       "premature": 2,
+       "missed": 1
+      },
+      "latency_mean": 92.85,
+      "latency_median": 5.5,
+      "macro_f1": 0.8432323232323231,
+      "f1_by_class": [
+       0.8,
+       1.0,
+       0.8,
+       0.7273,
+       0.8889
+      ],
+      "cm5": [
+       [
+        4,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        4,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        4
+       ]
+      ],
+      "a0_stream_macro_f1": 0.8432323232323231,
+      "oracle_type_acc": 0.9,
+      "oracle_type_mf1": 0.8994949494949495,
+      "cm4": [
+       [
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        4,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        4
+       ]
+      ],
+      "radius_rmse_12": 5.798448535735089
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 50,
+    "n_clusters": 50,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 2,
+    "clean_scans": 10,
+    "clean_far": 0.2,
+    "clean_far_ub95": 0.5069013010632024,
+    "auroc_peak": 0.95,
+    "vpm": {
+     "valid": 37,
+     "premature": 1,
+     "missed": 2
+    },
+    "latency_mean": 82.425,
+    "latency_median": 5.0,
+    "macro_f1": 0.8799498746867169,
+    "f1_by_class": [
+     0.8,
+     0.9524,
+     0.9,
+     0.8,
+     0.9474
+    ],
+    "cm5": [
+     [
+      8,
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      10,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      9,
+      1,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      8,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      9
+     ]
+    ],
+    "a0_stream_macro_f1": 0.8799498746867169,
+    "oracle_type_acc": 0.95,
+    "oracle_type_mf1": 0.9499373433583959,
+    "cm4": [
+     [
+      10,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      9,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      10,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      9
+     ]
+    ],
+    "radius_rmse_12": 7.400743690562601,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 25,
+      "n_clusters": 25,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 1,
+      "clean_scans": 5,
+      "clean_far": 0.2,
+      "clean_far_ub95": 0.6574083180011386,
+      "auroc_peak": 0.96,
+      "vpm": {
+       "valid": 19,
+       "premature": 0,
+       "missed": 1
+      },
+      "latency_mean": 91.15,
+      "latency_median": 4.0,
+      "macro_f1": 0.9195959595959596,
+      "f1_by_class": [
+       0.8,
+       0.9091,
+       1.0,
+       0.8889,
+       1.0
+      ],
+      "cm5": [
+       [
+        4,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        5
+       ]
+      ],
+      "a0_stream_macro_f1": 0.9195959595959596,
+      "oracle_type_acc": 1.0,
+      "oracle_type_mf1": 1.0,
+      "cm4": [
+       [
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        5,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        5
+       ]
+      ],
+      "radius_rmse_12": 9.003038845390117
+     },
+     "5": {
+      "n_scans": 25,
+      "n_clusters": 25,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 1,
+      "clean_scans": 5,
+      "clean_far": 0.2,
+      "clean_far_ub95": 0.6574083180011386,
+      "auroc_peak": 0.95,
+      "vpm": {
+       "valid": 18,
+       "premature": 1,
+       "missed": 1
+      },
+      "latency_mean": 73.7,
+      "latency_median": 16.5,
+      "macro_f1": 0.8432323232323231,
+      "f1_by_class": [
+       0.8,
+       1.0,
+       0.8,
+       0.7273,
+       0.8889
+      ],
+      "cm5": [
+       [
+        4,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        4,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        4
+       ]
+      ],
+      "a0_stream_macro_f1": 0.8432323232323231,
+      "oracle_type_acc": 0.9,
+      "oracle_type_mf1": 0.8994949494949495,
+      "cm4": [
+       [
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        4,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        4
+       ]
+      ],
+      "radius_rmse_12": 5.798448535735089
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": 0.010000000000000009,
+     "delta_auroc_ci95": [
+      -0.033284705159705164,
+      0.07066364734299509
+     ],
+     "delta_clean_fa": 0,
+     "delta_valid": 1,
+     "delta_oracle_acc": 0.0,
+     "delta_oracle_acc_ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_radius_rmse_12": -0.2913950145898463
+    },
+    "at_official_tau": {
+     "delta_macro_f1": 0.0,
+     "delta_macro_f1_ci95": [
+      0.0,
+      0.0
+     ],
+     "delta_lat_mean": -9.275000000000006,
+     "delta_lat_mean_ci95": [
+      -45.1340037593985,
+      13.873407482305332
+     ],
+     "delta_lat_median": 0.0
+    }
+   }
+  },
+  "late_dev_screen": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 144,
+    "n_clusters": 96,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 9,
+    "clean_scans": 96,
+    "clean_far": 0.09375,
+    "clean_far_ub95": 0.1578923519223066,
+    "auroc_peak": 0.953125,
+    "vpm": {
+     "valid": 41,
+     "premature": 3,
+     "missed": 4
+    },
+    "latency_mean": 93.70833333333333,
+    "latency_median": 4.5,
+    "macro_f1": 0.8533845239727592,
+    "f1_by_class": [
+     0.9305,
+     0.9231,
+     0.8889,
+     0.6154,
+     0.9091
+    ],
+    "cm5": [
+     [
+      87,
+      2,
+      1,
+      6,
+      0
+     ],
+     [
+      0,
+      12,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      12,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      1,
+      8,
+      0
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      10
+     ]
+    ],
+    "a0_stream_macro_f1": 0.8084166866076412,
+    "oracle_type_acc": 0.9375,
+    "oracle_type_mf1": 0.9371723928245668,
+    "cm4": [
+     [
+      12,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      12,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      11,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      10
+     ]
+    ],
+    "radius_rmse_12": 9.087309567005683,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 72,
+      "n_clusters": 48,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 8,
+      "clean_scans": 48,
+      "clean_far": 0.16666666666666666,
+      "clean_far_ub95": 0.2806807343125659,
+      "auroc_peak": 0.9149305555555556,
+      "vpm": {
+       "valid": 18,
+       "premature": 3,
+       "missed": 3
+      },
+      "latency_mean": 155.45833333333334,
+      "latency_median": 99.5,
+      "macro_f1": 0.4835164835164836,
+      "f1_by_class": [
+       0.8791,
+       0.9231,
+       0.0,
+       0.6154,
+       0.0
+      ],
+      "cm5": [
+       [
+        40,
+        2,
+        0,
+        6,
+        0
+       ],
+       [
+        0,
+        12,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        0,
+        1,
+        8,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.45864077669902914,
+      "oracle_type_acc": 0.9583333333333334,
+      "oracle_type_mf1": 0.4891304347826087,
+      "cm4": [
+       [
+        12,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        11,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 6.585416867506065
+     },
+     "5": {
+      "n_scans": 72,
+      "n_clusters": 48,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 1,
+      "clean_scans": 48,
+      "clean_far": 0.020833333333333332,
+      "clean_far_ub95": 0.09505862462413558,
+      "auroc_peak": 0.9756944444444444,
+      "vpm": {
+       "valid": 23,
+       "premature": 0,
+       "missed": 1
+      },
+      "latency_mean": 31.958333333333332,
+      "latency_median": 4.0,
+      "macro_f1": 0.5622668997668998,
+      "f1_by_class": [
+       0.9792,
+       0.0,
+       0.9231,
+       0.0,
+       0.9091
+      ],
+      "cm5": [
+       [
+        47,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        12,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        10
+       ]
+      ],
+      "a0_stream_macro_f1": 0.5477106227106228,
+      "oracle_type_acc": 0.9166666666666666,
+      "oracle_type_mf1": 0.4672727272727273,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        12,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        10
+       ]
+      ],
+      "radius_rmse_12": 11.589202266505302
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 144,
+    "n_clusters": 96,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 0,
+    "clean_scans": 96,
+    "clean_far": 0.0,
+    "clean_far_ub95": 0.03072367683353283,
+    "auroc_peak": 0.953125,
+    "vpm": {
+     "valid": 37,
+     "premature": 0,
+     "missed": 11
+    },
+    "latency_mean": 122.20833333333333,
+    "latency_median": 8.0,
+    "macro_f1": 0.838539850953644,
+    "f1_by_class": [
+     0.9458,
+     0.8,
+     0.9231,
+     0.6667,
+     0.8571
+    ],
+    "cm5": [
+     [
+      96,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      8,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      12,
+      0,
+      0
+     ],
+     [
+      5,
+      0,
+      1,
+      6,
+      0
+     ],
+     [
+      2,
+      0,
+      1,
+      0,
+      9
+     ]
+    ],
+    "a0_stream_macro_f1": 0.8084166866076412,
+    "oracle_type_acc": 0.9375,
+    "oracle_type_mf1": 0.9371723928245668,
+    "cm4": [
+     [
+      12,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      12,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      11,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      10
+     ]
+    ],
+    "radius_rmse_12": 9.087309567005683,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 72,
+      "n_clusters": 48,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 48,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.06050340934889431,
+      "auroc_peak": 0.9149305555555556,
+      "vpm": {
+       "valid": 15,
+       "premature": 0,
+       "missed": 9
+      },
+      "latency_mean": 189.29166666666666,
+      "latency_median": 139.5,
+      "macro_f1": 0.47619047619047616,
+      "f1_by_class": [
+       0.9143,
+       0.8,
+       0.0,
+       0.6667,
+       0.0
+      ],
+      "cm5": [
+       [
+        48,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        4,
+        8,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        5,
+        0,
+        1,
+        6,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.45864077669902914,
+      "oracle_type_acc": 0.9583333333333334,
+      "oracle_type_mf1": 0.4891304347826087,
+      "cm4": [
+       [
+        12,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        11,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 6.585416867506065
+     },
+     "5": {
+      "n_scans": 72,
+      "n_clusters": 48,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 48,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.06050340934889431,
+      "auroc_peak": 0.9756944444444444,
+      "vpm": {
+       "valid": 22,
+       "premature": 0,
+       "missed": 2
+      },
+      "latency_mean": 55.125,
+      "latency_median": 4.0,
+      "macro_f1": 0.5593469387755101,
+      "f1_by_class": [
+       0.9796,
+       0.0,
+       0.96,
+       0.0,
+       0.8571
+      ],
+      "cm5": [
+       [
+        48,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        12,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        1,
+        0,
+        9
+       ]
+      ],
+      "a0_stream_macro_f1": 0.5477106227106228,
+      "oracle_type_acc": 0.9166666666666666,
+      "oracle_type_mf1": 0.4672727272727273,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        12,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        10
+       ]
+      ],
+      "radius_rmse_12": 11.589202266505302
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": 0.00824652777777779,
+     "delta_auroc_ci95": [
+      -0.026343847049689513,
+      0.040348389355742274
+     ],
+     "delta_clean_fa": -13,
+     "delta_valid": 11,
+     "delta_oracle_acc": 0.14583333333333337,
+     "delta_oracle_acc_ci95": [
+      0.05660377358490565,
+      0.26190476190476186
+     ],
+     "delta_radius_rmse_12": -1.5513118628545381
+    },
+    "at_official_tau": {
+     "delta_macro_f1": 0.12260073508444302,
+     "delta_macro_f1_ci95": [
+      0.050648631389397604,
+      0.21726191978284592
+     ],
+     "delta_lat_mean": -12.020833333333329,
+     "delta_lat_mean_ci95": [
+      -31.578584643848295,
+      1.9605945121951045
+     ],
+     "delta_lat_median": -9.5
+    }
+   }
+  },
+  "real2_dev_cal_other": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 60,
+    "n_clusters": 60,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 14,
+    "clean_scans": 60,
+    "clean_far": 0.23333333333333334,
+    "clean_far_ub95": 0.3404815841496085,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.8679,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      46,
+      3,
+      0,
+      10,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 30,
+      "n_clusters": 30,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 2,
+      "clean_scans": 30,
+      "clean_far": 0.06666666666666667,
+      "clean_far_ub95": 0.19532604365492595,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.9655,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        28,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 30,
+      "n_clusters": 30,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 12,
+      "clean_scans": 30,
+      "clean_far": 0.4,
+      "clean_far_ub95": 0.5660547387865444,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.75,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        18,
+        2,
+        0,
+        9,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 60,
+    "n_clusters": 60,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 0,
+    "clean_scans": 60,
+    "clean_far": 0.0,
+    "clean_far_ub95": 0.04870291331009746,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      60,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 30,
+      "n_clusters": 30,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 30,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.09503385285530419,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        30,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 30,
+      "n_clusters": 30,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 30,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.09503385285530419,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        30,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": null,
+     "delta_auroc_ci95": null,
+     "delta_clean_fa": -34,
+     "delta_valid": null,
+     "delta_oracle_acc": null,
+     "delta_oracle_acc_ci95": null,
+     "delta_radius_rmse_12": null
+    },
+    "at_official_tau": {
+     "delta_macro_f1": null,
+     "delta_macro_f1_ci95": null,
+     "delta_lat_mean": null,
+     "delta_lat_mean_ci95": null,
+     "delta_lat_median": null
+    }
+   }
+  },
+  "real2_select_other": {
+   "cal_set": "real2_dev_cal_other",
+   "at_src_tau": {
+    "n_scans": 200,
+    "n_clusters": 100,
+    "tau": 0.7858615168110663,
+    "clean_alarms": 9,
+    "clean_scans": 100,
+    "clean_far": 0.09,
+    "clean_far_ub95": 0.1517954286135935,
+    "auroc_peak": 0.6594,
+    "vpm": {
+     "valid": 29,
+     "premature": 3,
+     "missed": 68
+    },
+    "latency_mean": 424.53,
+    "latency_median": 404.0,
+    "macro_f1": 0.3659684395563728,
+    "f1_by_class": [
+     0.7027,
+     0.4737,
+     0.3333,
+     0.1951,
+     0.125
+    ],
+    "cm5": [
+     [
+      91,
+      1,
+      0,
+      5,
+      3
+     ],
+     [
+      15,
+      9,
+      0,
+      1,
+      0
+     ],
+     [
+      14,
+      3,
+      5,
+      2,
+      1
+     ],
+     [
+      20,
+      0,
+      0,
+      4,
+      1
+     ],
+     [
+      19,
+      0,
+      0,
+      4,
+      2
+     ]
+    ],
+    "a0_stream_macro_f1": 0.38100493854277884,
+    "oracle_type_acc": 0.56,
+    "oracle_type_mf1": 0.5221950224398204,
+    "cm4": [
+     [
+      21,
+      0,
+      4,
+      0
+     ],
+     [
+      8,
+      5,
+      5,
+      7
+     ],
+     [
+      2,
+      0,
+      21,
+      2
+     ],
+     [
+      1,
+      0,
+      15,
+      9
+     ]
+    ],
+    "radius_rmse_12": 11.21818713512169,
+    "twin_win_rate": 0.78,
+    "n_twins": 100,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 100,
+      "n_clusters": 50,
+      "tau": 0.7858615168110663,
+      "clean_alarms": 2,
+      "clean_scans": 50,
+      "clean_far": 0.04,
+      "clean_far_ub95": 0.12061415542204412,
+      "auroc_peak": 0.6822,
+      "vpm": {
+       "valid": 15,
+       "premature": 0,
+       "missed": 35
+      },
+      "latency_mean": 405.58,
+      "latency_median": 378.0,
+      "macro_f1": 0.30055137844611524,
+      "f1_by_class": [
+       0.7218,
+       0.5143,
+       0.0,
+       0.2667,
+       0.0
+      ],
+      "cm5": [
+       [
+        48,
+        1,
+        0,
+        0,
+        1
+       ],
+       [
+        15,
+        9,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        20,
+        0,
+        0,
+        4,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.3304013537872935,
+      "oracle_type_acc": 0.84,
+      "oracle_type_mf1": 0.42874999999999996,
+      "cm4": [
+       [
+        21,
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        21,
+        2
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 10.65757005569107
+     },
+     "5": {
+      "n_scans": 100,
+      "n_clusters": 50,
+      "tau": 0.7858615168110663,
+      "clean_alarms": 7,
+      "clean_scans": 50,
+      "clean_far": 0.14,
+      "clean_far_ub95": 0.2469352017312092,
+      "auroc_peak": 0.6338,
+      "vpm": {
+       "valid": 14,
+       "premature": 3,
+       "missed": 33
+      },
+      "latency_mean": 443.48,
+      "latency_median": 441.0,
+      "macro_f1": 0.22984126984126982,
+      "f1_by_class": [
+       0.6825,
+       0.0,
+       0.3333,
+       0.0,
+       0.1333
+      ],
+      "cm5": [
+       [
+        43,
+        0,
+        0,
+        5,
+        2
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        14,
+        3,
+        5,
+        2,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        19,
+        0,
+        0,
+        4,
+        2
+       ]
+      ],
+      "a0_stream_macro_f1": 0.21070133578822778,
+      "oracle_type_acc": 0.28,
+      "oracle_type_mf1": 0.19308943089430894,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        5,
+        5,
+        7
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        15,
+        9
+       ]
+      ],
+      "radius_rmse_12": 11.778804214552315
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 200,
+    "n_clusters": 100,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 6,
+    "clean_scans": 100,
+    "clean_far": 0.06,
+    "clean_far_ub95": 0.1149852556079209,
+    "auroc_peak": 0.6594,
+    "vpm": {
+     "valid": 26,
+     "premature": 3,
+     "missed": 71
+    },
+    "latency_mean": 442.59,
+    "latency_median": 436.0,
+    "macro_f1": 0.3762457668118045,
+    "f1_by_class": [
+     0.7094,
+     0.5,
+     0.3333,
+     0.2051,
+     0.1333
+    ],
+    "cm5": [
+     [
+      94,
+      0,
+      0,
+      4,
+      2
+     ],
+     [
+      15,
+      9,
+      0,
+      1,
+      0
+     ],
+     [
+      15,
+      2,
+      5,
+      2,
+      1
+     ],
+     [
+      21,
+      0,
+      0,
+      4,
+      0
+     ],
+     [
+      20,
+      0,
+      0,
+      3,
+      2
+     ]
+    ],
+    "a0_stream_macro_f1": 0.38100493854277884,
+    "oracle_type_acc": 0.56,
+    "oracle_type_mf1": 0.5221950224398204,
+    "cm4": [
+     [
+      21,
+      0,
+      4,
+      0
+     ],
+     [
+      8,
+      5,
+      5,
+      7
+     ],
+     [
+      2,
+      0,
+      21,
+      2
+     ],
+     [
+      1,
+      0,
+      15,
+      9
+     ]
+    ],
+    "radius_rmse_12": 11.21818713512169,
+    "twin_win_rate": 0.78,
+    "n_twins": 100,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 100,
+      "n_clusters": 50,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 50,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.058155079116972264,
+      "auroc_peak": 0.6822,
+      "vpm": {
+       "valid": 14,
+       "premature": 0,
+       "missed": 36
+      },
+      "latency_mean": 416.94,
+      "latency_median": 386.0,
+      "macro_f1": 0.30627450980392157,
+      "f1_by_class": [
+       0.7353,
+       0.5294,
+       0.0,
+       0.2667,
+       0.0
+      ],
+      "cm5": [
+       [
+        50,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        15,
+        9,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        21,
+        0,
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.3304013537872935,
+      "oracle_type_acc": 0.84,
+      "oracle_type_mf1": 0.42874999999999996,
+      "cm4": [
+       [
+        21,
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        21,
+        2
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 10.65757005569107
+     },
+     "5": {
+      "n_scans": 100,
+      "n_clusters": 50,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 6,
+      "clean_scans": 50,
+      "clean_far": 0.12,
+      "clean_far_ub95": 0.22316998970044383,
+      "auroc_peak": 0.6338,
+      "vpm": {
+       "valid": 12,
+       "premature": 3,
+       "missed": 35
+      },
+      "latency_mean": 468.24,
+      "latency_median": 474.0,
+      "macro_f1": 0.2297674418604651,
+      "f1_by_class": [
+       0.6822,
+       0.0,
+       0.3333,
+       0.0,
+       0.1333
+      ],
+      "cm5": [
+       [
+        44,
+        0,
+        0,
+        4,
+        2
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        15,
+        2,
+        5,
+        2,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        20,
+        0,
+        0,
+        3,
+        2
+       ]
+      ],
+      "a0_stream_macro_f1": 0.21070133578822778,
+      "oracle_type_acc": 0.28,
+      "oracle_type_mf1": 0.19308943089430894,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        5,
+        5,
+        7
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        15,
+        9
+       ]
+      ],
+      "radius_rmse_12": 11.778804214552315
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": 0.08094999999999997,
+     "delta_auroc_ci95": [
+      0.05324625000000002,
+      0.10864999999999991
+     ],
+     "delta_clean_fa": 1,
+     "delta_valid": 16,
+     "delta_oracle_acc": 0.020000000000000018,
+     "delta_oracle_acc_ci95": [
+      -0.039999999999999925,
+      0.07999999999999996
+     ],
+     "delta_radius_rmse_12": -0.2988436844996869
+    },
+    "at_official_tau": {
+     "delta_macro_f1": 0.005622183054205587,
+     "delta_macro_f1_ci95": [
+      -0.05941618374368955,
+      0.06573454668274578
+     ],
+     "delta_lat_mean": 59.339999999999975,
+     "delta_lat_mean_ci95": [
+      12.445000000000027,
+      107.79724999999992
+     ],
+     "delta_lat_median": 76.0
+    }
+   }
+  },
+  "real2_dev_cal_pyne": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 21,
+    "n_clusters": 21,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 13,
+    "clean_scans": 21,
+    "clean_far": 0.6190476190476191,
+    "clean_far_ub95": 0.7942501012493469,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.5517,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      8,
+      2,
+      0,
+      10,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 11,
+      "n_clusters": 11,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 5,
+      "clean_scans": 11,
+      "clean_far": 0.45454545454545453,
+      "clean_far_ub95": 0.728750085922331,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.7059,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        6,
+        2,
+        0,
+        3,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 10,
+      "n_clusters": 10,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 8,
+      "clean_scans": 10,
+      "clean_far": 0.8,
+      "clean_far_ub95": 0.9632285621125349,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.3333,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        2,
+        0,
+        0,
+        7,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 21,
+    "n_clusters": 21,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 5,
+    "clean_scans": 21,
+    "clean_far": 0.23809523809523808,
+    "clean_far_ub95": 0.4369763160312658,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.8649,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      16,
+      0,
+      0,
+      4,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 11,
+      "n_clusters": 11,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 11,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.2384041903808527,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        11,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 10,
+      "n_clusters": 10,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 5,
+      "clean_scans": 10,
+      "clean_far": 0.5,
+      "clean_far_ub95": 0.7775588989918706,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.6667,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        5,
+        0,
+        0,
+        4,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": null,
+     "delta_auroc_ci95": null,
+     "delta_clean_fa": -6,
+     "delta_valid": null,
+     "delta_oracle_acc": null,
+     "delta_oracle_acc_ci95": null,
+     "delta_radius_rmse_12": null
+    },
+    "at_official_tau": {
+     "delta_macro_f1": null,
+     "delta_macro_f1_ci95": null,
+     "delta_lat_mean": null,
+     "delta_lat_mean_ci95": null,
+     "delta_lat_median": null
+    }
+   }
+  },
+  "real2_select_pyne": {
+   "cal_set": "real2_dev_cal_pyne",
+   "at_src_tau": {
+    "n_scans": 80,
+    "n_clusters": 40,
+    "tau": 0.9841305060118894,
+    "clean_alarms": 2,
+    "clean_scans": 40,
+    "clean_far": 0.05,
+    "clean_far_ub95": 0.14915196127321298,
+    "auroc_peak": 0.6890625,
+    "vpm": {
+     "valid": 8,
+     "premature": 1,
+     "missed": 31
+    },
+    "latency_mean": 418.8,
+    "latency_median": 413.5,
+    "macro_f1": 0.3958597976946601,
+    "f1_by_class": [
+     0.6972,
+     0.6667,
+     0.4615,
+     0.1538,
+     0.0
+    ],
+    "cm5": [
+     [
+      38,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      5,
+      5,
+      0,
+      0,
+      0
+     ],
+     [
+      7,
+      0,
+      3,
+      0,
+      0
+     ],
+     [
+      9,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      10,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": 0.4755845698611201,
+    "oracle_type_acc": 0.65,
+    "oracle_type_mf1": 0.6084066795273692,
+    "cm4": [
+     [
+      10,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      6,
+      2,
+      2
+     ],
+     [
+      1,
+      0,
+      9,
+      0
+     ],
+     [
+      1,
+      0,
+      8,
+      1
+     ]
+    ],
+    "radius_rmse_12": 9.182375425460318,
+    "twin_win_rate": 0.7625,
+    "n_twins": 40,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 40,
+      "n_clusters": 20,
+      "tau": 0.9841305060118894,
+      "clean_alarms": 0,
+      "clean_scans": 20,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.13910834066826516,
+      "auroc_peak": 0.72625,
+      "vpm": {
+       "valid": 6,
+       "premature": 0,
+       "missed": 14
+      },
+      "latency_mean": 354.3,
+      "latency_median": 303.5,
+      "macro_f1": 0.3178451178451179,
+      "f1_by_class": [
+       0.7407,
+       0.6667,
+       0.0,
+       0.1818,
+       0.0
+      ],
+      "cm5": [
+       [
+        20,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        5,
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        9,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.39722488038277515,
+      "oracle_type_acc": 0.95,
+      "oracle_type_mf1": 0.474937343358396,
+      "cm4": [
+       [
+        10,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        9,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 6.024956734174053
+     },
+     "5": {
+      "n_scans": 40,
+      "n_clusters": 20,
+      "tau": 0.9841305060118894,
+      "clean_alarms": 2,
+      "clean_scans": 20,
+      "clean_far": 0.1,
+      "clean_far_ub95": 0.28261852488586087,
+      "auroc_peak": 0.6175,
+      "vpm": {
+       "valid": 2,
+       "premature": 1,
+       "missed": 17
+      },
+      "latency_mean": 483.3,
+      "latency_median": 555.0,
+      "macro_f1": 0.2232167832167832,
+      "f1_by_class": [
+       0.6545,
+       0.0,
+       0.4615,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        18,
+        0,
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        7,
+        0,
+        3,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.21144927536231886,
+      "oracle_type_acc": 0.35,
+      "oracle_type_mf1": 0.22596153846153846,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        6,
+        2,
+        2
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        8,
+        1
+       ]
+      ],
+      "radius_rmse_12": 12.339794116746585
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 80,
+    "n_clusters": 40,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 8,
+    "clean_scans": 40,
+    "clean_far": 0.2,
+    "clean_far_ub95": 0.33202774505858634,
+    "auroc_peak": 0.6890625,
+    "vpm": {
+     "valid": 14,
+     "premature": 5,
+     "missed": 21
+    },
+    "latency_mean": 325.05,
+    "latency_median": 283.0,
+    "macro_f1": 0.4890128547174387,
+    "f1_by_class": [
+     0.6882,
+     0.8421,
+     0.6667,
+     0.1053,
+     0.1429
+    ],
+    "cm5": [
+     [
+      32,
+      1,
+      0,
+      6,
+      1
+     ],
+     [
+      2,
+      8,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      5,
+      0,
+      2
+     ],
+     [
+      9,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      7,
+      0,
+      0,
+      2,
+      1
+     ]
+    ],
+    "a0_stream_macro_f1": 0.4755845698611201,
+    "oracle_type_acc": 0.65,
+    "oracle_type_mf1": 0.6084066795273692,
+    "cm4": [
+     [
+      10,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      6,
+      2,
+      2
+     ],
+     [
+      1,
+      0,
+      9,
+      0
+     ],
+     [
+      1,
+      0,
+      8,
+      1
+     ]
+    ],
+    "radius_rmse_12": 9.182375425460318,
+    "twin_win_rate": 0.7625,
+    "n_twins": 40,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 40,
+      "n_clusters": 20,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 20,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.13910834066826516,
+      "auroc_peak": 0.72625,
+      "vpm": {
+       "valid": 9,
+       "premature": 0,
+       "missed": 11
+      },
+      "latency_mean": 231.45,
+      "latency_median": 186.0,
+      "macro_f1": 0.37100415923945335,
+      "f1_by_class": [
+       0.7843,
+       0.8889,
+       0.0,
+       0.1818,
+       0.0
+      ],
+      "cm5": [
+       [
+        20,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        8,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        9,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.39722488038277515,
+      "oracle_type_acc": 0.95,
+      "oracle_type_mf1": 0.474937343358396,
+      "cm4": [
+       [
+        10,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        9,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 6.024956734174053
+     },
+     "5": {
+      "n_scans": 40,
+      "n_clusters": 20,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 8,
+      "clean_scans": 20,
+      "clean_far": 0.4,
+      "clean_far_ub95": 0.6064151132430304,
+      "auroc_peak": 0.6175,
+      "vpm": {
+       "valid": 5,
+       "premature": 5,
+       "missed": 10
+      },
+      "latency_mean": 418.65,
+      "latency_median": 484.0,
+      "macro_f1": 0.2761904761904762,
+      "f1_by_class": [
+       0.5714,
+       0.0,
+       0.6667,
+       0.0,
+       0.1429
+      ],
+      "cm5": [
+       [
+        12,
+        1,
+        0,
+        6,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        0,
+        5,
+        0,
+        2
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        7,
+        0,
+        0,
+        2,
+        1
+       ]
+      ],
+      "a0_stream_macro_f1": 0.21144927536231886,
+      "oracle_type_acc": 0.35,
+      "oracle_type_mf1": 0.22596153846153846,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        6,
+        2,
+        2
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        8,
+        1
+       ]
+      ],
+      "radius_rmse_12": 12.339794116746585
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": 0.010937500000000044,
+     "delta_auroc_ci95": [
+      -0.030007812500000026,
+      0.050945312500000034
+     ],
+     "delta_clean_fa": -2,
+     "delta_valid": -2,
+     "delta_oracle_acc": 0.025000000000000022,
+     "delta_oracle_acc_ci95": [
+      0.0,
+      0.07500000000000007
+     ],
+     "delta_radius_rmse_12": -0.13386365271876954
+    },
+    "at_official_tau": {
+     "delta_macro_f1": 0.03230274373077752,
+     "delta_macro_f1_ci95": [
+      -0.06328708577131942,
+      0.13164321162046025
+     ],
+     "delta_lat_mean": 37.80000000000001,
+     "delta_lat_mean_ci95": [
+      -41.91312499999997,
+      114.97562499999997
+     ],
+     "delta_lat_median": 68.0
+    }
+   }
+  },
+  "real2_select_afmdb": {
+   "cal_set": "real2_dev_cal_other",
+   "at_src_tau": {
+    "n_scans": 46,
+    "n_clusters": 2,
+    "tau": 0.7858615168110663,
+    "clean_alarms": 4,
+    "clean_scans": 23,
+    "clean_far": 0.17391304347826086,
+    "clean_far_ub95": 0.35493240621938843,
+    "auroc_peak": 0.6635160680529301,
+    "vpm": {
+     "valid": 7,
+     "premature": 2,
+     "missed": 14
+    },
+    "latency_mean": 365.39130434782606,
+    "latency_median": 331.0,
+    "macro_f1": 0.39761904761904765,
+    "f1_by_class": [
+     0.6786,
+     0.6667,
+     0.5,
+     0.1429,
+     0.0
+    ],
+    "cm5": [
+     [
+      19,
+      0,
+      0,
+      4,
+      0
+     ],
+     [
+      3,
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      2,
+      2,
+      0
+     ],
+     [
+      5,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      1,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": 0.41555555555555557,
+    "oracle_type_acc": 0.5652173913043478,
+    "oracle_type_mf1": 0.48863636363636365,
+    "cm4": [
+     [
+      5,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      5,
+      0
+     ]
+    ],
+    "radius_rmse_12": 15.415046440499784,
+    "twin_win_rate": 0.782608695652174,
+    "n_twins": 23,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 24,
+      "n_clusters": 2,
+      "tau": 0.7858615168110663,
+      "clean_alarms": 1,
+      "clean_scans": 12,
+      "clean_far": 0.08333333333333333,
+      "clean_far_ub95": 0.3386806684340324,
+      "auroc_peak": 0.6597222222222222,
+      "vpm": {
+       "valid": 4,
+       "premature": 0,
+       "missed": 8
+      },
+      "latency_mean": 274.8333333333333,
+      "latency_median": 218.0,
+      "macro_f1": 0.3252688172043011,
+      "f1_by_class": [
+       0.7097,
+       0.6667,
+       0.0,
+       0.25,
+       0.0
+      ],
+      "cm5": [
+       [
+        11,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        3,
+        3,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.3296969696969697,
+      "oracle_type_acc": 0.9166666666666666,
+      "oracle_type_mf1": 0.458041958041958,
+      "cm4": [
+       [
+        5,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        6,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 5.2868694130413045
+     },
+     "5": {
+      "n_scans": 22,
+      "n_clusters": 2,
+      "tau": 0.7858615168110663,
+      "clean_alarms": 3,
+      "clean_scans": 11,
+      "clean_far": 0.2727272727272727,
+      "clean_far_ub95": 0.5643741882892295,
+      "auroc_peak": 0.6859504132231405,
+      "vpm": {
+       "valid": 3,
+       "premature": 2,
+       "missed": 6
+      },
+      "latency_mean": 464.1818181818182,
+      "latency_median": 476.0,
+      "macro_f1": 0.22800000000000004,
+      "f1_by_class": [
+       0.64,
+       0.0,
+       0.5,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        8,
+        0,
+        0,
+        3,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        2,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        4,
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.2333333333333333,
+      "oracle_type_acc": 0.18181818181818182,
+      "oracle_type_mf1": 0.125,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        2,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        0
+       ]
+      ],
+      "radius_rmse_12": 25.543223467958256
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 46,
+    "n_clusters": 2,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 2,
+    "clean_scans": 23,
+    "clean_far": 0.08695652173913043,
+    "clean_far_ub95": 0.24924874982025963,
+    "auroc_peak": 0.6635160680529301,
+    "vpm": {
+     "valid": 5,
+     "premature": 2,
+     "missed": 16
+    },
+    "latency_mean": 386.4347826086956,
+    "latency_median": 342.0,
+    "macro_f1": 0.36683982683982685,
+    "f1_by_class": [
+     0.7,
+     0.6667,
+     0.2857,
+     0.1818,
+     0.0
+    ],
+    "cm5": [
+     [
+      21,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      3,
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      1,
+      2,
+      0
+     ],
+     [
+      5,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      5,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": 0.41555555555555557,
+    "oracle_type_acc": 0.5652173913043478,
+    "oracle_type_mf1": 0.48863636363636365,
+    "cm4": [
+     [
+      5,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      5,
+      0
+     ]
+    ],
+    "radius_rmse_12": 15.415046440499784,
+    "twin_win_rate": 0.782608695652174,
+    "n_twins": 23,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 24,
+      "n_clusters": 2,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 12,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.22092219194555585,
+      "auroc_peak": 0.6597222222222222,
+      "vpm": {
+       "valid": 4,
+       "premature": 0,
+       "missed": 8
+      },
+      "latency_mean": 278.25,
+      "latency_median": 227.0,
+      "macro_f1": 0.34047619047619043,
+      "f1_by_class": [
+       0.75,
+       0.6667,
+       0.0,
+       0.2857,
+       0.0
+      ],
+      "cm5": [
+       [
+        12,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        3,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.3296969696969697,
+      "oracle_type_acc": 0.9166666666666666,
+      "oracle_type_mf1": 0.458041958041958,
+      "cm4": [
+       [
+        5,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        6,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 5.2868694130413045
+     },
+     "5": {
+      "n_scans": 22,
+      "n_clusters": 2,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 2,
+      "clean_scans": 11,
+      "clean_far": 0.18181818181818182,
+      "clean_far_ub95": 0.47008679927917624,
+      "auroc_peak": 0.6859504132231405,
+      "vpm": {
+       "valid": 1,
+       "premature": 2,
+       "missed": 8
+      },
+      "latency_mean": 504.45454545454544,
+      "latency_median": 476.0,
+      "macro_f1": 0.18571428571428572,
+      "f1_by_class": [
+       0.6429,
+       0.0,
+       0.2857,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        9,
+        0,
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        0,
+        1,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.2333333333333333,
+      "oracle_type_acc": 0.18181818181818182,
+      "oracle_type_mf1": 0.125,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        2,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        5,
+        0
+       ]
+      ],
+      "radius_rmse_12": 25.543223467958256
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": -0.000945179584120992,
+     "delta_auroc_ci95": [
+      -0.10204081632653061,
+      0.013671875
+     ],
+     "delta_clean_fa": 4,
+     "delta_valid": 3,
+     "delta_oracle_acc": 0.04347826086956519,
+     "delta_oracle_acc_ci95": [
+      0.0,
+      0.0625
+     ],
+     "delta_radius_rmse_12": 0.04804831857352454
+    },
+    "at_official_tau": {
+     "delta_macro_f1": -0.04871572871572871,
+     "delta_macro_f1_ci95": [
+      -0.07311688311688308,
+      0.05227272727272725
+     ],
+     "delta_lat_mean": 29.60869565217388,
+     "delta_lat_mean_ci95": [
+      1.4285714285714448,
+      41.9375
+     ],
+     "delta_lat_median": 11.0
+    }
+   }
+  },
+  "real2_dev_cal_simu_gh": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 16,
+    "n_clusters": 2,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 11,
+    "clean_scans": 16,
+    "clean_far": 0.6875,
+    "clean_far_ub95": 0.8678890342450939,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.4762,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      5,
+      6,
+      0,
+      5,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 8,
+      "n_clusters": 2,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 4,
+      "clean_scans": 8,
+      "clean_far": 0.5,
+      "clean_far_ub95": 0.8070970500058688,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.6667,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        4,
+        2,
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 8,
+      "n_clusters": 2,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 7,
+      "clean_scans": 8,
+      "clean_far": 0.875,
+      "clean_far_ub95": 0.993608849045455,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.2222,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        1,
+        4,
+        0,
+        3,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 16,
+    "n_clusters": 2,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 2,
+    "clean_scans": 16,
+    "clean_far": 0.125,
+    "clean_far_ub95": 0.34382519922958943,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.9333,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      14,
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 8,
+      "n_clusters": 2,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 8,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.31234397806636793,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        8,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 8,
+      "n_clusters": 2,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 2,
+      "clean_scans": 8,
+      "clean_far": 0.25,
+      "clean_far_ub95": 0.5996893891908329,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.8571,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        6,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": null,
+     "delta_auroc_ci95": null,
+     "delta_clean_fa": -2,
+     "delta_valid": null,
+     "delta_oracle_acc": null,
+     "delta_oracle_acc_ci95": null,
+     "delta_radius_rmse_12": null
+    },
+    "at_official_tau": {
+     "delta_macro_f1": null,
+     "delta_macro_f1_ci95": null,
+     "delta_lat_mean": null,
+     "delta_lat_mean_ci95": null,
+     "delta_lat_median": null
+    }
+   }
+  },
+  "real2_select_simu_gh": {
+   "cal_set": "real2_dev_cal_simu_gh",
+   "at_src_tau": {
+    "n_scans": 48,
+    "n_clusters": 3,
+    "tau": 0.9256621592045766,
+    "clean_alarms": 0,
+    "clean_scans": 24,
+    "clean_far": 0.0,
+    "clean_far_ub95": 0.11734615615494881,
+    "auroc_peak": 0.7743055555555556,
+    "vpm": {
+     "valid": 9,
+     "premature": 0,
+     "missed": 15
+    },
+    "latency_mean": 332.4166666666667,
+    "latency_median": 250.5,
+    "macro_f1": 0.4075036075036074,
+    "f1_by_class": [
+     0.7619,
+     0.5455,
+     0.2857,
+     0.4444,
+     0.0
+    ],
+    "cm5": [
+     [
+      24,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      5,
+      0,
+      0,
+      1,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": 0.31018455228981545,
+    "oracle_type_acc": 0.4166666666666667,
+    "oracle_type_mf1": 0.32796451914098973,
+    "cm4": [
+     [
+      4,
+      0,
+      2,
+      0
+     ],
+     [
+      4,
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      5,
+      0
+     ],
+     [
+      2,
+      0,
+      4,
+      0
+     ]
+    ],
+    "radius_rmse_12": 11.979746185108214,
+    "twin_win_rate": 0.8333333333333334,
+    "n_twins": 24,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 24,
+      "n_clusters": 3,
+      "tau": 0.9256621592045766,
+      "clean_alarms": 0,
+      "clean_scans": 12,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.22092219194555585,
+      "auroc_peak": 0.8854166666666666,
+      "vpm": {
+       "valid": 5,
+       "premature": 0,
+       "missed": 7
+      },
+      "latency_mean": 321.8333333333333,
+      "latency_median": 222.0,
+      "macro_f1": 0.3881720430107527,
+      "f1_by_class": [
+       0.7742,
+       0.6667,
+       0.0,
+       0.5,
+       0.0
+      ],
+      "cm5": [
+       [
+        12,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        3,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        4,
+        0,
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.36666666666666664,
+      "oracle_type_acc": 0.75,
+      "oracle_type_mf1": 0.37412587412587417,
+      "cm4": [
+       [
+        4,
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        5,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 8.416522975634438
+     },
+     "5": {
+      "n_scans": 24,
+      "n_clusters": 3,
+      "tau": 0.9256621592045766,
+      "clean_alarms": 0,
+      "clean_scans": 12,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.22092219194555585,
+      "auroc_peak": 0.6701388888888888,
+      "vpm": {
+       "valid": 4,
+       "premature": 0,
+       "missed": 8
+      },
+      "latency_mean": 343.0,
+      "latency_median": 272.0,
+      "macro_f1": 0.20714285714285713,
+      "f1_by_class": [
+       0.75,
+       0.0,
+       0.2857,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        12,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        2,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.146031746031746,
+      "oracle_type_acc": 0.08333333333333333,
+      "oracle_type_mf1": 0.07142857142857142,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        4,
+        1,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        4,
+        0
+       ]
+      ],
+      "radius_rmse_12": 15.542969394581988
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 48,
+    "n_clusters": 3,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 1,
+    "clean_scans": 24,
+    "clean_far": 0.041666666666666664,
+    "clean_far_ub95": 0.18289246975564633,
+    "auroc_peak": 0.7743055555555556,
+    "vpm": {
+     "valid": 9,
+     "premature": 0,
+     "missed": 15
+    },
+    "latency_mean": 327.875,
+    "latency_median": 250.5,
+    "macro_f1": 0.3944188428059396,
+    "f1_by_class": [
+     0.7419,
+     0.5,
+     0.2857,
+     0.4444,
+     0.0
+    ],
+    "cm5": [
+     [
+      23,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      2,
+      0
+     ],
+     [
+      5,
+      0,
+      0,
+      1,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": 0.31018455228981545,
+    "oracle_type_acc": 0.4166666666666667,
+    "oracle_type_mf1": 0.32796451914098973,
+    "cm4": [
+     [
+      4,
+      0,
+      2,
+      0
+     ],
+     [
+      4,
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      5,
+      0
+     ],
+     [
+      2,
+      0,
+      4,
+      0
+     ]
+    ],
+    "radius_rmse_12": 11.979746185108214,
+    "twin_win_rate": 0.8333333333333334,
+    "n_twins": 24,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 24,
+      "n_clusters": 3,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 12,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.22092219194555585,
+      "auroc_peak": 0.8854166666666666,
+      "vpm": {
+       "valid": 5,
+       "premature": 0,
+       "missed": 7
+      },
+      "latency_mean": 319.0833333333333,
+      "latency_median": 222.0,
+      "macro_f1": 0.3881720430107527,
+      "f1_by_class": [
+       0.7742,
+       0.6667,
+       0.0,
+       0.5,
+       0.0
+      ],
+      "cm5": [
+       [
+        12,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        3,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        4,
+        0,
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.36666666666666664,
+      "oracle_type_acc": 0.75,
+      "oracle_type_mf1": 0.37412587412587417,
+      "cm4": [
+       [
+        4,
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        5,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 8.416522975634438
+     },
+     "5": {
+      "n_scans": 24,
+      "n_clusters": 3,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 1,
+      "clean_scans": 12,
+      "clean_far": 0.08333333333333333,
+      "clean_far_ub95": 0.3386806684340324,
+      "auroc_peak": 0.6701388888888888,
+      "vpm": {
+       "valid": 4,
+       "premature": 0,
+       "missed": 8
+      },
+      "latency_mean": 336.6666666666667,
+      "latency_median": 272.0,
+      "macro_f1": 0.19907834101382488,
+      "f1_by_class": [
+       0.7097,
+       0.0,
+       0.2857,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        11,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        2,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        1,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.146031746031746,
+      "oracle_type_acc": 0.08333333333333333,
+      "oracle_type_mf1": 0.07142857142857142,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        4,
+        1,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        4,
+        0
+       ]
+      ],
+      "radius_rmse_12": 15.542969394581988
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": 0.07378472222222221,
+     "delta_auroc_ci95": [
+      0.0390625,
+      0.08072916666666663
+     ],
+     "delta_clean_fa": -1,
+     "delta_valid": 8,
+     "delta_oracle_acc": -0.04166666666666663,
+     "delta_oracle_acc_ci95": [
+      -0.125,
+      0.0
+     ],
+     "delta_radius_rmse_12": -0.09047959147642182
+    },
+    "at_official_tau": {
+     "delta_macro_f1": 0.030133128520225316,
+     "delta_macro_f1_ci95": [
+      -0.12727272727272723,
+      0.10628735632183905
+     ],
+     "delta_lat_mean": 30.125,
+     "delta_lat_mean_ci95": [
+      -56.0,
+      202.25
+     ],
+     "delta_lat_median": 0.0
+    }
+   }
+  },
+  "real2_s3_dev_cal_scheuring": {
+   "cal_set": "c1",
+   "at_src_tau": {
+    "n_scans": 20,
+    "n_clusters": 20,
+    "tau": 0.4146466938027677,
+    "clean_alarms": 2,
+    "clean_scans": 20,
+    "clean_far": 0.1,
+    "clean_far_ub95": 0.28261852488586087,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     0.9474,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      18,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 10,
+      "n_clusters": 10,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 1,
+      "clean_scans": 10,
+      "clean_far": 0.1,
+      "clean_far_ub95": 0.39416330243650466,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.9474,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        9,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 10,
+      "n_clusters": 10,
+      "tau": 0.4146466938027677,
+      "clean_alarms": 1,
+      "clean_scans": 10,
+      "clean_far": 0.1,
+      "clean_far_ub95": 0.39416330243650466,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       0.9474,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        9,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 20,
+    "n_clusters": 20,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 0,
+    "clean_scans": 20,
+    "clean_far": 0.0,
+    "clean_far_ub95": 0.13910834066826516,
+    "auroc_peak": null,
+    "vpm": null,
+    "latency_mean": null,
+    "latency_median": null,
+    "macro_f1": null,
+    "f1_by_class": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      20,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": null,
+    "oracle_type_acc": null,
+    "oracle_type_mf1": null,
+    "cm4": null,
+    "radius_rmse_12": null,
+    "twin_win_rate": null,
+    "n_twins": 0,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 10,
+      "n_clusters": 10,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 10,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.2588655508930523,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        10,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     },
+     "5": {
+      "n_scans": 10,
+      "n_clusters": 10,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 0,
+      "clean_scans": 10,
+      "clean_far": 0.0,
+      "clean_far_ub95": 0.2588655508930523,
+      "auroc_peak": null,
+      "vpm": null,
+      "latency_mean": null,
+      "latency_median": null,
+      "macro_f1": null,
+      "f1_by_class": [
+       1.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        10,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": null,
+      "oracle_type_acc": null,
+      "oracle_type_mf1": null,
+      "cm4": null,
+      "radius_rmse_12": null
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": null,
+     "delta_auroc_ci95": null,
+     "delta_clean_fa": -11,
+     "delta_valid": null,
+     "delta_oracle_acc": null,
+     "delta_oracle_acc_ci95": null,
+     "delta_radius_rmse_12": null
+    },
+    "at_official_tau": {
+     "delta_macro_f1": null,
+     "delta_macro_f1_ci95": null,
+     "delta_lat_mean": null,
+     "delta_lat_mean_ci95": null,
+     "delta_lat_median": null
+    }
+   }
+  },
+  "real2_s3_select_scheuring": {
+   "cal_set": "real2_s3_dev_cal_scheuring",
+   "at_src_tau": {
+    "n_scans": 200,
+    "n_clusters": 100,
+    "tau": 0.4859318826156003,
+    "clean_alarms": 14,
+    "clean_scans": 100,
+    "clean_far": 0.14,
+    "clean_far_ub95": 0.2101739253131604,
+    "auroc_peak": 0.5952,
+    "vpm": {
+     "valid": 24,
+     "premature": 0,
+     "missed": 76
+    },
+    "latency_mean": 477.56,
+    "latency_median": 469.5,
+    "macro_f1": 0.2826974213233755,
+    "f1_by_class": [
+     0.6565,
+     0.2778,
+     0.1429,
+     0.2,
+     0.1364
+    ],
+    "cm5": [
+     [
+      86,
+      3,
+      0,
+      4,
+      7
+     ],
+     [
+      21,
+      5,
+      0,
+      0,
+      0
+     ],
+     [
+      18,
+      0,
+      2,
+      1,
+      5
+     ],
+     [
+      15,
+      1,
+      0,
+      3,
+      1
+     ],
+     [
+      22,
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    "a0_stream_macro_f1": 0.2645141146658988,
+    "oracle_type_acc": 0.43,
+    "oracle_type_mf1": 0.3920938710412394,
+    "cm4": [
+     [
+      18,
+      0,
+      7,
+      1
+     ],
+     [
+      8,
+      2,
+      2,
+      14
+     ],
+     [
+      3,
+      0,
+      14,
+      3
+     ],
+     [
+      2,
+      0,
+      17,
+      9
+     ]
+    ],
+    "radius_rmse_12": 14.189716438841133,
+    "twin_win_rate": 0.69,
+    "n_twins": 100,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 92,
+      "n_clusters": 46,
+      "tau": 0.4859318826156003,
+      "clean_alarms": 4,
+      "clean_scans": 46,
+      "clean_far": 0.08695652173913043,
+      "clean_far_ub95": 0.18804182938649258,
+      "auroc_peak": 0.6313799621928167,
+      "vpm": {
+       "valid": 10,
+       "premature": 0,
+       "missed": 36
+      },
+      "latency_mean": 470.2173913043478,
+      "latency_median": 477.0,
+      "macro_f1": 0.24430740037950663,
+      "f1_by_class": [
+       0.6774,
+       0.2941,
+       0.0,
+       0.25,
+       0.0
+      ],
+      "cm5": [
+       [
+        42,
+        2,
+        0,
+        1,
+        1
+       ],
+       [
+        21,
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        15,
+        1,
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.24728857890148212,
+      "oracle_type_acc": 0.6956521739130435,
+      "oracle_type_mf1": 0.3622210690192008,
+      "cm4": [
+       [
+        18,
+        0,
+        7,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        0,
+        14,
+        3
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 12.756242090544237
+     },
+     "5": {
+      "n_scans": 108,
+      "n_clusters": 54,
+      "tau": 0.4859318826156003,
+      "clean_alarms": 10,
+      "clean_scans": 54,
+      "clean_far": 0.18518518518518517,
+      "clean_far_ub95": 0.29384623392674464,
+      "auroc_peak": 0.5648148148148148,
+      "vpm": {
+       "valid": 14,
+       "premature": 0,
+       "missed": 40
+      },
+      "latency_mean": 483.81481481481484,
+      "latency_median": 468.0,
+      "macro_f1": 0.18467908902691507,
+      "f1_by_class": [
+       0.6377,
+       0.0,
+       0.1429,
+       0.0,
+       0.1429
+      ],
+      "cm5": [
+       [
+        44,
+        1,
+        0,
+        3,
+        6
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        18,
+        0,
+        2,
+        1,
+        5
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        22,
+        1,
+        0,
+        2,
+        3
+       ]
+      ],
+      "a0_stream_macro_f1": 0.1701298701298701,
+      "oracle_type_acc": 0.2037037037037037,
+      "oracle_type_mf1": 0.12394957983193278,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        2,
+        2,
+        14
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        17,
+        9
+       ]
+      ],
+      "radius_rmse_12": 15.623190787138023
+     }
+    }
+   },
+   "at_official_tau": {
+    "n_scans": 200,
+    "n_clusters": 100,
+    "tau": 0.8907193644172375,
+    "clean_alarms": 2,
+    "clean_scans": 100,
+    "clean_far": 0.02,
+    "clean_far_ub95": 0.06161920039604069,
+    "auroc_peak": 0.5952,
+    "vpm": {
+     "valid": 4,
+     "premature": 0,
+     "missed": 96
+    },
+    "latency_mean": 545.08,
+    "latency_median": 588.5,
+    "macro_f1": 0.17573435504469986,
+    "f1_by_class": [
+     0.6667,
+     0.1379,
+     0.0741,
+     0.0,
+     0.0
+    ],
+    "cm5": [
+     [
+      98,
+      1,
+      0,
+      0,
+      1
+     ],
+     [
+      24,
+      2,
+      0,
+      0,
+      0
+     ],
+     [
+      24,
+      0,
+      1,
+      0,
+      1
+     ],
+     [
+      20,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      28,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "a0_stream_macro_f1": 0.2645141146658988,
+    "oracle_type_acc": 0.43,
+    "oracle_type_mf1": 0.3920938710412394,
+    "cm4": [
+     [
+      18,
+      0,
+      7,
+      1
+     ],
+     [
+      8,
+      2,
+      2,
+      14
+     ],
+     [
+      3,
+      0,
+      14,
+      3
+     ],
+     [
+      2,
+      0,
+      17,
+      9
+     ]
+    ],
+    "radius_rmse_12": 14.189716438841133,
+    "twin_win_rate": 0.69,
+    "n_twins": 100,
+    "by_pixel_nm": {
+     "1": {
+      "n_scans": 92,
+      "n_clusters": 46,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 1,
+      "clean_scans": 46,
+      "clean_far": 0.021739130434782608,
+      "clean_far_ub95": 0.099024316819898,
+      "auroc_peak": 0.6313799621928167,
+      "vpm": {
+       "valid": 2,
+       "premature": 0,
+       "missed": 44
+      },
+      "latency_mean": 526.2608695652174,
+      "latency_median": 534.5,
+      "macro_f1": 0.16091954022988503,
+      "f1_by_class": [
+       0.6667,
+       0.1379,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        45,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        24,
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        20,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.24728857890148212,
+      "oracle_type_acc": 0.6956521739130435,
+      "oracle_type_mf1": 0.3622210690192008,
+      "cm4": [
+       [
+        18,
+        0,
+        7,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        0,
+        14,
+        3
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "radius_rmse_12": 12.756242090544237
+     },
+     "5": {
+      "n_scans": 108,
+      "n_clusters": 54,
+      "tau": 0.8907193644172375,
+      "clean_alarms": 1,
+      "clean_scans": 54,
+      "clean_far": 0.018518518518518517,
+      "clean_far_ub95": 0.08486195988423352,
+      "auroc_peak": 0.5648148148148148,
+      "vpm": {
+       "valid": 2,
+       "premature": 0,
+       "missed": 52
+      },
+      "latency_mean": 561.1111111111111,
+      "latency_median": 599.0,
+      "macro_f1": 0.14814814814814814,
+      "f1_by_class": [
+       0.6667,
+       0.0,
+       0.0741,
+       0.0,
+       0.0
+      ],
+      "cm5": [
+       [
+        53,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        24,
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        28,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "a0_stream_macro_f1": 0.1701298701298701,
+      "oracle_type_acc": 0.2037037037037037,
+      "oracle_type_mf1": 0.12394957983193278,
+      "cm4": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        8,
+        2,
+        2,
+        14
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        0,
+        17,
+        9
+       ]
+      ],
+      "radius_rmse_12": 15.623190787138023
+     }
+    }
+   },
+   "paired_vs_A0": {
+    "at_src_tau": {
+     "delta_auroc": 0.07094999999999996,
+     "delta_auroc_ci95": [
+      0.039046250000000025,
+      0.10606874999999988
+     ],
+     "delta_clean_fa": 9,
+     "delta_valid": 16,
+     "delta_oracle_acc": -0.010000000000000009,
+     "delta_oracle_acc_ci95": [
+      -0.07,
+      0.04999999999999999
+     ],
+     "delta_radius_rmse_12": -0.2611049950980213
+    },
+    "at_official_tau": {
+     "delta_macro_f1": -0.0759359597653369,
+     "delta_macro_f1_ci95": [
+      -0.13873471806233864,
+      -0.011425370218460103
+     ],
+     "delta_lat_mean": 85.07000000000005,
+     "delta_lat_mean_ci95": [
+      49.889499999999984,
+      122.90349999999995
+     ],
+     "delta_lat_median": 103.5
+    }
+   }
+  }
+ }
+}

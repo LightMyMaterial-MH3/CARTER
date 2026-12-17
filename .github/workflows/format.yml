@@ -1,0 +1,27 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ruff:
+    name: Ruff
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Lint
+        uses: astral-sh/ruff-action@v4.1.0
+        with:
+          args: "check"
+
+      - name: Check formatting
+        if: success() || failure()
+        uses: astral-sh/ruff-action@v4.1.0
+        with:
+          args: "format --check --diff"

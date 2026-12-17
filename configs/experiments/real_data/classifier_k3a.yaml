@@ -1,0 +1,32 @@
+# K3a: each submitted classifier fine-tuned on replay, late-object and real-map scans, about 30%
+# real. Seeds 0 and 1 start from classifier_seed0.pt and classifier_seed1.pt and give
+# checkpoints/real_data/classifier_k3a_seed{0,1}.pt. The settings are the arguments stored in those
+# checkpoints (results/real_data/checkpoint_args.json, jobs K3a_r30_lr15_s0 and _s1); the warm-up
+# of 100 steps is the trainer's default here.
+model:
+  widths: [24, 32, 48, 64]
+  d: 128
+  h: 96
+  gru_layers: 2
+  dropout: 0.1
+
+train:
+  init_checkpoint: checkpoints/classifier_seed{seed}.pt
+  weights:            # sampling weight of each scan of a set
+    train_v1: 1.0
+    d1: 1.0
+    public_train_deg: 1.0
+    late_train: 1.0
+    real2_s1_all: 0.48
+    real2_train_afmdb: 3.0
+    real2_train_simu_gh: 3.5
+  epoch_scans: 3000
+  holdout_fraction: 0.05
+  epochs: 4
+  batch: 4
+  accumulate: 2
+  lr: 1.5e-4
+  weight_decay: 0.02
+  workers: 4
+  limit: null
+  ignore_invisible_damage: true

@@ -1,0 +1,15 @@
+{
+  "tau_freeze": 0.9068284023897921,
+  "tau_score_py": 0.9068308800895699,
+  "tau_diff": 2.4776997777919973e-06,
+  "afmr_vs_npz": {
+    "p_deg": 0.0,
+    "class_probs": 0.0,
+    "tip_radius_per_line": 0.0
+  },
+  "score_py_vs_real_eval": {
+    "p_deg_max_diff": 0.00018165403499781352,
+    "radius_max_diff_nm": 0.007705019963609061
+  },
+  "peeking_break_causality_rc": "nonzero_verified"
+}

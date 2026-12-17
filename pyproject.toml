@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carter"
+version = "1.0.0"
+description = "CARTER: Causal AFM Real-time Tip Evaluation and Reconstruction"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "pre-commit>=3"]
+real = ["tifffile>=2024.1", "pillow>=10"]   # readers for the real AFM height maps
+
+[project.scripts]
+carter = "carter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "D"]
+ignore = [
+    "D105",  # magic methods document themselves
+    "D107",  # __init__ arguments are documented on the class
+    "N803",  # short math names such as B, T, W follow the tensor shapes
+    "N806",
+    "N812",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

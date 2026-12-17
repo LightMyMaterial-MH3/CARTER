@@ -1,0 +1,59 @@
+{
+  "recorded_utc": "2026-12-17T08:53:25Z",
+  "sources": {
+    "afMLevel": {
+      "url": "https://huggingface.co/datasets/Heath-AFM-Lab/afMLevel-data",
+      "license": "CC BY 4.0",
+      "train_csv_sha256": "e2c95f68aee13581bb495ce1ff86e9641629f2b73a41fb0d18ce80d879473631",
+      "test_csv_sha256": "4b860f1cc3acd32246da52ffc4825c49626a4f4f64e7bcaebf0c6a08d4222b90",
+      "counts": {
+        "train_levelled": 2001,
+        "test_levelled": 164,
+        "train_image": 1918,
+        "test_image": 0
+      },
+      "train_contributors": {
+        "University of Leeds AFM Facility": 1106,
+        "Nanobiomaterials Group- Paderborn University": 58,
+        "Pyne Lab - University of Sheffield": 114,
+        "Varun Gupta - Heath Lab - University of Leeds": 210,
+        "George Heath - Scheuring Lab - New York": 465,
+        "Daniel E. Rollins - Heath Lab - University of Leeds": 48
+      },
+      "test_contributors": {
+        "University of Leeds AFM Facility": 68,
+        "Nanobiomaterials Group- Paderborn University": 4,
+        "Varun Gupta - Heath Lab - University of Leeds": 21,
+        "BioMed AFM Summer School - Sheffield": 7,
+        "Pyne Lab -University of Sheffield": 1,
+        "George Heath - Scheuring Lab - New York": 46,
+        "Daniel E. Rollins - Heath Lab - University of Leeds": 9,
+        "Abimbola Olulana - Hobbs Lab - University of Sheffield": 8
+      }
+    },
+    "AFMDB": {
+      "url": "https://data-collections.psdi.ac.uk/communities/afmdb",
+      "license": "CC BY 4.0",
+      "manifest_sha256": "cb30768f9dc34018a517ab31c93ad8176a71d729f3d4e6cda423a8c328c02a39",
+      "n_spm_files": 67,
+      "n_records": 6,
+      "total_bytes": 759915712
+    },
+    "SimuScan_Zenodo": {
+      "url": "https://zenodo.org/records/17037230",
+      "file": "SyntheticAFM Datasets.zip",
+      "license": "CC BY 4.0",
+      "expected_size": 1808121904,
+      "expected_md5": "abe8009a55a3558fc39d626d613cc4fd",
+      "status": "BLOCKED_HTTP_403_WAF",
+      "note": "HTTP 403 Forbidden ('Access to this resource has been restricted due to unusual traffic from your network') on Mac, Colab, Kaggle, and compute-pc; not bypassed per security rules."
+    },
+    "SimuScan_GitHub_COCO": {
+      "url": "https://github.com/Rmillansol/SimuScan-AFMtools",
+      "subpath": "datasets/20250922_174657_COCO",
+      "license": "CC BY 4.0",
+      "n_png_files": 0,
+      "note": "Companion GitHub repository COCO geometric dataset (512x512 PNGs; subset of SimuScan geometric domain)."
+    }
+  }
+}

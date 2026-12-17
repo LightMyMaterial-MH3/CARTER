@@ -1,0 +1,33 @@
+# S1: the submitted stream model fine-tuned on replay, late-object and afMLevel twin scans, about
+# 30% real. Seed 0 gives checkpoints/real_data/stream_s1_all_seed0.pt, seed 1
+# stream_s1_all_seed1.pt (the campaign's S6). The settings are the arguments stored in those
+# checkpoints (results/real_data/checkpoint_args.json, jobs S1_all and S6_S1all_s1).
+model:
+  d: 128
+  h: 128
+  gru_layers: 2
+  gap: 64
+  history: 512
+
+train:
+  init_checkpoint: checkpoints/stream_seed0.pt
+  weights:            # sampling weight of each scan of a set
+    train_v1: 1.0
+    d1: 1.0
+    public_train_deg: 1.0
+    late_train: 1.0
+    real2_s1_all: 0.59
+  holdout_fraction: 0.05
+  steps: 800
+  batch: 8
+  lr: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 80
+  grad_clip: 1.0
+  workers: 4
+  limit: null
+
+loss:
+  silent_max: 0.5
+  radius: 0.2
+  damage_class: 0.2

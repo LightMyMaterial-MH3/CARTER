@@ -1,0 +1,16 @@
+# The real-data campaign's frozen pick: four stream models (S1 seeds 0 and 1, S2, S4) and the
+# real-data classifier ensemble. Not submitted; see docs/real_data_adaptation.md.
+stream_checkpoints:
+  - checkpoints/real_data/stream_s1_all_seed0.pt
+  - checkpoints/real_data/stream_s1_all_seed1.pt
+  - checkpoints/real_data/stream_s2_all_sources.pt
+  - checkpoints/real_data/stream_s4_scratch_4000.pt
+classifier_checkpoints:
+  - checkpoints/real_data/classifier_k3a_seed0.pt
+  - checkpoints/real_data/classifier_k3a_seed1.pt
+  - checkpoints/real_data/classifier_k4_e3_seed0.pt
+  - checkpoints/real_data/classifier_k4_e3_seed1.pt
+
+# Official threshold: the organizers' score.py calibrate on this detector's peaks over the 40
+# public clean scans, streamed through the harness (results/real_data/official_calibrate.json).
+tau: "0.9068308800895699"

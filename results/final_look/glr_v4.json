@@ -1,0 +1,54 @@
+{
+ "pred": "outputs/preds/glr_v4",
+ "tau_official": 0.450280249118805,
+ "sets": {
+  "d3": {
+   "n": 480,
+   "macro_f1": 0.5053183786420585,
+   "f1_by_class": [
+    0.572,
+    0.517,
+    0.674,
+    0.239,
+    0.524
+   ],
+   "latency_mean": 214.2265625,
+   "latency_median": 65.5,
+   "outcomes": {
+    "valid": 232,
+    "premature": 26,
+    "missed": 126
+   },
+   "clean_fa": 7,
+   "n_clean": 96,
+   "macro_f1_ci": [
+    0.46057271396835786,
+    0.547863260450958
+   ]
+  },
+  "ext_final": {
+   "n": 130,
+   "macro_f1": 0.21100240577385726,
+   "f1_by_class": [
+    0.454,
+    0.186,
+    0.229,
+    0.069,
+    0.118
+   ],
+   "latency_mean": 349.55882352941177,
+   "latency_median": 299.0,
+   "outcomes": {
+    "valid": 32,
+    "premature": 6,
+    "missed": 64
+   },
+   "clean_fa": 1,
+   "n_clean": 28,
+   "macro_f1_ci": [
+    0.14181998421232292,
+    0.27977491525218534
+   ]
+  }
+ }
+}

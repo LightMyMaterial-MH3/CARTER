@@ -1,0 +1,252 @@
+{
+  "campaign_id": "20261217T084300Z_real_data",
+  "frozen_utc": "2026-12-17T12:07:08Z",
+  "selection_summary": {
+    "S_best_id": "S_ens_hyb4",
+    "S_best_rationale": "4-checkpoint hybrid stream ensemble combining real-map scaling (S1_all s0/s1), multi-source diversity (S2_all_sources: afMLevel + AFMDB + SimuScan_gh), and 4000-step from-scratch real-map representation (S4_scratch_4000). Beats P0 across analytic d2b (MF1 0.8539 vs 0.8491, lat 98.9 vs 101.3), late_dev_screen (AUC 0.979 vs 0.935, 0/96 FA), and all real select panels (other AUC 0.688 vs 0.637, pyne 0.704 vs 0.683 with 1/40 FA, simu_gh 0.797, scheuring 0.693 vs 0.569).",
+    "K_best_id": "K_blend34",
+    "K_best_rationale": "4-checkpoint real+replay classifier ensemble (K3a_r30_lr15_s{0,1} + K4_r38_lr20_s{0,1}@epoch3) passing ALL 6/6 classifier gates under every stream (d2b OAcc=0.9271, Rad12=6.49 nm [+0.15 nm <= 0.50 nm]; public_val OAcc=0.9500; late_dev_screen OAcc=0.9583) while jumping real oracle type accuracy from 0.440-0.625 (K0) to 0.833-0.913 across all 5 real select panels and reducing real radius RMSE by 0.8-1.4 nm."
+  },
+  "systems": {
+    "S0_A0": {
+      "stream": [
+        {
+          "path": "<campaign>/tipmonitor_snap/checkpoints/stream_seed0.pt",
+          "sha256": "ec3e8e745a86737801b056606f2b7cf2708628dc73461fd417eda8a27a7393f0"
+        }
+      ],
+      "cls": [
+        {
+          "path": "<campaign>/tipmonitor_snap/checkpoints/classifier_seed0.pt",
+          "sha256": "2035c664eb64c8ae8151116f055e32ec9160c7be4a4f3ba0922eb6795fed7cc2"
+        },
+        {
+          "path": "<campaign>/tipmonitor_snap/checkpoints/classifier_seed1.pt",
+          "sha256": "26b10fb08027e6d1054252f451e276a4c5b9870bef90c4cd9c1dec7485aac45a"
+        }
+      ],
+      "taus": {
+        "official": 0.9365331572318777,
+        "c1": 0.5455485299188035,
+        "real2_s3_dev_cal_scheuring": 0.994460691963065,
+        "real2_dev_cal_pyne": 0.995011409957252,
+        "real2_dev_cal_other": 0.9945667886082358,
+        "real2_dev_cal_simu_gh": 0.9955075205463694
+      }
+    },
+    "S0_P0": {
+      "stream": [
+        {
+          "path": "<earlier campaign>/runs/A6_ext_real8_sm05_800_s0/final.pt",
+          "sha256": "6b231fae7045546d3f4d9f42e595795ffe9ddb8f10b0b64d91a014c4188afe37"
+        },
+        {
+          "path": "<earlier campaign>/runs/A6_ext_real8_sm05_800_s1/final.pt",
+          "sha256": "3e2ff739e4bf4cba5fae89b29c3b571dbe7c9f839137975a15806d5078b438a0"
+        },
+        {
+          "path": "<earlier campaign>/runs/A6_ext_real8_sm05_800_s2/final.pt",
+          "sha256": "cd4f551e4eac51eb164b7d78f7db1d01bd85e61bf9735db482ed256d9f14035b"
+        }
+      ],
+      "cls": [
+        {
+          "path": "<campaign>/tipmonitor_snap/checkpoints/classifier_seed0.pt",
+          "sha256": "2035c664eb64c8ae8151116f055e32ec9160c7be4a4f3ba0922eb6795fed7cc2"
+        },
+        {
+          "path": "<campaign>/tipmonitor_snap/checkpoints/classifier_seed1.pt",
+          "sha256": "26b10fb08027e6d1054252f451e276a4c5b9870bef90c4cd9c1dec7485aac45a"
+        }
+      ],
+      "taus": {
+        "official": 0.8699953906196095,
+        "c1": 0.3309173172209644,
+        "real2_dev_cal_simu_gh": 0.8703958351999396,
+        "real2_dev_cal_other": 0.8384321648564939,
+        "real2_dev_cal_pyne": 0.9656690965920849,
+        "real2_s3_dev_cal_scheuring": 0.3682049648550977
+      }
+    },
+    "Sbest_K0": {
+      "stream": [
+        {
+          "path": "<campaign>/runs/S1_all/final.pt",
+          "sha256": "4f8178b5fec7f538225125806366843ec202e9052518981848452a8f89b1c375"
+        },
+        {
+          "path": "<campaign>/runs/S6_S1all_s1/final.pt",
+          "sha256": "217302d4d5cd7316b54b22982174734b46797de9d55505bdf1d0770791fd92a7"
+        },
+        {
+          "path": "<campaign>/runs/S2_all_sources/final.pt",
+          "sha256": "d7d597393eb9964c3af7106e05cea89e512d629879f04a639fb4c4cb2f0e2b36"
+        },
+        {
+          "path": "<campaign>/runs/S4_scratch_4000/final.pt",
+          "sha256": "529d5bb1b3e769091eb93e13cef2cb042f2607644661c3925700abe7021f21ca"
+        }
+      ],
+      "cls": [
+        {
+          "path": "<campaign>/tipmonitor_snap/checkpoints/classifier_seed0.pt",
+          "sha256": "2035c664eb64c8ae8151116f055e32ec9160c7be4a4f3ba0922eb6795fed7cc2"
+        },
+        {
+          "path": "<campaign>/tipmonitor_snap/checkpoints/classifier_seed1.pt",
+          "sha256": "26b10fb08027e6d1054252f451e276a4c5b9870bef90c4cd9c1dec7485aac45a"
+        }
+      ],
+      "taus": {
+        "official": 0.9068284023897921,
+        "c1": 0.44381684955085227,
+        "real2_dev_cal_simu_gh": 0.8726558817958054,
+        "real2_dev_cal_pyne": 0.9655964469077857,
+        "real2_dev_cal_other": 0.6101711426165053,
+        "real2_s3_dev_cal_scheuring": 0.364525470650252
+      }
+    },
+    "A0_Kbest": {
+      "stream": [
+        {
+          "path": "<campaign>/tipmonitor_snap/checkpoints/stream_seed0.pt",
+          "sha256": "ec3e8e745a86737801b056606f2b7cf2708628dc73461fd417eda8a27a7393f0"
+        }
+      ],
+      "cls": [
+        {
+          "path": "<campaign>/runs/K3a_r30_lr15_s0/final.pt",
+          "sha256": "16cf4f78e93bdf61c9b2f288dcd9929b5a41ba6dc8e4a6462ddf7bc56baa5228"
+        },
+        {
+          "path": "<campaign>/runs/K3a_r30_lr15_s1/final.pt",
+          "sha256": "0aaf38d1480ff0d6cba14844267c7d981fde84f71baa7a5ea99b69e5f9ebc1d2"
+        },
+        {
+          "path": "<campaign>/runs/K4_r38_lr20_s0/epoch_03.pt",
+          "sha256": "0ae04dea8eb5002c9f764d43d7c4f4af0f600fd2555a4f4cbf32f10622272854"
+        },
+        {
+          "path": "<campaign>/runs/K4_r38_lr20_s1/epoch_03.pt",
+          "sha256": "1d76e663e2e924313d175c199b09ed8b2b6fbca8c67996c11f1d793fdca15888"
+        }
+      ],
+      "taus": {
+        "official": 0.9365331572318777,
+        "c1": 0.5455485299188035,
+        "real2_s3_dev_cal_scheuring": 0.994460691963065,
+        "real2_dev_cal_pyne": 0.995011409957252,
+        "real2_dev_cal_other": 0.9945667886082358,
+        "real2_dev_cal_simu_gh": 0.9955075205463694
+      }
+    },
+    "P0_Kbest": {
+      "stream": [
+        {
+          "path": "<earlier campaign>/runs/A6_ext_real8_sm05_800_s0/final.pt",
+          "sha256": "6b231fae7045546d3f4d9f42e595795ffe9ddb8f10b0b64d91a014c4188afe37"
+        },
+        {
+          "path": "<earlier campaign>/runs/A6_ext_real8_sm05_800_s1/final.pt",
+          "sha256": "3e2ff739e4bf4cba5fae89b29c3b571dbe7c9f839137975a15806d5078b438a0"
+        },
+        {
+          "path": "<earlier campaign>/runs/A6_ext_real8_sm05_800_s2/final.pt",
+          "sha256": "cd4f551e4eac51eb164b7d78f7db1d01bd85e61bf9735db482ed256d9f14035b"
+        }
+      ],
+      "cls": [
+        {
+          "path": "<campaign>/runs/K3a_r30_lr15_s0/final.pt",
+          "sha256": "16cf4f78e93bdf61c9b2f288dcd9929b5a41ba6dc8e4a6462ddf7bc56baa5228"
+        },
+        {
+          "path": "<campaign>/runs/K3a_r30_lr15_s1/final.pt",
+          "sha256": "0aaf38d1480ff0d6cba14844267c7d981fde84f71baa7a5ea99b69e5f9ebc1d2"
+        },
+        {
+          "path": "<campaign>/runs/K4_r38_lr20_s0/epoch_03.pt",
+          "sha256": "0ae04dea8eb5002c9f764d43d7c4f4af0f600fd2555a4f4cbf32f10622272854"
+        },
+        {
+          "path": "<campaign>/runs/K4_r38_lr20_s1/epoch_03.pt",
+          "sha256": "1d76e663e2e924313d175c199b09ed8b2b6fbca8c67996c11f1d793fdca15888"
+        }
+      ],
+      "taus": {
+        "official": 0.8699953906196095,
+        "c1": 0.3309173172209644,
+        "real2_dev_cal_simu_gh": 0.8703958351999396,
+        "real2_dev_cal_other": 0.8384321648564939,
+        "real2_dev_cal_pyne": 0.9656690965920849,
+        "real2_s3_dev_cal_scheuring": 0.3682049648550977
+      }
+    },
+    "Sbest_Kbest": {
+      "stream": [
+        {
+          "path": "<campaign>/runs/S1_all/final.pt",
+          "sha256": "4f8178b5fec7f538225125806366843ec202e9052518981848452a8f89b1c375"
+        },
+        {
+          "path": "<campaign>/runs/S6_S1all_s1/final.pt",
+          "sha256": "217302d4d5cd7316b54b22982174734b46797de9d55505bdf1d0770791fd92a7"
+        },
+        {
+          "path": "<campaign>/runs/S2_all_sources/final.pt",
+          "sha256": "d7d597393eb9964c3af7106e05cea89e512d629879f04a639fb4c4cb2f0e2b36"
+        },
+        {
+          "path": "<campaign>/runs/S4_scratch_4000/final.pt",
+          "sha256": "529d5bb1b3e769091eb93e13cef2cb042f2607644661c3925700abe7021f21ca"
+        }
+      ],
+      "cls": [
+        {
+          "path": "<campaign>/runs/K3a_r30_lr15_s0/final.pt",
+          "sha256": "16cf4f78e93bdf61c9b2f288dcd9929b5a41ba6dc8e4a6462ddf7bc56baa5228"
+        },
+        {
+          "path": "<campaign>/runs/K3a_r30_lr15_s1/final.pt",
+          "sha256": "0aaf38d1480ff0d6cba14844267c7d981fde84f71baa7a5ea99b69e5f9ebc1d2"
+        },
+        {
+          "path": "<campaign>/runs/K4_r38_lr20_s0/epoch_03.pt",
+          "sha256": "0ae04dea8eb5002c9f764d43d7c4f4af0f600fd2555a4f4cbf32f10622272854"
+        },
+        {
+          "path": "<campaign>/runs/K4_r38_lr20_s1/epoch_03.pt",
+          "sha256": "1d76e663e2e924313d175c199b09ed8b2b6fbca8c67996c11f1d793fdca15888"
+        }
+      ],
+      "taus": {
+        "official": 0.9068284023897921,
+        "c1": 0.44381684955085227,
+        "real2_dev_cal_simu_gh": 0.8726558817958054,
+        "real2_dev_cal_pyne": 0.9655964469077857,
+        "real2_dev_cal_other": 0.6101711426165053,
+        "real2_s3_dev_cal_scheuring": 0.364525470650252
+      }
+    }
+  },
+  "calibration_manifest_sha256": {
+    "public_tau_train": "5392c335d3dc448558e508753b10a614d1b796a057f7c777fd2bb8d598582cc2",
+    "public_tau_val": "0f650bf16f1662bf8f21561eda77cb22d0648f697dd99fe6f1a2a7687908aad9",
+    "c1": "d5b896c2faee1bc10eb98a8d0d459f66fd7ef05f32644b2ec7e44429bcbc5a54",
+    "real2_dev_cal_other": "1afd7a78035916d54fbdab79a526a66b033be5d92b678f52bb8aa9ffcda20f79",
+    "real2_dev_cal_pyne": "8ca7f550271ecc8044ae0bb578ae2eae45fb4d1560b33bf3361bcd9f29961ea8",
+    "real2_dev_cal_simu_gh": "06fc07a9b76f7217850e2f4fc7a2962b341d9af5147655da8ceaef0a3881c32c",
+    "real2_s3_dev_cal_scheuring": "3aab25b8b50156e3239d2c601ef55bb6cd53d894c43000f82b6e898e0eb07120",
+    "real_dev_cal": "b81e76f5f30d94a5f13e086f2b51d29404d035a499febd589b7ef7cadcb87a09"
+  },
+  "locked_manifest_sha256": {
+    "real2_locked_other": "75be5a08637cdb3b25cb01a12b726c7bdd43f3868f25034595b4faf29e1e3c6d",
+    "real2_locked_pyne": "6dd6170a129d5a2b25130e13a492af70d12b5221cc90b7b28f295be143bcff15",
+    "real2_locked_afmdb": "797f8f6911814b7012ed0bcf8b8f21fe183f0ca08454d69484984fdf9f5dff98",
+    "real2_locked_simu_gh": "4789362191972f04c65dd41efd88f1ca274d80cfef92c91f78bc4bebd1322774",
+    "locked_real_102": "60eecde1fee4cd66a7146c99a4ebd88ee88736dc82d237a62b373ed8414306b9",
+    "locked_extra_real_val": "35a2371903c9feadb2c1f82b945db9ef96795cac6898dfc83079666d7399bd8f",
+    "late_locked_stress": "5df00997350c0be68e97b2caefefac6b250fc78879bcb3edd89682ad57abe641",
+    "release_test": "bed9cd6b24e985293ed6dc33e6b96f99d834c62be181b2d68f21f813c005d18e"
+  }
+}
