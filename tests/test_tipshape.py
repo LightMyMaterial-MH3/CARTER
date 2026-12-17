@@ -170,3 +170,17 @@ def test_reconstruct_surface_erodes_with_the_fitted_tip_after_the_onset(tips, mo
         return float(np.abs(a[late] - surface[late]).mean())
 
     assert error(estimate) < 0.5 * error(plain)
+
+
+def test_debris_pick_ignores_shapes_wider_than_a_short_window(tips):
+    from tipmonitor.detectors.tipshape import debris_state
+
+    px = 1.0
+    state = tips.tip_schedule("debris_pickup", 0, n_lines=2, debris_shape_id="fork")[-1]
+    half = tips.half_width_px([state], px, 30.0)
+    kernel = tips.tip_kernel(state, px, half).astype(np.float64)
+    kernel = np.where(kernel >= -30.0, kernel, -np.inf)
+    image = image_of(bumps((92, 512), px, 5), kernel)
+    image += np.random.default_rng(6).normal(0, 0.05, image.shape)
+    _, info = debris_state(image, px)
+    assert info["debris_shape"] == "fork"

@@ -94,6 +94,10 @@ def largest_consistent(table: dict, multiplier: float):
     return max(allowed, key=lambda c: allowed[c][1])
 
 
+def _finite_or_inf(value: float) -> float:
+    return value if np.isfinite(value) else np.inf
+
+
 def debris_state(window: np.ndarray, pixel_size_nm: float):
     """Return the catalog debris tip that best explains the window, and its name."""
     from simulator import tips
@@ -104,8 +108,11 @@ def debris_state(window: np.ndarray, pixel_size_nm: float):
     }
     kernels = {name: capped_kernel(st, pixel_size_nm) for name, st in states.items()}
     smooth = gaussian_filter(window, 1.0)
-    raw = {name: residual_and_gain(window, k)[0] for name, k in kernels.items()}
-    smoothed = {name: residual_and_gain(smooth, k)[0] for name, k in kernels.items()}
+    # a kernel wider than the window leaves no interior to test: rank it last
+    raw = {name: _finite_or_inf(residual_and_gain(window, k)[0]) for name, k in kernels.items()}
+    smoothed = {
+        name: _finite_or_inf(residual_and_gain(smooth, k)[0]) for name, k in kernels.items()
+    }
     by_raw = sorted(states, key=raw.get)
     by_smooth = sorted(states, key=smoothed.get)
     best = min(states, key=lambda n: (by_raw.index(n) + by_smooth.index(n), raw[n]))
