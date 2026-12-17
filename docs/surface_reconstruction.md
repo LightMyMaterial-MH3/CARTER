@@ -6,13 +6,20 @@
 [Levelling](#levelling)) and erodes it line by line, using for each line the organizers' tip: a cone
 with a spherical cap, half-angle 15°, whose cap radius is **the radius TipMonitor already returns for
 that line**. This applies to every class.
-For scans predicted as debris at 1 nm/px there is one extra step, the blind-tip debris step, on by
-default (see [below](#blind-tip-debris-step-on-by-default)).
+Two steps can replace the radius tip from the onset found in p, both on by default:
+- the [tip-shape step](#tip-shape-step-not-yet-confirmed), for scans predicted fracture, double tip
+  (5 nm/px only) or debris: the simulator tip that best fits the image. It is tried first. It relies
+  on the test tips being the simulator's own tips, so it should be off on real scans;
+- the [blind-tip debris step](#blind-tip-debris-step-on-by-default), for scans predicted debris at
+  1 nm/px, used only when the tip-shape step does not apply (for example switched off, or the
+  organizers' simulator not importable).
 
-The code is `src/tipmonitor/detectors/levelling.py` and `src/tipmonitor/detectors/surface.py`
-(numpy and scipy). The kernels are identical to
+The code is `src/tipmonitor/detectors/levelling.py`, `src/tipmonitor/detectors/surface.py` and
+`src/tipmonitor/detectors/tipshape.py` (numpy and scipy, plus the organizers' `simulator.tips` for
+the tip-shape step). The kernels are identical to
 `simulator.tips.tip_kernel`, which `tests/test_surface.py` checks. Erosion is the adjoint of the
-simulator's imaging (`twin.dilate_rows`): it gives an upper bound on the surface, not its inverse.
+simulator's imaging (`twin.dilate_rows`): with the right tip it gives an upper bound on the
+surface, not its inverse.
 
 **Unchanged:** p_deg, the class probabilities, the radius, the threshold, the checkpoints and
 `results/hidden_test/predictions.csv`. `step()` returns exactly what it returned before; it now also
@@ -40,6 +47,11 @@ error against the simulator's true background is 1.04 nm without levelling, 0.38
 baseline's and 0.03 nm with this one. It takes about 1 s per scan.
 
 ## Results against the organizers' baseline
+
+These results are for the radius tip and the blind-tip debris step, without the tip-shape step:
+`results/scores/surface_rmse.json` was written before that step existed. Running
+`scripts/surface_rmse.py` with `TIPMONITOR_TIP_SHAPE=0` reproduces it (checked to 4 decimals on
+`scan_extra_000257`, `000259` and `000263`).
 
 **Comparison:** four surfaces per scan, scored with the organizers' `surface_rmse`:
 - **default:** the trace/retrace mean, what `score.py` stores when a detector returns no surface;
@@ -80,11 +92,11 @@ By class on `surface_confirm` (mean, nm):
 | debris (5 nm/px, n=23) | 6.79 | 6.35 | 6.75 | 6.53 |
 
 - **Better than the baseline overall,** and on blunting, fracture and double tips.
-- **Worse than the baseline on debris and on gratings.** On debris the blind step never fired in the
-  confirmation set (all its debris scans are at 5 nm/px, where the step is off). On gratings the
+- **Worse than the baseline on debris and on gratings,** with the radius tip. On debris the blind
+  step never fired in the confirmation set (all its debris scans are at 5 nm/px, where the step is off). On gratings the
   erosion with TipMonitor's radius cuts deeper than the baseline's, which uses at most 12 nm of
   the tip; the worst case is `scan_extra_000567`, 2.12 nm for the baseline against 5.24.
-- **Flat scenes** (fibres, pores) now match the baseline, at about 0.2–0.3 nm instead of about 1 nm.
+- **Flat scenes** (fibres, pores) now match the baseline, at about 0.2 to 0.3 nm instead of about 1 nm.
 
 ### Tried and not used
 
@@ -95,7 +107,9 @@ Each was tested on `surface_dev` only and dropped:
   little evidence for a new rule.
 - **Second-apex fit by opening consistency:** the image passes the test with the true double tip
   (6 violations against 164 for one apex on `scan_extra_000308`), but a fit with an approximate
-  apex radius did not find the true offset, and took about 3 minutes per scan.
+  apex radius did not find the true offset, and took about 3 minutes per scan. This was an earlier
+  attempt; the double-tip fit of the [tip-shape step](#tip-shape-step-not-yet-confirmed), at
+  5 nm/px only, came later.
 - **An opening-residual guard against an over-blunt blind tip:** it did not separate the scans the
   step hurt from those it helped.
 
@@ -123,7 +137,7 @@ The difference is after − before, with a 95% bootstrap interval over scans.
 - **Every blunting and fracture scan improves** (59 of 59).
 - **Double tips and debris are not harmed.** TipMonitor's radius stays near 2 nm there, so the erosion is
   mild: −0.09 nm on average, and the worst single scan is worse by only 0.005 nm. A rule
-  that erodes only for predicted classes 0–2 changed the result by −0.01 nm, so it isn't used.
+  that erodes only for predicted classes 0 to 2 changed the result by −0.01 nm, so it isn't used.
 - **For reference:** on the first sample, erosion with the true radius gives 3.39, so TipMonitor's radius
   is good enough for this purpose.
 
@@ -160,9 +174,10 @@ Measured on one CPU core, for `finalize()` alone:
 | pixel size | time per scan |
 |---|---|
 | levelling, any pixel size | about 1 s |
-| 5 nm/px | about 0.3–2 s |
-| 1 nm/px | about 15–40 s. It grows with the largest radius and the height relief (35.6 s on `scan_train_005`, a fracture). |
-| 1 nm/px, blind-tip debris step used | about 47 s on `scan_val_030` (debris, beads); 65–85 s per scan on the confirmation scans with 4 runs in parallel. |
+| 5 nm/px | about 0.3 to 2 s |
+| 1 nm/px | about 15 to 40 s. It grows with the largest radius and the height relief (35.6 s on `scan_train_005`, a fracture). |
+| 1 nm/px, blind-tip debris step used | about 47 s on `scan_val_030` (debris, beads); 65 to 85 s per scan on the confirmation scans with 4 runs in parallel. |
+| tip-shape step used, fit and erosion together | 1.6 s debris and 0.6 s fracture at 5 nm/px (`scan_extra_000259`, `000257`); 22 s double tip at 5 nm/px (`scan_extra_000298`); 10 s fracture and 19 s debris at 1 nm/px (`scan_extra_000252`, `000254`). One scan each, one run at a time. |
 
 `step()` is not slowed down; it only keeps p and the class probabilities. The causality audit
 (organizers' `harness.audit_causality`, the seeded cut from `score.py`) passes on `scan_train_005` and
@@ -172,7 +187,8 @@ finite on all four.
 
 With levelling, the audit passes again on `scan_val_032` (cut 344) and `scan_val_030` (cut 654), and
 the surface from the harness run gives the same surface RMSE as `scripts/surface_rmse.py`, which
-uses the stored batch predictions: 2.372 and 4.495 nm.
+uses the stored batch predictions: 2.372 and 4.495 nm. These audits predate the tip-shape step,
+which also runs only in `finalize()`, after the last line, so it cannot change what `step()` returns.
 
 ## Blind-tip debris step (on by default)
 
@@ -205,7 +221,7 @@ variable `TIPMONITOR_BLIND_DEBRIS=0`. Default: on.
 Official `surface_rmse` in nm, blind-tip rule against plain erosion, on Volodymyr's generated debris
 scans. The difference is rule − plain, with a 95% paired bootstrap interval over scans.
 
-**Tuning:** the 20 debris scans `scan_extra_000050`–`000149`. The settings (window, threshold) and the
+**Tuning:** the 20 debris scans `scan_extra_000050` to `000149`. The settings (window, threshold) and the
 1 nm/px restriction were chosen here.
 
 | pixel size | n | plain | rule | difference | better | worse |
@@ -218,7 +234,7 @@ At 5 nm/px the blind tip did not help, so the rule keeps plain erosion there. Th
 4 × noise) made no difference.
 
 **Confirmation, run once with the rule fixed beforehand:** 20 fresh debris scans,
-`scan_extra_000154`–`000249` with numbers ending in 4 or 9, run through TipMonitor unchanged.
+`scan_extra_000154` to `000249` with numbers ending in 4 or 9, run through TipMonitor unchanged.
 
 | pixel size | n | plain | rule | difference [95% interval] | better | worse |
 |---|---|---|---|---|---|---|
@@ -246,25 +262,41 @@ restriction was chosen after seeing this scan, so this protection was not tested
 **Clean scans (class 0):** the surface is not scored on clean scans, so a clean scan wrongly called
 debris cannot change the surface score. No clean scan was checked.
 
-### Tip-shape step (in test, not yet confirmed)
+### Limits of the blind-tip debris step
+
+- **Small samples:** 10 confirmation scans at 1 nm/px, so the interval is wide; most of the gain comes
+  from 4 bead scans.
+- **Analytic scenes only.** All test scans are simulated analytic scenes; real or image-based scenes
+  have different peaks and noise.
+- **5 nm/px is not helped:** at that pixel size the step is off.
+- **First-order estimate:** apex contact only, without Villarrubia's further iterations, so the tip is
+  an outer bound: never sharper than the real tip, possibly blunter.
+- **Time:** see Timing.
+
+## Tip-shape step (not yet confirmed)
 
 `src/tipmonitor/detectors/tipshape.py`, called first in `reconstruct_surface()` for scans predicted
-fracture, double tip or debris. It replaces the radius tip from the onset on with a fitted tip. The
-fit uses opening consistency: an image made by tip T satisfies (I eroded by T) dilated by T = I, so
-a candidate that is too large or of the wrong shape leaves a residual. The step keeps the largest
-candidate the image allows.
+fracture, double tip or debris. It replaces the radius tip from the onset found in p with a fitted
+tip. The fit uses opening consistency: an image made by tip T satisfies (I eroded by T) dilated by
+T = I, so a candidate that is too large or of the wrong shape leaves a residual. The step keeps the
+largest candidate the image allows. The fit window starts 32 lines after the onset.
 
 - Debris: the ten fixed shapes of the simulator's `DEBRIS_CATALOG`, ranked by the residual on the raw
   window and on a smoothed window; the best summed rank wins.
 - Fracture: TipMonitor's radius with a plateau of 0 to 32 nm.
-- Double tip, at 5 nm/px only: a second apex 5 to 40 nm from the apex, dz 0 to 3 nm. At 1 nm/px
-  the fit gained little (2.49 to 2.37 nm on 10 scans) and took minutes per scan, so it is not used.
+- Double tip, at 5 nm/px only: a second apex 5 to 40 nm from the apex, dz 0 to 3 nm, second apex
+  radius 4 nm. At 1 nm/px the fit gained little (2.49 to 2.37 nm on 10 scans) and took minutes per
+  scan, so it is not used.
 
 `TIPMONITOR_TIP_SHAPE=0` switches it off. When the organizers' simulator is not importable, or the
-class is blunting or clean, the surface is as before.
+class is blunting or clean, the surface is as before. For scans predicted debris at 1 nm/px it
+takes the place of the blind-tip debris step; the two were not compared on fresh scans.
 
-The candidates are the simulator's own tips, so the step relies on the test tips being simulator tips.
-Real debris is irregular; on real scans the step should be off.
+**It relies on the test tips being the simulator's own tips.** The debris candidates are the ten
+catalog shapes of `simulator.tips`, and the fracture and double-tip candidates cover the
+simulator's parameter ranges (plateau radius, second apex distance and height). Real debris is
+irregular and real tips are not drawn from these ranges, so on real scans the step should be off
+(`TIPMONITOR_TIP_SHAPE=0`).
 
 Mean surface RMSE (nm) on the scans used to choose the rules (94 `surface_dev` scans and the 198
 damaged `release_test` scans with id < 250), by predicted class:
@@ -276,28 +308,20 @@ damaged `release_test` scans with id < 250), by predicted class:
 | Fracture (64) | 4.06 | 3.12 | 2.51 | |
 | Double tip at 5 nm/px (18) | 2.77 | 2.75 | 1.49 | 0.74 |
 
-These numbers chose the rules, so they are optimistic. The one-shot test on fresh simulated scans
-(new seed) is pending; until then this step is not part of any claim.
-
-## Limits of this step
-
-- **Small samples:** 10 confirmation scans at 1 nm/px, so the interval is wide; most of the gain comes
-  from 4 bead scans.
-- **Analytic scenes only.** All test scans are simulated analytic scenes; real or image-based scenes
-  have different peaks and noise.
-- **5 nm/px is not helped:** at that pixel size the step is off.
-- **First-order estimate:** apex contact only, without Villarrubia's further iterations, so the tip is
-  an outer bound: never sharper than the real tip, possibly blunter.
-- **Time:** see Timing.
+These numbers chose the rules, so they are optimistic and not confirmed. They are not in
+`results/scores/surface_rmse.json`. The one-shot test on fresh simulated scans is pending; until
+then this step is not part of any claim.
 
 ## Limits
 
 - **Analytic scans only.** All test scans are analytic simulated scans; image-based scenes and real
   images have no true surface here and are untested.
-- **Gratings and debris at 5 nm/px** are still worse than the organizers' baseline (see above).
-  Gratings keep the largest errors (5–16 nm).
-- **Single-apex tip.** The tip has one apex and no plateau or second apex, because a radius alone can't
-  describe those.
+- **Gratings and debris at 5 nm/px** are still worse than the organizers' baseline with the radius
+  tip (see above); the tip-shape step is not yet confirmed on debris.
+  Gratings keep the largest errors (5 to 16 nm).
+- **Single-apex radius tip.** Without the tip-shape step the tip has one apex and no plateau or
+  second apex, because a radius alone can't describe those. The tip-shape step adds them only in
+  the shapes and ranges of the organizers' simulator.
 - **Blind test:** the blind-test `predictions.csv` has no surface column, so how reconstruction is scored
   on the hidden test is a question for the organizers.
 
@@ -306,8 +330,8 @@ These numbers chose the rules, so they are optimistic. The one-shot test on fres
 - **Results against the baseline:** `scripts/surface_rmse.py` wrote
   `results/scores/surface_rmse.json` (command in its docstring). TipMonitor's radius, p and class come
   from the stored batch predictions in `outputs/predictions`, from the frozen checkpoints.
-- **Dev-set choices** (levelling error, the variants tried and not used): analysis scripts in the
-  team workspace, not in this repository.
+- **Dev-set choices** (levelling error, the variants tried and not used) **and the tip-shape
+  table:** analysis scripts in the team workspace, not in this repository.
 - **First results and the debris step:** scripts in the team workspace, not in this repository:
   `surface_imad.py`, `surface_safe.py`, `relative_errors.py` and `test_pr_surface.py`. TipMonitor's
   radius and p were taken from the frozen checkpoints in `checkpoints/`, run unchanged.

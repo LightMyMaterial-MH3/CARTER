@@ -173,8 +173,12 @@ Pass the threshold exactly as written in `configs/submission.yaml`.
 at TipMonitor's own radius (`tipmonitor/detectors/surface.py`). On 92 fresh generated damaged scans,
 its surface RMSE is 3.20 nm against 3.47 nm for the organizers' baseline (difference −0.28 nm
 [−0.52, −0.05], better on 57) and 4.32 nm for the scorer's default. It is still worse than the
-baseline on debris at 5 nm/px and on gratings. Results, limits and timing are in
-[docs/surface_reconstruction.md](docs/surface_reconstruction.md); the numbers are in
+baseline on debris at 5 nm/px and on gratings. These numbers are without the tip-shape step:
+for scans predicted fracture, double tip (5 nm/px) or debris, `tipmonitor/detectors/tipshape.py`
+replaces the radius tip from the onset with the organizers' simulator tip that best fits the image.
+Its gains so far come from the scans used to choose it and are not confirmed. It relies on the test
+tips being simulator tips, so set `TIPMONITOR_TIP_SHAPE=0` on real scans. Results, limits and
+timing are in [docs/surface_reconstruction.md](docs/surface_reconstruction.md); the numbers are in
 `results/scores/surface_rmse.json`.
 
 ## Code layout
@@ -182,7 +186,7 @@ baseline on debris at 5 nm/px and on gratings. Results, limits and timing are in
 |---|---|
 | `tipmonitor/data` | scan records and named sets, labels, causal preprocessing, augmentation, simulation, datasets |
 | `tipmonitor/models` | stream model, whole-scan classifier, losses |
-| `tipmonitor/detectors` | harness detectors: `StreamDetector` and the submitted `TipMonitor`; `surface.py`, the surface reconstruction |
+| `tipmonitor/detectors` | harness detectors: `StreamDetector` and the submitted `TipMonitor`; `levelling.py`, `surface.py` and `tipshape.py`, the surface reconstruction |
 | `tipmonitor/training` | the two training loops |
 | `tipmonitor/evaluation` | batch predictions and official scoring with the organizers' metrics |
 | `tipmonitor/cli.py` | the `tipmonitor` command |
