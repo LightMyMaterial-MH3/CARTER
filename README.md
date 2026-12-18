@@ -10,6 +10,11 @@ median of 4 scan lines after the tip changes, against 226 lines for the baseline
 by the organizers. It names the tip state with a macro-F1 of 0.866 against 0.179, and raises no
 alarm on any of the 96 scans whose tip stays intact (baseline: 15).
 
+The two-page report is [docs/CARTER_report.pdf](docs/CARTER_report.pdf). The video (2:35) is on
+YouTube:
+
+[![CARTER video on YouTube](https://img.youtube.com/vi/uG3eNDInKjw/hqdefault.jpg)](https://youtu.be/uG3eNDInKjw)
+
 ## Task
 An AFM image is the sample surface dilated by the tip, so a change of the tip during a scan affects
 every line imaged after it. The challenge considers five tip states: clean, blunting, fracture,
@@ -28,7 +33,7 @@ It must
 Teams submit predictions for 50 blinded scans whose labels are not released, called the hidden test.
 
 ## Method
-![CARTER pipeline: streaming alarm at every line; tip state, radius and surface after the last line](docs/figures/pipeline.png)
+![CARTER method: detection at every line; classification and surface reconstruction after the last line](docs/figures/pipeline.png)
 
 The detector, `carter.detectors.monitor:CarterDetector`, runs in the organizers' harness. Its parts
 share one causal preprocessing: each line is levelled by tracking flat substrate from line to line,
@@ -110,7 +115,9 @@ held-out and height-map test sets bracket it.
 
 "Baseline" is the organizers' baseline detector. Brackets are 95% intervals from bootstrap
 resampling of the base surfaces (the simulated sample surfaces; several scans can share one). The
-height-map test set is too small to report per collection.
+height-map test set is too small to report per collection. Split by kind of surface
+(`final_look/height_maps_by_kind.json`), the 72 scans of measured maps give a macro-F1 of 0.48 and 4
+clean alarms out of 13, and the 58 scans of synthetic maps 0.36 and 8 out of 15.
 
 - **Seed spread.** The streaming model was trained with three seeds. The submitted one, seed 0, was
   the only one trained before the freeze and is the best of the three on the selection set (macro-F1
@@ -131,8 +138,11 @@ height-map test set is too small to report per collection.
 
 ### Limitations
 - **Clean scans of height maps.** On clean scans of height maps the damage probability drifts upward
-  and crosses the threshold on 12 of the 28 clean scans of the height-map test set. The models were
-  trained on analytic and composite scenes only.
+  and crosses the threshold on 12 of the 28 clean scans of the height-map test set (4 of 13 measured,
+  8 of 15 synthetic). The models were trained mostly on analytic and composite scenes: only 15 of the
+  120 damaged public training scans are built on height maps (8 afMLevel, 7 SimuScan). One partial
+  cause is tip shadowing: a feature taller than any before, appearing late in the scan, reveals tip
+  flanks that earlier lines never probed, which looks like a tip change.
 - **Missed double tips.** Most damaged scans the detector misses are double tips whose second image
   is faint or overlaps its own feature, although it is above the noise.
 - **Simulated scans only.** All scores come from scans made by the organizers' simulator; the
@@ -235,6 +245,7 @@ alarms on the public validation, selection, held-out and independent test sets
 | `final_look/submitted_system.json` | held-out and height-map test sets, opened once after the freeze |
 | `final_look/latency_comparison.md` | latency of the submitted system, of a GLR-CUSUM detector, of the organizers' baseline and of never raising an alarm |
 | `final_look/organizers_baseline.json` | the organizers' baseline on the held-out and height-map test sets |
+| `final_look/height_maps_by_kind.json` | both detectors on the height-map test set, split into measured and synthetic maps |
 | `scores/stream_seed0.json`, `stream_seed0_release_test.json` | public validation, selection and independent test sets |
 | `scores/stream_seed1.json`, `stream_seed2.json` | seed spread |
 | `scores/surface_final.json` | surface on the held-out test set and the real height maps |

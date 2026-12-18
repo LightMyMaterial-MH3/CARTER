@@ -1,0 +1,65 @@
+{
+ "set": "ext_final (height-map test set, 130 scans, 28 clean)",
+ "split": "measured = afMLevel and AFMDB maps and SimuScan *_real maps; synthetic = the other SimuScan maps",
+ "method": "stored predictions of the submitted system and of the organizers' baseline, re-scored with the organizers' metrics; the two parts add up to the ext_final scores in submitted_system.json and organizers_baseline.json; macro-F1 intervals are 95% bootstrap intervals over base surfaces",
+ "measured": {
+  "ours": {
+   "scans": 72,
+   "latency_median": 219.0,
+   "macro_f1": 0.4827272727272727,
+   "macro_f1_ci": [
+    0.3451162267769755,
+    0.5956509174039161
+   ],
+   "clean_alarms": 4,
+   "clean_scans": 13,
+   "missed": 18,
+   "premature": 14,
+   "damaged": 59
+  },
+  "baseline": {
+   "scans": 72,
+   "latency_median": 322.0,
+   "macro_f1": 0.17222222222222222,
+   "macro_f1_ci": [
+    0.11538986604258845,
+    0.22222756410256414
+   ],
+   "clean_alarms": 0,
+   "clean_scans": 13,
+   "missed": 46,
+   "premature": 0,
+   "damaged": 59
+  }
+ },
+ "synthetic": {
+  "ours": {
+   "scans": 58,
+   "latency_median": 236.0,
+   "macro_f1": 0.3624282527508334,
+   "macro_f1_ci": [
+    0.2471870525988173,
+    0.46362529268598174
+   ],
+   "clean_alarms": 8,
+   "clean_scans": 15,
+   "missed": 9,
+   "premature": 10,
+   "damaged": 43
+  },
+  "baseline": {
+   "scans": 58,
+   "latency_median": 332.0,
+   "macro_f1": 0.23253968253968255,
+   "macro_f1_ci": [
+    0.15003974642488574,
+    0.3092733371891267
+   ],
+   "clean_alarms": 0,
+   "clean_scans": 15,
+   "missed": 24,
+   "premature": 2,
+   "damaged": 43
+  }
+ }
+}
